@@ -20,7 +20,7 @@ RUN gcc -shared -fPIC -o ${MAXKB_SANDBOX_HOME}/lib/sandbox.so /opt/maxkb-app/ins
     find /opt/maxkb-app  -depth \( -name ".git*" -o -name ".docker*" -o -name ".idea*" -o -name ".editorconfig*" -o -name ".prettierrc*" -o -name "README.md" -o -name "poetry.lock" -o -name "pyproject.toml"  \) -exec rm -rf {} + && \
     python /opt/maxkb-app/apps/manage.py compilemessages && \
     export PIP_TARGET=/opt/maxkb-app/sandbox/python-packages && \
-    python -m uv pip install --target=$PIP_TARGET requests pymysql psycopg2-binary && \
+    python -m uv pip install --target=$PIP_TARGET requests pymysql psycopg2-binary PyMuPDF && \
     rm -rf /opt/maxkb-app/installer
 COPY --from=web-build --chmod=700 ui /opt/maxkb-app/ui
 
@@ -49,6 +49,8 @@ ENV MAXKB_VERSION="${DOCKER_IMAGE_TAG} (build at ${BUILD_AT}, commit: ${GITHUB_C
     MAXKB_S3_SECRET_KEY=${SEAWEEDFS_SECRET_KEY} \
     MAXKB_S3_ENDPOINT=${SEAWEEDFS_S3_ENDPOINT} \
     MAXKB_S3_BUCKET=${SEAWEEDFS_S3_BUCKET} \
+    MAXKB_TIME_ZONE=Europe/Berlin \
+    MAXKB_EXTERNAL_LOCALE_PATH=/opt/maxkb-app/fredki-locales \
     PIP_TARGET=/opt/maxkb/python-packages
 
 WORKDIR /opt/maxkb-app

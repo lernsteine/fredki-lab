@@ -76,7 +76,7 @@ const previewThemeInfo = computed<ThemeInfo>(() => ({
         <img v-if="websiteIcon" :src="websiteIcon" alt="" class="size-4 object-contain" />
         <LogoIcon v-else :height="20"/>
         <span class="min-w-0 flex-1 truncate font-semibold text-sm" :title="data.title || 'MaxKB'">
-          {{ data.title || 'MaxKB' }}
+          {{ data.title || 'FredKI' }}
         </span>
         <MkIcon name="icon_close_outlined" :size="12" />
       </div>
