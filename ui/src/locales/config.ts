@@ -2,7 +2,8 @@
 import { reactive } from 'vue'
 import { ADMIN_STORAGE_KEY } from '@/constants/storage-key'
 
-export const DEFAULT_LOCALE = 'zh-CN'
+// FredKI: Englisch statt Chinesisch als Rückfall; Deutsch/Schwedisch kommen als Sprachpakete
+export const DEFAULT_LOCALE = 'en-US'
 
 export interface LocaleOption {
   label: string

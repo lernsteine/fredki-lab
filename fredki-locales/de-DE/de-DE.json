@@ -1,0 +1,3285 @@
+{
+  "lang": "Deutsch",
+  "chat": {
+    "newChat": "Neuer Chat",
+    "defaultConversationTitle": "Neuer Chat",
+    "defaultAssistantName": "KI-Assistent",
+    "conversationTitle": "Titel der Unterhaltung",
+    "roles": {
+      "user": "Benutzer",
+      "assistant": "Assistent"
+    },
+    "actions": {
+      "expandSidebar": "Seitenleiste ausklappen",
+      "collapseSidebar": "Seitenleiste einklappen",
+      "expandSettings": "Einstellungen ausklappen",
+      "collapseSettings": "Einstellungen einklappen",
+      "moreSettings": "Weitere Einstellungen",
+      "maximize": "Maximieren",
+      "restore": "Wiederherstellen",
+      "closeDebug": "Debuggen schließen"
+    },
+    "history": {
+      "label": "Chat-Verlauf",
+      "empty": "Noch kein Verlauf",
+      "noMatches": "Keine passenden Chats",
+      "viewMore": "Mehr anzeigen",
+      "clearTitle": "Gesamten Chat-Verlauf löschen?",
+      "clearDescription": "Dies kann nicht rückgängig gemacht werden."
+    },
+    "delete": {
+      "title": "Unterhaltung löschen: {name}?",
+      "description": "Dies kann nicht rückgängig gemacht werden."
+    },
+    "message": {
+      "inputPlaceholder": "Nachricht eingeben …",
+      "missingApiParameters": "Für jeden URL-Parameter ist ein Wert erforderlich: {fields}",
+      "replying": "Antwortet …",
+      "executingNode": "{name} wird ausgeführt …",
+      "thinking": "Denkt nach",
+      "thinkingCompleted": "Nachdenken abgeschlossen",
+      "toolsCalled": "{count} Werkzeug aufgerufen | {count} Werkzeuge aufgerufen",
+      "failedToolCount": "{count} fehlgeschlagen",
+      "fileStatusOnly": "Nur der Dateistatus hat sich geändert, kein Code-Inhalt.",
+      "lineCount": "{count} Zeile | {count} Zeilen",
+      "formSubmitted": "Gesendet",
+      "legacyFormSubmitUnsupported": "Ältere Formulare können noch nicht gesendet werden",
+      "errorOccurred": "Ein Fehler ist aufgetreten",
+      "noConversationRecords": "Keine Chat-Einträge"
+    },
+    "upload": {
+      "dropHint": "Dateien zum Hochladen in das Eingabefeld ziehen",
+      "limits": "Bis zu {count} Datei hochladen, max. {size} MB pro Datei | Bis zu {count} Dateien hochladen, max. {size} MB pro Datei",
+      "formatsHint": "Dateitypen: {formats}",
+      "countLimitMessage": "Bis zu {count} Datei gleichzeitig hochladen | Bis zu {count} Dateien gleichzeitig hochladen",
+      "unsupportedTypeMessage": "Dieser Dateityp kann nicht hochgeladen werden",
+      "sizeLimitMessage": "Jede Datei darf höchstens {size} MB groß sein"
+    },
+    "urlUpload": {
+      "label": "URL-Adresse",
+      "placeholder": "URL-Adressen eingeben, eine pro Zeile",
+      "invalidAddressMessage": "Gültige HTTP- oder HTTPS-Adressen eingeben",
+      "invalidResponseMessage": "Ungültige URL-Adresse",
+      "typeMismatchMessage": "Der Dateityp passt nicht zum ausgewählten Typ",
+      "readFailedMessage": "Die Datei konnte nicht von der URL gelesen werden",
+      "localUpload": "Lokal hochladen"
+    },
+    "voice": {
+      "recordingUnavailableMessage": "Aufnahme nicht möglich: {reason}",
+      "recordingFailedMessage": "Aufnahme fehlgeschlagen: {reason}",
+      "transcribing": "Wird transkribiert …",
+      "emptyTranscriptMessage": "Keine Sprache erkannt",
+      "readContent": "Vorlesen",
+      "pauseReading": "Vorlesen pausieren",
+      "resumeReading": "Vorlesen fortsetzen",
+      "synthesisFailedMessage": "Sprachausgabe fehlgeschlagen",
+      "playbackFailedMessage": "Audiowiedergabe fehlgeschlagen"
+    },
+    "feedback": {
+      "positive": "Gefällt mir",
+      "cancelPositive": "„Gefällt mir“ entfernen",
+      "negative": "Gefällt mir nicht",
+      "cancelNegative": "„Gefällt mir nicht“ entfernen",
+      "positiveTitle": "Was hat Ihnen gefallen?",
+      "negativeTitle": "Sagen Sie uns, warum Sie unzufrieden waren",
+      "reasons": {
+        "accurate": "Inhalt korrekt",
+        "complete": "Inhalt vollständig",
+        "inaccurate": "Inhalt ungenau",
+        "incomplete": "Inhalt unvollständig"
+      },
+      "placeholder": "Erzählen Sie uns mehr über Ihre Erfahrung",
+      "cancelledMessage": "Feedback zurückgenommen",
+      "thanksMessage": "Vielen Dank für Ihr Feedback"
+    },
+    "knowledgeSource": {
+      "label": "Wissensquellen",
+      "empty": "Keine Wissensquellen",
+      "documentMissingMessage": "Das Originaldokument existiert nicht",
+      "noDownloadPermissionMessage": "Keine Berechtigung zum Herunterladen",
+      "loading": "PDF wird geladen …",
+      "loadFailedMessage": "PDF konnte nicht geladen werden",
+      "renderFailedMessage": "PDF-Darstellung fehlgeschlagen"
+    },
+    "filePreview": {
+      "loading": "Datei wird geladen …",
+      "loadFailedMessage": "Datei konnte nicht geladen werden",
+      "truncatedMessage": "Es werden nur die ersten {rows} Zeilen und {columns} Spalten angezeigt. Laden Sie die Datei herunter, um alles zu sehen."
+    },
+    "share": {
+      "label": "Teilen",
+      "title": "Geteilter Chat",
+      "copy": "Link kopieren",
+      "copiedMessage": "Freigabelink kopiert",
+      "loadFailedMessage": "Geteilter Inhalt konnte nicht geladen werden",
+      "empty": "Keine Unterhaltungen zum Teilen"
+    },
+    "export": {
+      "fileName": "Chat-Verlauf",
+      "attachment": "Anhang",
+      "image": "Bild exportieren",
+      "previewTitle": "Exportvorschau",
+      "previewFailedMessage": "Exportvorschau fehlgeschlagen. Warten Sie, bis der Inhalt geladen ist, und versuchen Sie es erneut",
+      "failedMessage": "Export fehlgeschlagen. Bitte später erneut versuchen"
+    },
+    "improve": {
+      "title": "Inhalt korrigieren",
+      "markTitle": "Anmerkungen anzeigen",
+      "relatedQuestion": {
+        "label": "Verwandte Frage",
+        "placeholder": "Verwandte Frage eingeben",
+        "requiredMessage": "Verwandte Frage ist erforderlich",
+        "lengthMessage": "Die verwandte Frage darf höchstens {max} Zeichen lang sein"
+      },
+      "titlePlaceholder": "Geben Sie diesem Inhalt einen Titel, damit er leichter zu verwalten und zu finden ist"
+    }
+  },
+  "folder": {
+    "actions": {
+      "create": "Ordner erstellen",
+      "createChild": "Unterordner erstellen",
+      "edit": "Ordner bearbeiten",
+      "moveTo": "Verschieben nach"
+    },
+    "sort": {
+      "createdAtAsc": "Älteste zuerst",
+      "createdAtDesc": "Neueste zuerst",
+      "nameAsc": "Name (A–Z)",
+      "nameDesc": "Name (Z–A)",
+      "custom": "Zum Sortieren ziehen"
+    },
+    "delete": {
+      "title": "Ordner löschen: {name}?",
+      "description": "Alle Ressourcen in diesem Ordner werden ebenfalls gelöscht."
+    }
+  },
+  "layout": {
+    "licenseMissingOrExpired": "Es wurde keine Lizenz hochgeladen oder die Lizenz ist abgelaufen.",
+    "upgrade": "Upgrade",
+    "returnWorkspace": "Zum Arbeitsbereich",
+    "project": "Projekt-URL",
+    "userManual": "Benutzerhandbuch",
+    "forum": "Forum-Support",
+    "about": {
+      "title": "Über",
+      "editions": {
+        "professional": "Professional Edition",
+        "enterprise": "Enterprise Edition",
+        "community": "Community Edition"
+      },
+      "fields": {
+        "corporation": "Autorisiert",
+        "expiresAt": "Ablaufzeitpunkt",
+        "edition": "Edition",
+        "version": "Version",
+        "serialNo": "Seriennummer"
+      },
+      "expiration": {
+        "expired": "Abgelaufen",
+        "soon": "Läuft bald ab",
+        "minutes": "Läuft in {count} Minute ab | Läuft in {count} Minuten ab",
+        "hours": "Läuft in {count} Stunde ab | Läuft in {count} Stunden ab",
+        "days": "Läuft in {count} Tag ab | Läuft in {count} Tagen ab"
+      },
+      "updateLicense": "Lizenz aktualisieren",
+      "copyright": "Alle Rechte vorbehalten",
+      "company": "FIT2CLOUD"
+    },
+    "slogan": "Die KI-Agentenplattform für Lernplattformen wie Moodle",
+    "collapseNavigation": "Navigation einklappen"
+  },
+  "model": {
+    "title": "Modelle",
+    "categories": {
+      "all": "Alle Modelle",
+      "shared": "Geteilte Modelle",
+      "public": "Öffentliche Modelle",
+      "private": "Private Modelle"
+    },
+    "select": {
+      "placeholder": "Modell auswählen"
+    },
+    "ai": {
+      "label": "KI-Modell",
+      "placeholder": "KI-Modell auswählen",
+      "requiredMessage": "KI-Modell ist erforderlich"
+    },
+    "provider": {
+      "label": "Anbieter",
+      "placeholder": "Anbieter auswählen",
+      "local": "Lokale Modelle",
+      "qianfan": "Qianfan",
+      "zhipu": "Zhipu AI",
+      "iflytek": "iFlytek Spark",
+      "volcengine": "Volcengine",
+      "tencentHunyuan": "Tencent Hunyuan",
+      "tencentCloud": "Tencent Cloud",
+      "aliyunBailian": "Alibaba Cloud Bailian"
+    },
+    "fields": {
+      "name": {
+        "label": "Modellname",
+        "placeholder": "Geben Sie dem Basismodell einen Namen",
+        "requiredMessage": "Modellname ist erforderlich",
+        "description": "Benutzerdefinierter Modellname in FredKI"
+      },
+      "type": {
+        "label": "Modelltyp",
+        "placeholder": "Modelltyp auswählen",
+        "requiredMessage": "Modelltyp ist erforderlich"
+      },
+      "baseModel": {
+        "label": "Basismodell",
+        "placeholder": "Auf „Modelle abrufen“ klicken, um die Liste zu laden, oder einen Modellnamen eingeben und Enter drücken",
+        "requiredMessage": "Basismodell ist erforderlich",
+        "description": "Für ein nicht aufgeführtes Modell den Namen eingeben und Enter drücken"
+      }
+    },
+    "types": {
+      "llm": {
+        "label": "LLM",
+        "description": "LLM: ein Sprachmodell für KI-Unterhaltungen in Agenten."
+      },
+      "embedding": {
+        "label": "Embedding",
+        "description": "Embedding: wandelt Dokumente der Wissensdatenbank in Vektoren um."
+      },
+      "reranker": {
+        "label": "Reranking",
+        "description": "Reranking: sortiert über mehrere Wege gefundene Abschnitte in erweiterten Agenten neu."
+      },
+      "stt": {
+        "label": "Spracherkennung",
+        "description": "Spracherkennung: wandelt Sprache in Text um, wenn die Spracherkennung im Agenten aktiviert ist."
+      },
+      "tts": {
+        "label": "Sprachausgabe",
+        "description": "Sprachausgabe: wandelt Text in Sprache um, wenn die Sprachwiedergabe im Agenten aktiviert ist."
+      },
+      "image": {
+        "label": "Bilderkennung",
+        "description": "Bilderkennung: versteht Bilder in erweiterten Agenten."
+      },
+      "tti": {
+        "label": "Bilderzeugung",
+        "description": "Bilderzeugung: ein Modell zum Erzeugen von Bildern in erweiterten Agenten."
+      },
+      "itv": {
+        "label": "Bild zu Video",
+        "description": "Bild zu Video: erzeugt Videos aus Bildern in erweiterten Agenten."
+      },
+      "ttv": {
+        "label": "Text zu Video",
+        "description": "Text zu Video: erzeugt Videos aus Text in erweiterten Agenten."
+      }
+    },
+    "actions": {
+      "add": "Modell hinzufügen",
+      "parameters": "Modellparameter",
+      "cancelDownload": "Download abbrechen",
+      "fetchModels": "Modelle abrufen"
+    },
+    "states": {
+      "unavailable": "Nicht verfügbar",
+      "downloading": "Wird heruntergeladen"
+    },
+    "messages": {
+      "missingOllama": "Modell {name} existiert nicht in Ollama",
+      "downloadFailed": "Basismodell {name}: Download fehlgeschlagen",
+      "baseModelsFallback": "Die offizielle Modellliste konnte nicht abgerufen werden. Es werden häufig genutzte, integrierte Modelle angezeigt."
+    },
+    "delete": {
+      "title": "Modell löschen: {name}?",
+      "description": "Dieses Modell ist mit {count} Ressource verknüpft und ist nach dem Löschen nicht mehr verfügbar. Bitte vorsichtig vorgehen. | Dieses Modell ist mit {count} Ressourcen verknüpft und ist nach dem Löschen nicht mehr verfügbar. Bitte vorsichtig vorgehen."
+    },
+    "parameters": {
+      "title": "Modellparameter",
+      "duplicateField": "Parameter „{name}“ existiert bereits",
+      "duplicateLabel": "Anzeigename „{name}“ existiert bereits"
+    },
+    "create": {
+      "selectProvider": "Anbieter auswählen",
+      "advancedSettings": "Erweiterte Einstellungen"
+    }
+  },
+  "overview": {
+    "title": "Übersicht",
+    "resources": {
+      "title": "Ressourcen",
+      "llm": "LLM",
+      "embedding": "Embedding"
+    },
+    "quickCreate": {
+      "title": "Schnell erstellen",
+      "applicationTitle": "Agent erstellen",
+      "applicationDescription": "Manuell aufbauen, mit KI erzeugen oder importieren",
+      "knowledgeTitle": "Wissensdatenbank erstellen",
+      "knowledgeDescription": "Aus lokalen Dokumenten, Websites und anderen Quellen erstellen",
+      "toolDescription": "Skripte, Workflows, MCP und andere Werkzeuge erstellen oder verbinden",
+      "modelDescription": "LLMs, Embedding-Modelle und mehr konfigurieren"
+    },
+    "monitoring": {
+      "title": "Monitoring",
+      "activeUsers": "Aktive Benutzer",
+      "newUsers": "Neue Benutzer",
+      "conversations": "Chats",
+      "totalTokens": "Tokens gesamt",
+      "satisfaction": "Benutzerzufriedenheit",
+      "approval": "Zustimmen",
+      "disapproval": "Ablehnen"
+    },
+    "ranking": {
+      "title": "Ranglisten",
+      "detailTitle": "Ranglisten-Details",
+      "agentTokens": "Token-Verbrauch · Top-Agenten",
+      "agentConversations": "Chats · Top-Agenten",
+      "userTokens": "Token-Verbrauch · Top-Benutzer",
+      "conversationCount": "Chats: {count}",
+      "averageTokens": "Ø {count} Tokens",
+      "averageRounds": "Ø {count} Runde/Benutzer | Ø {count} Runden/Benutzer",
+      "rank": "Rang",
+      "user": "Benutzer",
+      "applicationName": "Agent-Name",
+      "tokenUsage": "Token-Verbrauch",
+      "percentage": "Teilen",
+      "roundsPerUser": "Runden pro Benutzer",
+      "tokensPerRound": "Ø Tokens/Runde",
+      "userConversations": "Chats · Top-Benutzer",
+      "tokensPerChat": "Ø Tokens/Chat"
+    }
+  },
+  "portal": {
+    "label": "Portal",
+    "title": "Zugriffseinstellungen des Portals",
+    "loginTitle": "Portal-Anmeldung",
+    "name": {
+      "default": "Agentenportal",
+      "placeholder": "Portalnamen eingeben",
+      "requiredMessage": "Portalname ist erforderlich"
+    },
+    "access": {
+      "title": "Zugriffseinstellungen",
+      "web": {
+        "label": "Webzugriff",
+        "description": "Zugriff auf die Portalseite über ihre URL erlauben"
+      },
+      "agentApi": {
+        "label": "Chat-API für Agenten",
+        "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel über die API mit Agenten zu chatten"
+      },
+      "agentMcp": {
+        "label": "MCP-Dienst für Agenten",
+        "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel MCP-Dienste von Agenten aufzurufen"
+      },
+      "knowledgeMcp": {
+        "label": "MCP-Dienst für Wissensdatenbanken",
+        "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel MCP-Dienste für die Wissenssuche aufzurufen"
+      }
+    },
+    "cors": {
+      "title": "CORS-Einstellungen",
+      "placeholder": "Erlaubte Ursprünge eingeben. Wenn aktiviert und leer, sind alle Ursprünge erlaubt.\nEin Ursprung pro Zeile, zum Beispiel:\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+    },
+    "selectApplicationTitle": "Agent auswählen",
+    "noMatchingApplications": "Keine passenden Agenten",
+    "noAvailableApplications": "Keine Agenten verfügbar",
+    "noDescription": "Noch keine Beschreibung",
+    "clearConversations": "Chats löschen",
+    "clearAllDescription": "Der Chat-Verlauf aller Agenten wird gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "clearApplicationTitle": "Gesamten Chat-Verlauf dieses Agenten löschen?"
+  },
+  "tool": {
+    "title": "Werkzeuge",
+    "createTitle": "Werkzeug erstellen",
+    "editTitle": "Werkzeug bearbeiten",
+    "copyTitle": "Werkzeug kopieren",
+    "categories": {
+      "all": "Alle Werkzeuge",
+      "shared": "Geteilte Werkzeuge"
+    },
+    "fields": {
+      "name": {
+        "placeholder": "Werkzeugnamen eingeben",
+        "requiredMessage": "Werkzeugname ist erforderlich"
+      },
+      "code": {
+        "requiredMessage": "Python-Code ist erforderlich"
+      }
+    },
+    "skill": {
+      "label": "Skills",
+      "createTitle": "Skill erstellen",
+      "editTitle": "Skill bearbeiten",
+      "copyTitle": "Skill kopieren",
+      "name": {
+        "placeholder": "Skill-Namen eingeben",
+        "requiredMessage": "Skill-Name ist erforderlich"
+      },
+      "file": {
+        "label": "Skill-Datei",
+        "description": "ZIP-Datei unter {size} MB hochladen.",
+        "requiredMessage": "Skill-ZIP-Datei ist erforderlich",
+        "sizeLimitMessage": "Die Datei muss kleiner als {size} MB sein."
+      }
+    },
+    "workflow": {
+      "label": "Workflow",
+      "createTitle": "Workflow erstellen",
+      "editTitle": "Workflow bearbeiten",
+      "copyTitle": "Workflow kopieren",
+      "name": {
+        "placeholder": "Workflow-Namen eingeben",
+        "requiredMessage": "Workflow-Name ist erforderlich"
+      }
+    },
+    "mcp": {
+      "label": "MCP",
+      "createTitle": "MCP-Werkzeug erstellen",
+      "editTitle": "MCP-Werkzeug bearbeiten",
+      "copyTitle": "MCP-Werkzeug kopieren",
+      "serviceTitle": "MCP-Server",
+      "settingsTitle": "MCP-Einstellungen",
+      "customService": "Eigener MCP-Server",
+      "name": {
+        "placeholder": "Namen des MCP-Werkzeugs eingeben",
+        "requiredMessage": "Name des MCP-Werkzeugs ist erforderlich"
+      },
+      "config": {
+        "description": "Nur SSE und Streamable HTTP werden unterstützt",
+        "requiredMessage": "MCP-Serverkonfiguration ist erforderlich",
+        "invalidMessage": "MCP-Serverkonfiguration als gültiges JSON-Objekt eingeben.",
+        "invalidJsonMessage": "Die MCP-Serverkonfiguration muss gültiges JSON sein."
+      },
+      "tools": {
+        "label": "MCP-Werkzeuge",
+        "placeholder": "MCP-Werkzeuge auswählen",
+        "requiredMessage": "Mindestens ein MCP-Werkzeug ist erforderlich"
+      }
+    },
+    "dataSource": {
+      "createTitle": "Datenquelle erstellen",
+      "editTitle": "Datenquelle bearbeiten",
+      "copyTitle": "Datenquelle kopieren",
+      "name": {
+        "placeholder": "Namen der Datenquelle eingeben",
+        "requiredMessage": "Name der Datenquelle ist erforderlich"
+      },
+      "code": {
+        "requiredMessage": "Python-Code ist erforderlich"
+      }
+    },
+    "store": {
+      "title": "Werkzeug-Store",
+      "categories": {
+        "webSearch": "Websuche",
+        "databaseSearch": "Datenbankabfragen"
+      },
+      "searchResults": "{count} passendes Werkzeug | {count} passende Werkzeuge",
+      "apply": "Werkzeug verwenden",
+      "addTitle": "Werkzeug hinzufügen"
+    },
+    "help": {
+      "shownWhenUsed": "Bei der Werkzeugnutzung angezeigt",
+      "hiddenWhenUsed": "Bei der Werkzeugnutzung ausgeblendet"
+    },
+    "initParams": {
+      "title": "Startparameter"
+    },
+    "inputParams": {
+      "name": {
+        "label": "Parametername",
+        "placeholder": "Parameternamen eingeben",
+        "requiredMessage": "Parametername ist erforderlich"
+      },
+      "description": {
+        "label": "Parameterbeschreibung",
+        "placeholder": "Parameterbeschreibung eingeben"
+      }
+    },
+    "pythonCode": {
+      "title": "Werkzeug-Code (Python)",
+      "generate": {
+        "title": "Python-Code erzeugen",
+        "placeholder": "Beschreiben Sie, was das Werkzeug tun soll",
+        "empty": "Der erzeugte Python-Code erscheint hier"
+      }
+    },
+    "debug": {
+      "run": "Ausführen",
+      "resultTitle": "Ergebnis der Ausführung",
+      "runSuccess": "Ausführung erfolgreich",
+      "runFailed": "Ausführung fehlgeschlagen",
+      "failureMessage": "Das Werkzeug konnte nicht ausgeführt werden.",
+      "debugResultTitle": "Debug-Ergebnis",
+      "answering": "Antwortet",
+      "requestFailedMessage": "Debug-Anfrage fehlgeschlagen ({status})",
+      "noResponseMessage": "Keine Debug-Antwort erhalten",
+      "failedMessage": "Debuggen fehlgeschlagen"
+    },
+    "delete": {
+      "title": "Werkzeug löschen: {name}?",
+      "description": "{count} Ressource nutzt dieses Werkzeug und funktioniert nach dem Löschen nicht mehr. | {count} Ressourcen nutzen dieses Werkzeug und funktionieren nach dem Löschen nicht mehr.",
+      "batchTitle": "{count} ausgewähltes Werkzeug löschen? | {count} ausgewählte Werkzeuge löschen?"
+    },
+    "disable": {
+      "title": "Werkzeug deaktivieren: {name}?",
+      "description": "Ressourcen, die dieses Werkzeug nutzen, schlagen bei der Ausführung fehl."
+    },
+    "messages": {
+      "publishBeforeEnabling": "Veröffentlichen Sie den Workflow, bevor Sie dieses Werkzeug aktivieren.",
+      "createUnsupported": "In der Ressourcenverwaltung können keine Werkzeuge erstellt werden.",
+      "missingWorkspace": "Dem Werkzeug fehlen Informationen zum Arbeitsbereich"
+    },
+    "updateVersion": {
+      "action": "Version aktualisieren",
+      "title": "Werkzeug aktualisieren: {name}?",
+      "description": "Das Aktualisieren kann Ressourcen beeinflussen, die dieses Werkzeug nutzen.",
+      "success": "Version erfolgreich aktualisiert"
+    }
+  },
+  "trigger": {
+    "title": "Auslöser",
+    "createTitle": "Auslöser erstellen",
+    "editTitle": "Auslöser bearbeiten",
+    "fields": {
+      "name": {
+        "label": "Name des Auslösers",
+        "placeholder": "Namen des Auslösers eingeben",
+        "requiredMessage": "Name des Auslösers ist erforderlich"
+      }
+    },
+    "scheduled": {
+      "label": "Zeitgesteuerter Auslöser",
+      "description": "Aufgaben zum geplanten Zeitpunkt ausführen",
+      "period": {
+        "label": "Zeitplan",
+        "placeholder": "Zeitplan auswählen",
+        "requiredMessage": "Zeitplan ist erforderlich"
+      }
+    },
+    "event": {
+      "label": "Ereignis-Auslöser",
+      "description": "Aufgaben bei einem Ereignis ausführen",
+      "url": {
+        "label": "Ereignis-URL"
+      },
+      "token": {
+        "requiredMessage": "Bearer-Token ist erforderlich"
+      }
+    },
+    "requestParameters": {
+      "title": "Anfrageparameter",
+      "addTitle": "Anfrageparameter hinzufügen",
+      "editTitle": "Anfrageparameter bearbeiten",
+      "name": {
+        "label": "Parametername",
+        "placeholder": "Parameternamen eingeben",
+        "requiredMessage": "Parametername ist erforderlich",
+        "duplicateMessage": "Parametername existiert bereits"
+      },
+      "dataType": {
+        "placeholder": "Datentyp auswählen",
+        "requiredMessage": "Parametertyp ist erforderlich"
+      }
+    },
+    "taskExecution": {
+      "label": "Aufgabenausführung",
+      "task": "Ausgelöste Aufgabe",
+      "triggerInput": "Eingabe des Auslösers",
+      "requiredMessage": "Mindestens eine Aufgabe ist erforderlich",
+      "invalidReferenceMessage": "Gültigen Anfrageparameter des Ereignisses auswählen oder auf „Eigene“ wechseln",
+      "triggerFailed": "Auslösen fehlgeschlagen"
+    },
+    "labels": {
+      "task": "Aufgaben",
+      "nextRunTime": "Nächste Ausführung"
+    },
+    "delete": {
+      "title": "Auslöser löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Auslöser löschen? | {count} ausgewählte Auslöser löschen?",
+      "description": "Beim Löschen werden die Aufgaben des Auslösers gestoppt und die zugehörigen Ausführungsprotokolle gelöscht."
+    }
+  },
+  "apiKey": {
+    "delete": {
+      "title": "API-Schlüssel löschen: {name}?",
+      "description": "Dienste mit diesem API-Schlüssel können danach nicht mehr auf die API zugreifen. Bitte vorsichtig vorgehen."
+    },
+    "editTitle": "API-Schlüssel bearbeiten",
+    "safetyHint": "Bewahren Sie diesen Schlüssel sicher auf und geben Sie ihn nicht weiter.",
+    "gotIt": "Verstanden",
+    "expiration": {
+      "label": "Ablaufzeitpunkt",
+      "placeholder": "Ablaufzeitpunkt auswählen",
+      "requiredMessage": "Ablaufzeitpunkt ist erforderlich",
+      "futureMessage": "Einen Ablaufzeitpunkt in der Zukunft wählen",
+      "never": "Läuft nie ab",
+      "expired": "Abgelaufen",
+      "validDays": "{count} Tag gültig | {count} Tage gültig",
+      "minutes": "Läuft in {count} Minute ab | Läuft in {count} Minuten ab",
+      "hours": "Läuft in {count} Stunde ab | Läuft in {count} Stunden ab",
+      "days": "Läuft in {count} Tag ab | Läuft in {count} Tagen ab"
+    },
+    "cors": {
+      "label": "CORS-Einstellungen",
+      "opened": "Aktiviert",
+      "closed": "Nicht aktiviert",
+      "placeholder": "Erlaubte Ursprünge eingeben. Leer bedeutet keine Einschränkung.\nEin Ursprung pro Zeile, zum Beispiel:"
+    },
+    "chatUser": {
+      "label": "Mein API-Schlüssel",
+      "description": "Jeder Benutzer hat einen API-Schlüssel, der an den aktuellen Chat-Benutzer mit denselben Rechten gebunden ist. Beim Zurücksetzen wird der alte Schlüssel sofort ungültig",
+      "agentChat": "Agenten-Chat",
+      "knowledgeRetrieval": "Wissenssuche"
+    }
+  },
+  "auth": {
+    "enableAuthentication": "{provider}-Anmeldung aktivieren",
+    "fields": {
+      "username": {
+        "placeholder": "Benutzername",
+        "requiredMessage": "Benutzername ist erforderlich"
+      },
+      "password": {
+        "label": "Passwort",
+        "placeholder": "Passwort",
+        "requiredMessage": "Passwort ist erforderlich"
+      },
+      "verificationCode": {
+        "placeholder": "Bestätigungscode",
+        "requiredMessage": "Bestätigungscode ist erforderlich"
+      },
+      "email": {
+        "placeholder": "E-Mail",
+        "requiredMessage": "E-Mail ist erforderlich",
+        "invalidMessage": "Gültige E-Mail-Adresse eingeben"
+      },
+      "authEndpoint": {
+        "label": "Autorisierungs-Endpunkt",
+        "placeholder": "Autorisierungs-Endpunkt eingeben",
+        "requiredMessage": "Autorisierungs-Endpunkt ist erforderlich"
+      },
+      "tokenEndpoint": {
+        "label": "Token-Endpunkt",
+        "placeholder": "Token-Endpunkt eingeben",
+        "requiredMessage": "Token-Endpunkt ist erforderlich"
+      },
+      "userInfoEndpoint": {
+        "label": "Benutzerinfo-Endpunkt",
+        "placeholder": "Benutzerinfo-Endpunkt eingeben",
+        "requiredMessage": "Benutzerinfo-Endpunkt ist erforderlich"
+      },
+      "clientId": {
+        "label": "Client-ID",
+        "placeholder": "Client-ID eingeben",
+        "requiredMessage": "Client-ID ist erforderlich"
+      },
+      "clientSecret": {
+        "label": "Client-Secret",
+        "placeholder": "Client-Secret eingeben",
+        "requiredMessage": "Client-Secret ist erforderlich"
+      },
+      "fieldMapping": {
+        "label": "Feldzuordnung",
+        "placeholder": "Feldzuordnung eingeben",
+        "requiredMessage": "Feldzuordnung ist erforderlich"
+      },
+      "callbackUrl": {
+        "label": "Callback-URL",
+        "placeholder": "Callback-URL eingeben",
+        "requiredMessage": "Callback-URL ist erforderlich"
+      }
+    },
+    "login": {
+      "label": "Anmelden",
+      "now": "Anmelden",
+      "description": "Andere Anmeldemethoden",
+      "sdkLoadFailed": "Anmelde-SDK konnte nicht geladen werden: {source}"
+    },
+    "loginSettings": {
+      "title": "Anmeldeeinstellungen",
+      "method": {
+        "label": "Anmeldemethoden",
+        "requiredMessage": "Anmeldemethode ist erforderlich",
+        "minSelectionMessage": "Mindestens eine Anmeldemethode ist erforderlich"
+      },
+      "defaultMethod": {
+        "label": "Standard-Anmeldemethode",
+        "requiredMessage": "Standard-Anmeldemethode ist erforderlich",
+        "placeholder": "Standard-Anmeldemethode auswählen"
+      },
+      "failurePrefix": "Nach",
+      "captcha": {
+        "label": "CAPTCHA-Einstellungen für die Kontoanmeldung",
+        "failureSuffix": "fehlgeschlagenem Anmeldeversuch CAPTCHA anzeigen | fehlgeschlagenen Anmeldeversuchen CAPTCHA anzeigen",
+        "disabledHint": "-1 eingeben, um CAPTCHA auszublenden"
+      },
+      "lockout": {
+        "failureSuffix": "fehlgeschlagenem Anmeldeversuch | fehlgeschlagenen Anmeldeversuchen",
+        "durationPrefix": "das Konto sperren für"
+      },
+      "defaultRole": "Standardrolle für Benutzer aus Fremdsystemen"
+    },
+    "methods": {
+      "local": "Kontoanmeldung",
+      "ldap": "LDAP",
+      "cas": "CAS",
+      "oidc": "OIDC",
+      "oauth2": "OAuth2",
+      "saml2": "SAML2",
+      "dingtalk": "DingTalk Anwendung",
+      "lark": "Lark Anwendung",
+      "wecom": "Enterprise WeChat Anwendung"
+    },
+    "ldap": {
+      "server": {
+        "label": "LDAP-Adresse",
+        "placeholder": "LDAP-Adresse eingeben",
+        "requiredMessage": "Serveradresse ist erforderlich"
+      },
+      "bindDn": {
+        "label": "Bind-DN",
+        "placeholder": "Bind-DN eingeben",
+        "requiredMessage": "Bind-DN ist erforderlich"
+      },
+      "password": {
+        "placeholder": "Passwort eingeben"
+      },
+      "userOu": {
+        "label": "Benutzer-OU",
+        "placeholder": "Benutzer-OU eingeben",
+        "requiredMessage": "Benutzerverzeichnis (OU) ist erforderlich"
+      },
+      "userFilter": {
+        "label": "Benutzerfilter",
+        "placeholder": "Benutzerfilter eingeben",
+        "requiredMessage": "Benutzerfilter ist erforderlich"
+      },
+      "attributeMapping": {
+        "label": "LDAP-Attributzuordnung",
+        "placeholder": "LDAP-Attributzuordnung eingeben",
+        "requiredMessage": "Feldzuordnung ist erforderlich"
+      }
+    },
+    "cas": {
+      "validateUrl": {
+        "label": "Validierungs-URL",
+        "placeholder": "Validierungs-URL eingeben",
+        "requiredMessage": "Validierungs-URL ist erforderlich"
+      }
+    },
+    "oauth2": {
+      "scope": {
+        "label": "Scope",
+        "placeholder": "Scope eingeben",
+        "requiredMessage": "Scope ist erforderlich"
+      }
+    },
+    "saml2": {
+      "requestSigning": "Signierung der Anfragen aktivieren",
+      "assertionSigning": "Signierung der Assertions aktivieren"
+    },
+    "qrCode": {
+      "label": "Anmeldung per QR-Code",
+      "title": "Mit {provider}-QR-Code anmelden",
+      "scanHint": "QR-Code mit {provider} scannen, um sich anzumelden",
+      "validate": "Validieren",
+      "valid": "Gültig",
+      "messages": {
+        "sdkLoadFailed": "Das QR-Code-SDK von {provider} konnte nicht geladen werden",
+        "validationSuccess": "Erfolgreich geprüft",
+        "validationFailed": "Validierung fehlgeschlagen"
+      }
+    },
+    "dingtalkClient": {
+      "messages": {
+        "missingCode": "DingTalk hat keinen Autorisierungscode zurückgegeben",
+        "authorizationFailed": "DingTalk-Autorisierung fehlgeschlagen. Bitte eine andere Anmeldemethode verwenden."
+      }
+    },
+    "larkClient": {
+      "messages": {
+        "missingCode": "Feishu hat keinen Autorisierungscode zurückgegeben",
+        "authorizationFailed": "Feishu-Autorisierung fehlgeschlagen. Bitte eine andere Anmeldemethode verwenden."
+      }
+    },
+    "changePassword": {
+      "title": "Passwort ändern",
+      "forgotPassword": "Passwort vergessen",
+      "newPassword": {
+        "label": "Neues Passwort",
+        "placeholder": "Neues Passwort (6–20 Zeichen)",
+        "requiredMessage": "Neues Passwort ist erforderlich"
+      },
+      "confirmPassword": {
+        "label": "Passwort bestätigen",
+        "placeholder": "Neues Passwort bestätigen",
+        "requiredMessage": "Passwortbestätigung ist erforderlich",
+        "mismatchMessage": "Die Passwörter stimmen nicht überein"
+      },
+      "actions": {
+        "backToLogin": "Zurück zur Anmeldung",
+        "sendCode": "Code senden",
+        "resendCode": "Erneut senden"
+      },
+      "messages": {
+        "codeSent": "Bestätigungscode gesendet. Bitte prüfen Sie Ihre E-Mails.",
+        "passwordReset": "Passwort zurückgesetzt. Melden Sie sich mit dem neuen Passwort an."
+      },
+      "encryptionFailedMessage": "Passwortverschlüsselung fehlgeschlagen. Seite neu laden und erneut versuchen.",
+      "successMessage": "Passwort erfolgreich geändert. Bitte erneut anmelden.",
+      "chatEncryptionFailedMessage": "Passwortverschlüsselung fehlgeschlagen. Neu laden und erneut versuchen."
+    },
+    "logout": {
+      "label": "Abmelden"
+    }
+  },
+  "authorization": {
+    "chatUserTitle": "Berechtigung für Chat-Benutzer",
+    "byGroup": "Nach Benutzergruppe",
+    "byUser": "Nach Benutzer",
+    "autoAuthorization": "Automatische Berechtigung",
+    "authorized": "Autorisiert",
+    "authorize": "Berechtigen",
+    "resource": {
+      "title": "Ressourcenberechtigung",
+      "permissionTitle": "Ressourcenberechtigungen konfigurieren",
+      "scope": {
+        "label": "Ressourcenumfang",
+        "current": "Nur aktuelle Ressource",
+        "includeChildren": "Alle Unterressourcen einbeziehen"
+      }
+    },
+    "permission": {
+      "label": "Berechtigungen",
+      "operationLabel": "Bedienrechte",
+      "configure": "Berechtigungen konfigurieren",
+      "notAuthorized": {
+        "label": "Kein Zugriff"
+      },
+      "view": {
+        "label": "Ansehen",
+        "description": "Diese Ressource nur ansehen und nutzen"
+      },
+      "manage": {
+        "label": "Verwalten",
+        "description": "Diese Ressource bearbeiten und löschen"
+      },
+      "role": {
+        "label": "Nach Benutzerrolle",
+        "description": "Zugriff auf diese Ressource anhand der Rollenrechte des Benutzers gewähren"
+      }
+    },
+    "workspace": {
+      "title": "Arbeitsbereiche berechtigen",
+      "description": "Berechtigte Arbeitsbereiche können diese Ressource nutzen.",
+      "select": "Arbeitsbereiche auswählen",
+      "whiteList": "Positivliste",
+      "blackList": "Sperrliste"
+    }
+  },
+  "dynamicForm": {
+    "types": {
+      "textInput": "Texteingabe",
+      "textareaInput": "Mehrzeilige Texteingabe",
+      "jsonInput": "JSON-Eingabe",
+      "passwordInput": "Passworteingabe",
+      "singleSelect": "Einfachauswahl",
+      "multiSelect": "Mehrfachauswahl",
+      "radioCard": "Auswahlkarten",
+      "radioRow": "Auswahlkarten in einer Zeile",
+      "multiRow": "Mehrfach-Auswahlkarten in einer Zeile",
+      "slider": "Schieberegler",
+      "switchInput": "Schalter",
+      "datePicker": "Datum",
+      "uploadInput": "Datei-Upload",
+      "model": "Modell",
+      "knowledge": "Wissensdatenbank",
+      "treeSelect": "Baumauswahl"
+    },
+    "tabs": {
+      "visibility": "Sichtbarkeit",
+      "label": "Reiter"
+    },
+    "fields": {
+      "parameter": {
+        "label": "Parameter",
+        "placeholder": "Parameter eingeben",
+        "selectPlaceholder": "Parameter auswählen",
+        "requiredMessage": "Parameter ist erforderlich",
+        "selectRequiredMessage": "Parameter ist erforderlich"
+      },
+      "displayName": {
+        "label": "Name der Wissensdatenbank",
+        "placeholder": "Namen eingeben",
+        "requiredMessage": "Anzeigename ist erforderlich"
+      },
+      "tooltip": {
+        "label": "Parameterbeschreibung",
+        "placeholder": "Parameterbeschreibung eingeben"
+      },
+      "required": {
+        "label": "Erforderlich",
+        "columnLabel": "Erforderlich"
+      },
+      "inputType": {
+        "label": "Typ der Wissensdatenbank",
+        "placeholder": "Typ auswählen",
+        "requiredMessage": "Typ ist erforderlich"
+      },
+      "defaultValue": {
+        "label": "Standard",
+        "placeholder": "Standardwert eingeben",
+        "requiredMessage": "Standardwert ist erforderlich",
+        "selectRequiredMessage": "Standardwert ist erforderlich",
+        "datePlaceholder": "Datum auswählen"
+      },
+      "optionLabel": {
+        "label": "Tag",
+        "placeholder": "Bezeichnung eingeben",
+        "requiredMessage": "Bezeichnung ist erforderlich",
+        "treePlaceholder": "Bezeichnung der Option eingeben"
+      },
+      "optionValue": {
+        "label": "Optionswert",
+        "placeholder": "Optionswert eingeben",
+        "requiredMessage": "Optionswert ist erforderlich"
+      },
+      "minLength": {
+        "requiredMessage": "Mindestlänge erforderlich"
+      },
+      "maxLength": {
+        "requiredMessage": "Maximallänge erforderlich"
+      },
+      "min": {
+        "requiredMessage": "Mindestwert erforderlich"
+      },
+      "max": {
+        "requiredMessage": "Höchstwert erforderlich"
+      },
+      "step": {
+        "label": "Schrittweite",
+        "requiredMessage": "Schrittweite erforderlich",
+        "invalidMessage": "Schrittweite darf nicht null sein"
+      },
+      "dateType": {
+        "label": "Datumstyp",
+        "placeholder": "Datumstyp auswählen"
+      },
+      "format": {
+        "label": "Format",
+        "placeholder": "Format auswählen"
+      },
+      "reference": {
+        "selectRequiredMessage": "Variablenverweis ist erforderlich",
+        "invalidMessage": "Ungültiges Format des Variablenverweises",
+        "notFoundMessage": "Variablenverweis nicht gefunden"
+      },
+      "model": {
+        "requiredMessage": "Modell ist erforderlich"
+      },
+      "knowledge": {
+        "requiredMessage": "Wissensdatenbank ist erforderlich",
+        "placeholder": "Wissensdatenbank auswählen"
+      },
+      "availableKnowledge": {
+        "requiredMessage": "Verfügbare Wissensdatenbank ist erforderlich",
+        "label": "Verfügbare Wissensdatenbanken",
+        "placeholder": "Verfügbare Wissensdatenbanken auswählen"
+      },
+      "variable": {
+        "requiredMessage": "Variable ist erforderlich",
+        "placeholder": "Variable auswählen"
+      },
+      "comparisonValue": {
+        "placeholder": "Vergleichswert eingeben",
+        "selectPlaceholder": "Vergleichswert auswählen",
+        "requiredMessage": "Vergleichswert ist erforderlich",
+        "selectRequiredMessage": "Vergleichswert ist erforderlich"
+      },
+      "fileTypes": {
+        "requiredMessage": "Auswahl des Dateityps ist erforderlich",
+        "label": "Dateitypen"
+      },
+      "options": {
+        "requiredMessage": "Mindestens eine Option ist erforderlich",
+        "label": "Optionen"
+      },
+      "defaultKnowledge": {
+        "label": "Standard-Wissensdatenbank"
+      },
+      "availableModels": {
+        "label": "Verfügbare Modelle"
+      },
+      "defaultModel": {
+        "label": "Standardmodell"
+      },
+      "fileCount": {
+        "label": "Max. Dateien pro Upload"
+      },
+      "fileSize": {
+        "label": "Maximale Größe pro Datei (MB)"
+      },
+      "assignment": {
+        "label": "Zuweisungsart"
+      },
+      "showInput": {
+        "label": "Eingabe anzeigen"
+      }
+    },
+    "options": {
+      "showDefault": "Standardwert anzeigen",
+      "unselected": "Nicht ausgewählt",
+      "multiple": "Mehrfachauswahl erlauben",
+      "year": "Jahr",
+      "month": "Monat",
+      "date": "Datum",
+      "datetime": "Datum und Uhrzeit",
+      "all": "alle",
+      "any": "beliebige"
+    },
+    "labels": {
+      "textLength": "Textlänge",
+      "range": "Wertebereich",
+      "allDocuments": "Alle Dokumente"
+    },
+    "messages": {
+      "completeOption": "Mindestens ein vollständiger Eintrag ist erforderlich",
+      "parentNotFound": "Übergeordneter Knoten nicht gefunden",
+      "emptyOption": "Ein vollständiges Paar aus Bezeichnung und Optionswert ist erforderlich"
+    },
+    "tree": {
+      "addRoot": "Hauptoption hinzufügen",
+      "addChild": "Unteroption hinzufügen",
+      "delete": {
+        "title": "Option löschen: {name}?"
+      }
+    },
+    "visibility": {
+      "show": "Bedingungen anzeigen",
+      "hide": "Bedingungen ausblenden",
+      "match": "{condition} Bedingungen erfüllen"
+    },
+    "help": {
+      "jsonFormat": "Der Variablenwert muss gültiges JSON sein",
+      "referenceOptions": "Der Variablenwert muss folgendem Format entsprechen:\n[\n  {'{'}\n    \"label\": \"xx\",\n    \"value\": \"xx\",\n    \"default\": false\n  {'}'}\n]\nlabel: erforderliche Bezeichnung\nvalue: erforderlicher Wert\ndefault: ob dies die Standardoption ist"
+    },
+    "upload": {
+      "segmentation": "Vereinheitlichen Sie die Abschnitts-Trennzeichen, bevor Sie Dateien hochladen.",
+      "duplicateName": "Dateiname existiert bereits",
+      "sizeLimit": "Die Datei darf höchstens {size} MB groß sein",
+      "countLimit": "Sie können höchstens {count} Datei hochladen | Sie können höchstens {count} Dateien hochladen"
+    },
+    "operators": {
+      "is_null": "Ist leer",
+      "is_not_null": "Ist nicht leer",
+      "contain": "Enthält",
+      "not_contain": "Enthält nicht",
+      "eq": "Ist gleich",
+      "not_eq": "Ist ungleich",
+      "ge": "Größer oder gleich",
+      "gt": "Größer als",
+      "le": "Kleiner oder gleich",
+      "lt": "Kleiner als",
+      "len_eq": "Länge ist gleich",
+      "len_ge": "Länge größer oder gleich",
+      "len_gt": "Länge größer als",
+      "len_le": "Länge kleiner oder gleich",
+      "len_lt": "Länge kleiner als",
+      "is_true": "Ist wahr",
+      "is_not_true": "Ist nicht wahr",
+      "start_with": "Beginnt mit",
+      "end_with": "Endet mit",
+      "regex": "Entspricht regulärem Ausdruck",
+      "wildcard": "Entspricht Platzhalter"
+    }
+  },
+  "execution": {
+    "records": {
+      "title": "Ausführungsverlauf",
+      "view": "Ausführungsverlauf anzeigen",
+      "resourceType": "Ressourcentyp",
+      "executionTime": "Ausführungszeit",
+      "initiator": "Ausgelöst von",
+      "triggerSource": "Auslösequelle"
+    },
+    "details": {
+      "title": "Ausführungsdetails",
+      "empty": "Keine Ausführungsdetails",
+      "input": "Eingabe",
+      "output": "Ausgabe",
+      "inputParams": "Eingabeparameter",
+      "outputParams": "Ausgabeparameter",
+      "retrievalContent": "Suchinhalt",
+      "currentChat": "Aktueller Chat",
+      "history": "Verlauf",
+      "answer": "Antwort",
+      "errorMessage": "Fehlermeldung",
+      "errorLog": "Fehlerprotokoll"
+    },
+    "result": {
+      "title": "Ausführungsergebnis",
+      "success": "Ausführung erfolgreich",
+      "failure": "Ausführung fehlgeschlagen"
+    },
+    "cancel": {
+      "label": "Ausführung abbrechen",
+      "title": "Aktuelle Ausführung abbrechen?"
+    }
+  },
+  "common": {
+    "labels": {
+      "duration": "Dauer",
+      "creator": "Ersteller",
+      "operation": "Aktionen",
+      "createdOn": "erstellt am",
+      "createTime": "Erstellt am",
+      "updateTime": "Aktualisiert am",
+      "all": "Alle",
+      "other": "Andere",
+      "selected": "Ausgewählt",
+      "details": "Details",
+      "basicInfo": "Basisinformationen",
+      "type": "Typ der Wissensdatenbank",
+      "settings": "Einstellungen",
+      "example": "Beispiel",
+      "question": "Abruf-Frage",
+      "language": "Sprache",
+      "apiDoc": "API-Dokumentation",
+      "remark": "Bemerkungen",
+      "file": "Datei",
+      "source": "Quelle",
+      "dataType": "Datentyp",
+      "ipAddress": "IP-Adresse",
+      "result": "Ergebnis"
+    },
+    "name": {
+      "label": "Name der Wissensdatenbank",
+      "placeholder": "Namen eingeben",
+      "requiredMessage": "Name ist erforderlich",
+      "copySuffix": "Kopie"
+    },
+    "title": {
+      "label": "Titel des Abschnitts",
+      "placeholder": "Titel eingeben",
+      "requiredMessage": "Titel ist erforderlich"
+    },
+    "description": {
+      "label": "Beschreibung der Wissensdatenbank",
+      "placeholder": "Beschreibung eingeben"
+    },
+    "content": {
+      "label": "Abschnittsinhalt",
+      "placeholder": "Inhalt eingeben",
+      "requiredMessage": "Inhalt ist erforderlich",
+      "lengthMessage": "Der Inhalt darf höchstens {max} Zeichen lang sein"
+    },
+    "status": {
+      "label": "Aktivierungsstatus",
+      "activeLabel": "Aktivierungsstatus",
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "pending": "In Warteschlange",
+      "running": "Läuft",
+      "generating": "Wird generiert",
+      "success": "Erfolgreich",
+      "failure": "Fehlgeschlagen",
+      "canceling": "Wird abgebrochen",
+      "canceled": "Abgebrochen"
+    },
+    "options": {
+      "yes": "Ja",
+      "no": "Nein",
+      "reference": "Verweis",
+      "referenceParameter": "Parameterverweis",
+      "referenceVariable": "Variablenverweis",
+      "custom": "Benutzerdefiniert"
+    },
+    "dateRange": {
+      "lastDays": "Letzte {days} Tage",
+      "lastHalfYear": "Letzte 6 Monate",
+      "startDate": "Startdatum",
+      "endDate": "Enddatum"
+    },
+    "relativeTime": {
+      "justNow": "Gerade eben",
+      "minutesAgo": "vor {count} Minute | vor {count} Minuten",
+      "hoursAgo": "vor {count} Stunde | vor {count} Stunden",
+      "daysAgo": "vor {count} Tag | vor {count} Tagen"
+    },
+    "schedule": {
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "interval": "In Intervallen",
+      "every": "Alle",
+      "day": "Tag",
+      "weekdays": {
+        "monday": "Montag",
+        "tuesday": "Dienstag",
+        "wednesday": "Mittwoch",
+        "thursday": "Donnerstag",
+        "friday": "Freitag",
+        "saturday": "Samstag",
+        "sunday": "Sonntag"
+      },
+      "units": {
+        "days": "Tag | Tage",
+        "weeks": "Woche | Wochen",
+        "months": "Monat | Monate",
+        "hours": "Stunden",
+        "minutes": "Minuten"
+      },
+      "cron": {
+        "label": "Cron-Ausdruck",
+        "placeholder": "Cron-Ausdruck eingeben (z. B. 0 0 1 * *)",
+        "requiredMessage": "Cron-Ausdruck ist erforderlich",
+        "invalidMessage": "Gültigen Cron-Ausdruck eingeben (Minute Stunde Tag Monat Wochentag)"
+      },
+      "switchToPreset": "Zu vordefiniertem Zeitplan wechseln",
+      "switchToCron": "Zum Cron-Ausdruck wechseln"
+    },
+    "parameters": {
+      "add": "Parameter hinzufügen",
+      "edit": "Parameter bearbeiten",
+      "settingsTitle": "Parametereinstellungen"
+    },
+    "configuration": {
+      "label": "Konfigurieren",
+      "title": "Konfiguration von {name}",
+      "unconfigured": "Nicht konfiguriert"
+    },
+    "actions": {
+      "manage": "Verwalten",
+      "edit": "Bearbeiten",
+      "rename": "Umbenennen",
+      "replace": "Originaldokument ersetzen",
+      "delete": "Löschen",
+      "remove": "Entfernen",
+      "cancel": "Abbrechen",
+      "retry": "Erneut versuchen",
+      "regenerate": "Neu generieren",
+      "reload": "Neu laden",
+      "clear": "Leeren",
+      "reset": "Zurücksetzen",
+      "restoreDefault": "Standard wiederherstellen",
+      "save": "Speichern",
+      "publish": "Veröffentlichen",
+      "add": "Komponente hinzufügen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "previousItem": "Zurück",
+      "nextItem": "Weiter",
+      "expand": "Erweitern",
+      "collapse": "Einklappen",
+      "uploadFiles": "Dateien hochladen",
+      "create": "Erstellen",
+      "quickCreate": "Schnell erstellen",
+      "createFromImport": "Aus Datei erstellen",
+      "copy": "Kopie",
+      "import": "Importieren",
+      "export": "Exportieren",
+      "relate": "Verknüpfen",
+      "unrelate": "Verknüpfung aufheben",
+      "batchSelect": "Mehrfachauswahl",
+      "selectAll": "Alle auswählen",
+      "cancelSelection": "Auswahl aufheben",
+      "enable": "Aktivieren",
+      "disable": "Deaktivieren",
+      "saveAndEnable": "Speichern und aktivieren",
+      "comfirm": "OK",
+      "submit": "Absenden",
+      "testConnection": "Verbindung testen",
+      "debug": "Debuggen",
+      "download": "Herunterladen",
+      "fullscreen": "Vollbild",
+      "send": "Senden",
+      "back": "Zurück"
+    },
+    "dialogs": {
+      "notice": "Hinweis",
+      "deleteWarning": "Diese Aktion kann nicht rückgängig gemacht werden.",
+      "unsavedChanges": "Ohne Speichern der Änderungen verlassen?"
+    },
+    "messages": {
+      "saveSuccess": "Erfolgreich gespeichert",
+      "editSuccess": "Erfolgreich bearbeitet",
+      "settingsSuccess": "Einstellungen erfolgreich übernommen",
+      "publishSuccess": "Erfolgreich veröffentlicht",
+      "deleteSuccess": "Erfolgreich gelöscht",
+      "clearSuccess": "Erfolgreich geleert",
+      "batchDeleteSuccess": "Erfolgreich gesammelt gelöscht",
+      "createSuccess": "Erfolgreich erstellt",
+      "copySuccess": "Erfolgreich kopiert",
+      "addSuccess": "Erfolgreich hinzugefügt",
+      "removeSuccess": "Erfolgreich entfernt",
+      "fetchSuccess": "Erfolgreich abgerufen",
+      "updateSuccess": "Erfolgreich aktualisiert",
+      "renameSuccess": "Erfolgreich umbenannt",
+      "moveSuccess": "Erfolgreich verschoben",
+      "importSuccess": "Erfolgreich importiert",
+      "relateSuccess": "Erfolgreich verknüpft",
+      "unrelateSuccess": "Verknüpfung erfolgreich aufgehoben",
+      "enableSuccess": "Erfolgreich aktiviert",
+      "batchEnableSuccess": "Erfolgreich gesammelt aktiviert",
+      "disableSuccess": "Erfolgreich deaktiviert",
+      "batchDisableSuccess": "Erfolgreich gesammelt deaktiviert",
+      "exportSuccess": "Erfolgreich exportiert",
+      "copied": "Kopiert",
+      "connectionSuccess": "Verbindung erfolgreich",
+      "testSuccess": "Test erfolgreich",
+      "replaceSuccess": "Erfolgreich ersetzt",
+      "submitSuccess": "Erfolgreich gesendet",
+      "sendSuccess": "Erfolgreich versendet",
+      "taskSubmitted": "Aufgabe übermittelt",
+      "operationSuccess": "Vorgang erfolgreich"
+    },
+    "error": {
+      "audioPlaybackFailed": "Audio kann nicht abgespielt werden. Bitte Audioformat oder Datei-URL prüfen.",
+      "videoPlaybackFailed": "Video kann nicht abgespielt werden. Bitte Videoformat oder Datei-URL prüfen.",
+      "resourceNotFound": "Die angeforderte Ressource existiert nicht",
+      "serverError": "Dienstfehler. Bitte später erneut versuchen",
+      "requestFailed": "Anfrage fehlgeschlagen. Bitte später erneut versuchen",
+      "noPermission": "Sie haben keine Berechtigung für diese Seite. Bitte wenden Sie sich an einen Administrator",
+      "noService": "Der Dienst ist vorübergehend nicht verfügbar",
+      "requestTimeout": "Zeitüberschreitung der Anfrage. Bitte später erneut versuchen",
+      "networkError": "Netzwerkfehler",
+      "deleteFailed": "Löschen fehlgeschlagen",
+      "generateFailed": "Erzeugung fehlgeschlagen",
+      "exportFailed": "Export fehlgeschlagen"
+    },
+    "placeholders": {
+      "input": "Bitte eingeben",
+      "inputField": "{label} eingeben",
+      "select": "Bitte auswählen",
+      "selectField": "{label} auswählen",
+      "search": "Suchen",
+      "searchBy": "Nach {label} suchen",
+      "searchByName": "Nach Namen suchen"
+    },
+    "validation": {
+      "formInvalid": "Bitte die Eingaben im Formular prüfen",
+      "inputRequired": "Dieses Feld ist erforderlich",
+      "inputFieldRequired": "{label} ist erforderlich",
+      "selectRequired": "Dieses Feld ist erforderlich",
+      "selectFieldRequired": "{label} ist erforderlich",
+      "jsonFormat": "Gültiges JSON eingeben",
+      "lengthRange": "Die Länge muss {min}–{max} Zeichen betragen",
+      "jsonArrayRequired": "JSON-Array eingeben",
+      "jsonObjectRequired": "JSON-Objekt eingeben"
+    },
+    "empty": {
+      "default": "Keine Daten",
+      "search": "Keine Ergebnisse gefunden",
+      "noDetails": "Keine Details verfügbar",
+      "noMore": "Keine weiteren"
+    }
+  },
+  "resource": {
+    "relations": {
+      "title": "Verknüpfte Ressourcen anzeigen",
+      "label": "Verknüpfte Ressourcen",
+      "dependency": "Abhängigkeiten",
+      "dependent": "Abhängige Ressourcen"
+    },
+    "selected": "Ausgewählte Ressource",
+    "shared": "Geteilt",
+    "dataSource": {
+      "label": "Datenquelle",
+      "selectTitle": "Datenquelle auswählen",
+      "typeLabel": "Typ der Datenquelle",
+      "documentsUnavailableMessage": "Dateien von Datenquellen können hier nicht durchsucht werden."
+    },
+    "mcpConfig": {
+      "title": "MCP-Serverkonfiguration"
+    },
+    "templateStore": {
+      "title": "Vorlagenbibliothek",
+      "searchResults": "{count} passende Vorlage | {count} passende Vorlagen",
+      "apply": "Vorlage verwenden",
+      "missingDownloadUrl": "Diese Vorlage kann nicht verwendet werden, da ihre Download-URL fehlt."
+    },
+    "messages": {
+      "unsupportedScope": "Dieser Vorgang wird im aktuellen Ressourcenbereich nicht unterstützt."
+    }
+  },
+  "upload": {
+    "dropHint": "Hierher ziehen und ablegen.",
+    "selectFile": "Datei zum Hochladen auswählen",
+    "selectFiles": "Dateien auswählen",
+    "selectFolder": "Ordner auswählen",
+    "replaceFile": "Datei ersetzen",
+    "retryUpload": "Hochladen wiederholen",
+    "limits": "Bis zu {count} Datei gleichzeitig hochladen, max. {size} MB. | Bis zu {count} Dateien gleichzeitig hochladen, je max. {size} MB.",
+    "formats": "Unterstützte Formate",
+    "types": {
+      "document": "Dokumente",
+      "image": "Bilder",
+      "audio": "Audio",
+      "video": "Video",
+      "other": "Andere Dateien"
+    },
+    "extension": {
+      "add": "Dateiendung hinzufügen",
+      "duplicateMessage": "Dateiendung existiert bereits"
+    },
+    "requiredMessage": "Datei ist erforderlich",
+    "reselectFileMessage": "Datei zum erneuten Hochladen auswählen",
+    "emptyFileMessage": "Eine leere Datei kann nicht hochgeladen werden.",
+    "emptyContentMessage": "Die Datei darf nicht leer sein",
+    "sizeLimitMessage": "Datei zu groß",
+    "unsupportedFormatMessage": "Dateiformat wird nicht unterstützt",
+    "countLimitMessage": "Sie können bis zu {count} Datei gleichzeitig hochladen. | Sie können bis zu {count} Dateien gleichzeitig hochladen.",
+    "networkErrorMessage": "Netzwerkfehler",
+    "uploadInProgressMessage": "Bitte warten, bis das Hochladen abgeschlossen ist.",
+    "noSuccessfulFilesMessage": "Es wurden keine Dateien erfolgreich hochgeladen. Bitte erneut versuchen.",
+    "status": {
+      "completed": "Abgeschlossen",
+      "uploading": "Wird hochgeladen",
+      "failed": "Fehlgeschlagen",
+      "uploadFailed": "Hochladen fehlgeschlagen",
+      "allSucceeded": "Alle Dateien hochgeladen"
+    },
+    "avatar": {
+      "title": "Avatar-Einstellungen",
+      "default": "Standard-Avatar",
+      "customUpload": "Eigenen Avatar hochladen",
+      "uploadHint": "Unterstützt JPG-, PNG- und GIF-Dateien bis {size} MB.",
+      "formatMessage": "Es werden nur JPG-, PNG- und GIF-Bilder unterstützt.",
+      "sizeLimitMessage": "Die Datei darf höchstens {size} MB groß sein."
+    },
+    "imageSizeMessage": "Das Bild darf höchstens {size} MB groß sein"
+  },
+  "application": {
+    "access": {
+      "title": "Veröffentlichungskanäle",
+      "connection": {
+        "label": "Verbindungsart",
+        "longConnection": "Dauerhafte Verbindung verwenden",
+        "callback": "Callback-URL verwenden",
+        "callbackHint": "Nachrichten über eine konfigurierte Callback-URL empfangen und Ergebnisse zurückgeben"
+      },
+      "callback": {
+        "label": "Callback-URL",
+        "pasteHint": "URL kopieren nach"
+      },
+      "consoles": {
+        "wecom": "WeCom-Admin-Konsole",
+        "dingtalk": "DingTalk Open Platform",
+        "wechat": "WeChat Official Accounts Platform",
+        "lark": "Lark Developer Console"
+      },
+      "wecomBot": {
+        "label": "WeCom-KI-Bot",
+        "description": "WeCom-KI-Bot erstellen",
+        "longConnectionHint": "Nachrichten ohne Domain oder IP-Adresse empfangen und Ergebnisse zurückgeben",
+        "callbackTip": "- Smart Zone - AI bots - Create bot - API mode - „URL“"
+      },
+      "wecom": {
+        "label": "WeCom-App",
+        "description": "WeCom-Agent erstellen",
+        "corporationId": "Corp ID",
+        "callbackTip": "- App management - Custom apps - Ihre App - Receive messages - API settings - „URL“"
+      },
+      "dingtalk": {
+        "label": "DingTalk-App",
+        "description": "DingTalk-Agent erstellen",
+        "longConnectionHint": "Über eine dauerhafte DingTalk-Stream-Verbindung Nachrichten ohne Domain oder IP-Adresse empfangen und Ergebnisse zurückgeben",
+        "callbackTip": "- Auf der Bot-Seite den „Message receiving mode“ auf HTTP mode stellen und die obige URL in „Message receiving URL“ einfügen"
+      },
+      "wechat": {
+        "label": "WeChat Official Account",
+        "description": "WeChat-Official-Account-Agent erstellen",
+        "developerId": "Entwickler-ID (APP ID)",
+        "developerSecret": "Entwickler-Secret (APP SECRET)",
+        "token": "Token (TOKEN)",
+        "encodingAesKey": "Schlüssel für Nachrichtenverschlüsselung",
+        "certified": "Verifiziert",
+        "callbackTip": "- Settings and development - Basic configuration - Server configuration - „Server URL“"
+      },
+      "lark": {
+        "label": "Lark-App",
+        "description": "Lark-Agent erstellen",
+        "longConnectionHint": "Über eine dauerhafte Lark-WebSocket-Verbindung Nachrichten empfangen und Ergebnisse zurückgeben, ohne eine Abo-URL zu konfigurieren",
+        "callbackHint": "Nachrichten über eine konfigurierte Callback-URL für Ereignis-Abos empfangen und Ergebnisse zurückgeben",
+        "callbackTip": "- Events and callbacks - Event configuration - Subscription method - „Request URL“"
+      },
+      "slack": {
+        "label": "Slack",
+        "description": "Slack-Agent erstellen"
+      }
+    },
+    "chatLog": {
+      "title": "Chat-Protokolle",
+      "labels": {
+        "abstract": "Zusammenfassung",
+        "chatCount": "Anzahl Chats",
+        "annotations": "Anmerkungen",
+        "user": "Benutzer",
+        "lastChatTime": "Letzter Chat"
+      },
+      "feedback": {
+        "label": "Benutzer-Feedback",
+        "positive": "Gefällt mir",
+        "negative": "Gefällt mir nicht"
+      },
+      "source": {
+        "online": "Web-App",
+        "apiCall": "API-Aufruf",
+        "wechatPublicAccount": "WeChat Official Account",
+        "enterpriseWechatRobot": "WeCom-Bot",
+        "trigger": "Auslöser"
+      },
+      "cleanStrategy": {
+        "title": "Bereinigungsregel",
+        "recordsPrefix": "Chats löschen, die älter sind als",
+        "recordsSuffix": "Tag | Tage",
+        "attachmentsPrefix": "Anhänge aus Chats löschen, die älter sind als",
+        "attachmentsSuffix": "Tag | Tage"
+      },
+      "addKnowledge": {
+        "title": "Zur Wissensdatenbank hinzufügen"
+      }
+    },
+    "title": "Agenten",
+    "categories": {
+      "all": "Alle Agenten",
+      "shared": "Geteilte Agenten"
+    },
+    "simple": {
+      "label": "Einfacher Agent",
+      "shortLabel": "Einfach",
+      "createTitle": "Einfachen Agenten erstellen",
+      "description": "Schnell einen Agenten mit Grundfunktionen über Formulareinstellungen erstellen."
+    },
+    "advanced": {
+      "label": "Erweiterter Agent",
+      "shortLabel": "Erweitert",
+      "createTitle": "Erweiterten Agenten erstellen",
+      "description": "Funktionsreiche Agenten mit komplexer Logik im Low-Code-Editor per Drag-and-drop erstellen."
+    },
+    "fields": {
+      "name": {
+        "placeholder": "Agentennamen eingeben",
+        "requiredMessage": "Bitte geben Sie den Agent-Namen ein"
+      },
+      "description": {
+        "placeholder": "Beschreiben Sie Einsatzzweck und Ziel des Agenten, z. B. ein XXX-Assistent, der Fragen zur Nutzung von XXX beantwortet"
+      }
+    },
+    "template": {
+      "label": "Vorlage",
+      "blank": "Leer beginnen",
+      "assistant": {
+        "label": "Assistent für Wissensfragen",
+        "description": "Beantwortet Benutzerfragen mit Informationen aus der Wissensdatenbank.",
+        "emptyReply": "Leider wurde in der Wissensdatenbank nichts Passendes gefunden. Bitte geben Sie mehr Details an.",
+        "workflowDescription": "Passende Inhalte zur Benutzerfrage aus der Wissensdatenbank abrufen und dem KI-Modell als Referenz geben",
+        "userPrompt": "Bekannte Informationen:\n{knowledgeReference}\nFrage:\n{questionReference}"
+      }
+    },
+    "copy": {
+      "title": "Agent kopieren"
+    },
+    "status": {
+      "unpublished": "Nicht veröffentlicht",
+      "published": "Veröffentlicht",
+      "onPortal": "Gelistet"
+    },
+    "publishTime": "Veröffentlicht am",
+    "actions": {
+      "chat": "Zum Chat"
+    },
+    "portal": {
+      "add": "Zum Portal hinzufügen",
+      "remove": "Aus dem Portal entfernen",
+      "addSuccess": "Erfolgreich zum Portal hinzugefügt",
+      "removeSuccess": "Erfolgreich aus dem Portal entfernt"
+    },
+    "export": {
+      "skills": "Als Skills exportieren",
+      "agent": "Agent exportieren",
+      "baseUrl": {
+        "label": "Zugriffs-URL eingeben",
+        "description": "URL eingeben, über die der Agent FredKI erreicht, z. B. http://192.168.1.10:8080",
+        "invalidMessage": "URL mit http:// oder https:// eingeben"
+      }
+    },
+    "delete": {
+      "title": "Agent löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Agenten löschen? | {count} ausgewählte Agenten löschen?"
+    },
+    "messages": {
+      "missingWorkspace": "Dem Agenten fehlen Informationen zum Arbeitsbereich"
+    },
+    "overview": {
+      "webAccess": "Webzugriff",
+      "backendApi": "Zugriff über Backend-API",
+      "link": "Verknüpfen",
+      "resetTitle": "Öffentlichen Zugriffslink neu erzeugen?",
+      "resetDescription": "Der alte Link wird ungültig, und in fremde Websites eingebettete Skripte müssen ebenfalls angepasst werden. Bitte vorsichtig vorgehen!",
+      "refreshSuccess": "Erfolgreich aktualisiert",
+      "embed": {
+        "title": "Einbetten",
+        "fullscreen": "Vollbildmodus",
+        "floating": "Schwebender Modus",
+        "mobile": "Mobilmodus",
+        "copyHint": "Kopieren Sie den untenstehenden Code zum Einbetten"
+      },
+      "accessRestriction": {
+        "title": "Zugriffsbeschränkungen",
+        "questionLimit": "Fragelimit pro Client",
+        "perDay": "Mal/Tag",
+        "authentication": "Authentifizierung",
+        "authenticationHint": "Wenn aktiviert, können sich nur berechtigte Chat-Benutzer bei diesem Agenten anmelden.",
+        "whitelist": "Erlaubte Einbettungs-Ursprünge",
+        "whitelistPlaceholder": "Erlaubte Ursprünge für die Einbettung eingeben, einen pro Zeile, z. B.:"
+      },
+      "display": {
+        "title": "Anzeigeeinstellungen",
+        "themeColor": "Eigene Designfarbe",
+        "headerFontColor": "Schriftfarbe des Titels",
+        "background": "Chat-Hintergrund",
+        "aiAvatar": "Avatar der KI-Antwort",
+        "userAvatar": "Avatar des Fragenden",
+        "floatingIcon": "Symbol des schwebenden Einstiegs",
+        "show": "Anzeigen",
+        "imageHint": "Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+        "backgroundHint": "Unterstützt JPG, PNG, GIF bis {size} MB",
+        "iconPosition": "Standardposition des Symbols",
+        "draggable": "Position verschiebbar",
+        "left": "L",
+        "right": "R",
+        "top": "O",
+        "bottom": "U",
+        "showSource": "Wissensquellen anzeigen",
+        "showExecution": "Ausführungsdetails anzeigen",
+        "showHistory": "Verlauf anzeigen",
+        "allowShare": "Teilen von Chat-Einträgen erlauben",
+        "disclaimer": "Haftungsausschluss",
+        "disclaimerPlaceholder": "Haftungshinweis eingeben",
+        "defaultDisclaimer": "„Der obige Inhalt wurde von KI erzeugt und dient nur zur Orientierung“"
+      }
+    },
+    "settings": {
+      "model": "Modelleinstellungen",
+      "advanced": "Erweiterte Einstellungen",
+      "unsavedMessage": "Es gibt ungespeicherte Änderungen. Speichern Sie, damit sie beim Debuggen gelten."
+    },
+    "prompt": {
+      "systemPlaceholder": "System-Prompt. Sie können diese Systemvariablen nutzen: {data} enthält die aus der Wissensdatenbank gefundenen Abschnitte; {question} ist die Frage des Benutzers; {memory} enthält das Benutzergedächtnis, wenn das Langzeitgedächtnis aktiviert ist.",
+      "userPlaceholder": "Benutzer-Prompt. Sie können diese Systemvariablen nutzen: {data} enthält die aus der Wissensdatenbank gefundenen Abschnitte; {question} ist die Frage des Benutzers.",
+      "userDefaultValue": "Bekannte Informationen: {data}\nFrage des Benutzers: {question}\nAnforderungen an die Antwort:\n- Beantworte die Frage des Benutzers auf Deutsch",
+      "references": "Mit Wissensverweisen",
+      "noReferences": "Ohne Wissensverweise"
+    },
+    "knowledgeSetting": {
+      "empty": "Passendes Wissen erscheint hier",
+      "noReferences": {
+        "label": "Wenn keine Wissensabschnitte gefunden werden",
+        "askAI": "KI weiter fragen",
+        "designatedAnswer": "Festgelegte Antwort",
+        "defaultValue": "Hallo, ich bin der XXX-Assistent. Mein Wissen umfasst nur das Produkt XXX. Bitte formulieren Sie Ihre Frage neu.",
+        "requiredMessage": "Antwort ist erforderlich"
+      },
+      "problemOptimization": {
+        "label": "Frageoptimierung",
+        "defaultValue": "Der Text in () ist die Frage des Benutzers. Leite aus dem Gesprächskontext die eigentlich gemeinte Frage ab ({question}). Gib genau eine vollständige Frage in {dataTags}-Tags aus."
+      }
+    },
+    "skills": {
+      "label": "Skills",
+      "outputExecution": "Ausführungsablauf anzeigen"
+    },
+    "prologue": {
+      "label": "Eröffnungsstatement",
+      "defaultValue": "Hallo, ich bin der XXX-Assistent. Sie können mir Fragen zur Nutzung von XXX stellen.\n- Was sind die wichtigsten Funktionen von XXX?\n- Was kostet XXX?\n- Ich möchte mit einem Menschen sprechen"
+    },
+    "longTermMemory": {
+      "label": "Langzeitgedächtnis",
+      "title": "Einstellungen des Langzeitgedächtnisses",
+      "description": "Wenn aktiviert, werden neue Unterhaltungen ab diesem Zeitpunkt aufgezeichnet und regelmäßig zu einem Gedächtnis zusammengefasst. Nutzen Sie die Variable {memory} im System-Prompt, um darauf zuzugreifen. Beim Deaktivieren wird das Langzeitgedächtnis der Chat-Benutzer gelöscht. Beim erneuten Aktivieren werden Unterhaltungen ab dann wieder gesammelt.",
+      "model": {
+        "placeholder": "Modell für das Langzeitgedächtnis auswählen",
+        "requiredMessage": "Modell für das Langzeitgedächtnis ist erforderlich"
+      },
+      "trigger": {
+        "label": "Auslöseart",
+        "requiredMessage": "Auslöseart ist erforderlich",
+        "rounds": "Nach Gesprächsrunden",
+        "roundsDescription": "Nach N Runden werden diese N Gesprächsrunden automatisch zu einem Gedächtnis zusammengefasst.",
+        "scheduled": "Zeitgesteuerter Auslöser",
+        "scheduledDescription": "Zum geplanten Zeitpunkt werden alle Unterhaltungen des Zeitraums automatisch zu einem Gedächtnis zusammengefasst."
+      },
+      "rounds": {
+        "label": "Auslöseintervall",
+        "invalidMessage": "Ganze Zahl von Runden zwischen 5 und 100 eingeben"
+      },
+      "period": {
+        "label": "Zeitplan",
+        "placeholder": "Zeitplan auswählen",
+        "requiredMessage": "Zeitplan ist erforderlich"
+      }
+    },
+    "fileUpload": {
+      "label": "Datei-Upload",
+      "title": "Einstellungen für Datei-Upload",
+      "description": "Wenn aktiviert, erscheint auf der Chatseite eine Schaltfläche zum Hochladen von Dateien.",
+      "method": {
+        "label": "Upload-Art",
+        "local": "Lokal hochladen",
+        "url": "Upload per URL",
+        "requiredMessage": "Mindestens eine Upload-Art ist erforderlich"
+      },
+      "maxFiles": "Max. Dateien pro Upload",
+      "fileSize": "Maximale Größe pro Datei",
+      "allowedTypes": "Erlaubte Dateitypen"
+    },
+    "speechInput": {
+      "label": "Spracheingabe",
+      "autoSend": "Automatisch senden",
+      "model": {
+        "placeholder": "Modell für Spracherkennung auswählen",
+        "requiredMessage": "Modell für Spracherkennung ist erforderlich"
+      }
+    },
+    "speechPlayback": {
+      "label": "Sprachwiedergabe",
+      "autoPlay": "Automatisch abspielen",
+      "browser": "Wiedergabe im Browser (kostenlos)",
+      "model": {
+        "placeholder": "Modell für Sprachausgabe auswählen",
+        "requiredMessage": "Modell für Sprachausgabe ist erforderlich"
+      }
+    }
+  },
+  "workflow": {
+    "aiGeneration": {
+      "modelListFailedMessage": "Modelle konnten nicht geladen werden",
+      "generatedMessage": "Workflow erzeugt. Bitte vor dem Speichern prüfen",
+      "requirementHint": "Beschreiben Sie Ihre Anforderungen, zum Beispiel",
+      "placeholder": "Beschreiben Sie Ihre Anforderungen",
+      "stopped": "Erzeugung gestoppt",
+      "thinking": "Denkt nach",
+      "knowledgeExamples": {
+        "documentParsing": "Komplexe Dokumente wie PDF und PPT gründlich auslesen und Tabellen sowie Layout in Abschnitten erhalten",
+        "segmentQuestions": "Für jeden Abschnitt eine verwandte Frage erzeugen, um die Suche über Fragen zu unterstützen",
+        "documentTags": "Dokumente anhand ihres Inhalts den festgelegten Tags zuordnen, für die Suche nach Tags"
+      },
+      "toolExamples": {
+        "publicApi": "Eine öffentliche API (z. B. Wetter, Wechselkurse) aufrufen und strukturierte Ergebnisse zurückgeben",
+        "fileStatistics": "Eine hochgeladene Excel- oder CSV-Datei auslesen und zusammengefasste Statistiken zurückgeben",
+        "textFormatting": "Textformate verarbeiten, z. B. Telefonnummern extrahieren, Ausweisnummern maskieren, Datumsformate umwandeln"
+      },
+      "applicationExamples": {
+        "productSupport": "Einen Produkt-Support-Agenten bauen, der zuerst das Produktwissen durchsucht und höflich antwortet, wenn er nichts findet.",
+        "pricing": "Einen Agenten bauen, der Produktpreise nachschlagen kann.",
+        "humanSupport": "Einen Kundenservice-Agenten bauen, der bei Bedarf an einen Menschen übergeben kann."
+      },
+      "tools": {
+        "plan": "Workflow planen",
+        "getCanvasDetail": "Canvas anzeigen",
+        "getNodeDetail": "Knotenkonfiguration anzeigen",
+        "getLastRun": "Letzte Ausführung anzeigen",
+        "listDatasource": "Datenquellen abfragen",
+        "getNodeAnchors": "Ausgänge des Knotens anzeigen",
+        "getTools": "Werkzeuge abfragen",
+        "addNode": "Knoten hinzufügen",
+        "addEdge": "Verbindung hinzufügen",
+        "deleteNode": "Knoten löschen",
+        "deleteEdge": "Verbindung löschen",
+        "configureNode": "Knoten konfigurieren",
+        "validate": "Workflow prüfen",
+        "layout": "Layout anordnen",
+        "getFieldOptions": "Verwendbare Variablen anzeigen",
+        "getModels": "Modelle abfragen",
+        "getKnowledgeList": "Wissensdatenbank abfragen",
+        "getSkillResources": "Skill-Ressourcen abfragen",
+        "update": "Konfiguration schreiben",
+        "getBranches": "Zweige anzeigen",
+        "addBranch": "Zweig hinzufügen",
+        "updateBranch": "Zweig aktualisieren",
+        "deleteBranch": "Zweig löschen"
+      },
+      "errors": {
+        "modelRequired": "Modell ist erforderlich",
+        "iterationLimit": "Maximale Anzahl Durchläufe überschritten: {max}",
+        "incompleteTurn": "Der Durchlauf endete ohne vollständiges Ergebnis",
+        "modelCallFailed": "Modellaufruf fehlgeschlagen",
+        "incompleteStream": "Der Streaming-Antwort fehlt ein vollständiges Ergebnis"
+      }
+    },
+    "variableAssign": {
+      "label": "Variablenzuweisung",
+      "description": "Werte globaler Variablen aktualisieren",
+      "value": {
+        "label": "Tag-Wert"
+      }
+    },
+    "variableAggregation": {
+      "label": "Variablenzusammenführung",
+      "description": "Variablengruppen zu einer Ausgabe zusammenführen",
+      "strategy": {
+        "label": "Zusammenführungsstrategie",
+        "requiredMessage": "Zusammenführungsstrategie ist erforderlich",
+        "firstNonNull": "Ersten Wert ungleich null je Gruppe zurückgeben",
+        "firstNonNullDescription": "Den ersten Wert ungleich null aus jeder Variablengruppe zurückgeben",
+        "array": "Variablen jeder Gruppe als Array zurückgeben",
+        "dict": "Variablen jeder Gruppe als Dictionary (Dict) zurückgeben"
+      },
+      "group": {
+        "add": "Gruppe hinzufügen",
+        "edit": "Gruppe bearbeiten"
+      },
+      "key": {
+        "placeholder": "Schlüsselnamen eingeben",
+        "requiredMessage": "Schlüsselname ist erforderlich"
+      }
+    },
+    "variableSplitting": {
+      "label": "Variablenaufteilung",
+      "description": "JSON-Variablen mit JSON Path aufteilen",
+      "variables": {
+        "label": "Variablen aufteilen",
+        "requiredMessage": "Mindestens eine aufzuteilende Variable ist erforderlich"
+      },
+      "expression": {
+        "label": "Ausdruck",
+        "placeholder": "Ausdruck eingeben",
+        "description": "Variablen mit einem JSON-Path-Ausdruck aufteilen, z. B.: {example}",
+        "requiredMessage": "Ausdruck ist erforderlich",
+        "viewDetails": "Details anzeigen"
+      }
+    },
+    "parameterExtraction": {
+      "label": "Parameterextraktion",
+      "description": "Strukturierte Parameter mit einem Modell extrahieren",
+      "parameters": {
+        "label": "Zu extrahierende Parameter",
+        "requiredMessage": "Mindestens ein zu extrahierender Parameter ist erforderlich",
+        "invalidMessage": "Parameter dürfen Buchstaben, Ziffern und Unterstriche enthalten"
+      },
+      "type": {
+        "label": "Typ der Wissensdatenbank",
+        "placeholder": "Parametertyp auswählen",
+        "requiredMessage": "Parametertyp ist erforderlich"
+      }
+    },
+    "title": "Workflow",
+    "userInput": {
+      "title": "Benutzereingabe",
+      "currentForm": "Aktuelles Formular",
+      "exposedFields": {
+        "label": "Bereitgestellte Parameter",
+        "description": "Nur Modell-, Wissens-, Schalter-, Datums-, Baum-, Einfach- und Mehrfachauswahl-Steuerelemente werden unterstützt"
+      },
+      "menuTitle": {
+        "label": "Menütitel für weitere Parameter"
+      },
+      "invalidParameterMessage": "Parameter dürfen nur Buchstaben, Ziffern und Unterstriche enthalten"
+    },
+    "parameters": {
+      "duplicateMessage": "Parameter existiert bereits",
+      "invalidMessage": "Nur Buchstaben, Zahlen und Unterstriche erlaubt"
+    },
+    "variable": {
+      "label": "Variable",
+      "placeholder": "Variable eingeben",
+      "selectPlaceholder": "Variable auswählen",
+      "requiredMessage": "Variable ist erforderlich",
+      "selectRequiredMessage": "Variable ist erforderlich",
+      "duplicateMessage": "Variable existiert bereits",
+      "invalidMessage": "Variablen dürfen Buchstaben, Ziffern und Unterstriche enthalten",
+      "add": "Variable hinzufügen",
+      "edit": "Variable bearbeiten",
+      "input": {
+        "label": "Eingabevariable",
+        "requiredMessage": "Eingabevariable ist erforderlich"
+      }
+    },
+    "globalVariables": {
+      "title": "Globale Variablen"
+    },
+    "conversationVariables": {
+      "title": "Gesprächsvariablen"
+    },
+    "referenceVariable": {
+      "placeholder": "Variablenverweis auswählen",
+      "requiredMessage": "Variablenverweis ist erforderlich",
+      "invalidMessage": "Ungültiger Variablenverweis",
+      "missingMessage": "Die referenzierte Variable existiert nicht"
+    },
+    "inputContent": {
+      "label": "Eingabeinhalt",
+      "placeholder": "Eingabeinhalt auswählen",
+      "requiredMessage": "Eingabeinhalt ist erforderlich"
+    },
+    "document": {
+      "label": "Dokument",
+      "list": "Dokumentenliste",
+      "placeholder": "Dokument auswählen",
+      "requiredMessage": "Dokument ist erforderlich",
+      "paragraphPreviewHint": "Es werden nur die ersten {count} Abschnitte jedes Dokuments angezeigt",
+      "characterPreviewHint": "Die Vorschau ist auf {count} Zeichen pro Dokument begrenzt"
+    },
+    "searchQuestion": {
+      "label": "Suchfrage",
+      "placeholder": "Suchfrage auswählen",
+      "requiredMessage": "Suchfrage ist erforderlich"
+    },
+    "searchScope": {
+      "label": "Suchbereich",
+      "placeholder": "Zu verknüpfende Wissensdatenbank auswählen"
+    },
+    "showInSources": "Ergebnisse in den Wissensquellen anzeigen",
+    "audioFile": {
+      "label": "Audiodateien"
+    },
+    "history": {
+      "label": "Chat-Verlauf"
+    },
+    "thinking": {
+      "label": "Denkprozess anzeigen",
+      "description": "Legen Sie die Denk-Tags fest, die das Modell zurückgibt. Inhalt zwischen diesen Tags gilt als Denkprozess.",
+      "process": "Denkprozess",
+      "start": "Start",
+      "end": "Ende"
+    },
+    "answer": {
+      "label": "Antwortinhalt",
+      "aiLabel": "Inhalt der KI-Antwort"
+    },
+    "returnContent": {
+      "label": "Rückgabeinhalt",
+      "description": "Wenn deaktiviert, wird der Inhalt dieses Knotens dem Benutzer nicht angezeigt. Aktivieren, um die Ausgabe des Knotens anzuzeigen."
+    },
+    "searchKnowledge": {
+      "label": "Wissenssuche",
+      "description": "Passende Abschnitte aus Wissensdatenbanken abrufen",
+      "image": {
+        "label": "Bilder durchsuchen",
+        "placeholder": "Bilder für die Suche auswählen"
+      },
+      "segmentList": "Liste der gefundenen Abschnitte",
+      "directAnswerSegments": "Abschnitte für direkte Antworten",
+      "result": "Suchergebnisse",
+      "directAnswerContent": "Abschnittsinhalt für direkte Antworten"
+    },
+    "searchDocument": {
+      "label": "Dokumentsuche nach Tags",
+      "description": "Dokumente nach Tags filtern",
+      "searchMode": {
+        "label": "Sucheinstellungen",
+        "auto": "Automatisch",
+        "autoDescription": "Dokument-Tags automatisch anhand der Suchfrage zuordnen",
+        "manual": "Manuell",
+        "manualDescription": "Tag-Filterbedingungen manuell festlegen"
+      },
+      "value": {
+        "placeholder": "Wert oder Variable"
+      }
+    },
+    "documentExtract": {
+      "label": "Inhalt aus Dokumenten extrahieren",
+      "description": "Dokumente in strukturierte Inhalte umwandeln",
+      "content": "Dokumentinhalt"
+    },
+    "reranker": {
+      "label": "Rerank aus mehreren Quellen",
+      "description": "Suchergebnisse aus mehreren Wissensdatenbanken neu sortieren",
+      "content": {
+        "label": "Neu zu sortierender Inhalt",
+        "placeholder": "Neu zu sortierenden Inhalt auswählen",
+        "requiredMessage": "Neu zu sortierender Inhalt ist erforderlich"
+      },
+      "score": {
+        "label": "Bewertung höher als",
+        "description": "Je höher die Bewertung, desto stärker die Relevanz."
+      },
+      "resultList": "Liste der neu sortierten Ergebnisse",
+      "result": "Neu sortierte Ergebnisse",
+      "directAnswerSegments": "Abschnitte für direkte Antworten",
+      "maxReferenceCharacters": "Maximale Zeichen für Verweise"
+    },
+    "documentSplit": {
+      "label": "Dokumente in Abschnitte teilen",
+      "description": "Eingegebenen Dokumentinhalt nach der Teilungsstrategie in eine Liste von Abschnitten aufteilen",
+      "strategy": {
+        "label": "Teilungsstrategie",
+        "placeholder": "Teilungsstrategie auswählen",
+        "requiredMessage": "Teilungsstrategie ist erforderlich"
+      },
+      "childChunkLength": {
+        "label": "Länge der Teilabschnitte",
+        "description": "Balance zwischen Suchgenauigkeit und Trefferquote",
+        "tooShortHint": "Zu kurze Abschnitte vermeiden: Unter 50 Zeichen kann der Sinn zerfallen und zu wenig Kontext für die Anfrage bleiben",
+        "tooLongHint": "Zu lange Abschnitte vermeiden: Über 500 Zeichen können überflüssige Informationen enthalten, die Suchgenauigkeit senken und mehr Speicher und Rechenleistung benötigen"
+      },
+      "titleAsQuestion": "Abschnittstitel als verwandte Frage des Abschnitts verwenden",
+      "documentNameAsQuestion": "Dokumentnamen als verwandte Frage des Abschnitts verwenden",
+      "segmentList": "Abschnittsliste"
+    },
+    "localFile": {
+      "label": "Lokale Dateien",
+      "description": "Lokale Dokumente hochladen und eine Dokumentliste ausgeben. Mit dem Knoten „Inhalt aus Dokumenten extrahieren“ deren Inhalt auslesen",
+      "format": {
+        "label": "Dateiformate",
+        "placeholder": "Dateiformate auswählen",
+        "requiredMessage": "Auswahl der Dateiformate ist erforderlich"
+      },
+      "fileCount": {
+        "label": "Max. Dateien pro Upload"
+      },
+      "fileSize": {
+        "label": "Maximale Größe pro Datei"
+      },
+      "fileList": "Dateiliste"
+    },
+    "webSource": {
+      "label": "Website",
+      "description": "Webdaten ab einer Start-URL einlesen und Dokumente mit Inhalt ausgeben, ein Dokument pro URL",
+      "noConfiguration": "Keine Konfigurationsoptionen"
+    },
+    "knowledgeWrite": {
+      "label": "In Wissensdatenbank schreiben",
+      "description": "Eingegebene Abschnitte in die aktuelle Wissensdatenbank schreiben und Embeddings erzeugen",
+      "content": "Geschriebener Inhalt"
+    },
+    "layout": {
+      "noResults": "Keine Ergebnisse",
+      "zoomOut": "Verkleinern",
+      "zoomIn": "Vergrößern",
+      "fitView": "Ansicht anpassen",
+      "collapseAll": "Alle Knoten einklappen",
+      "expandAll": "Alle Knoten ausklappen",
+      "autoLayout": "Automatisches Layout",
+      "layoutFailedMessage": "Automatisches Layout fehlgeschlagen. Bitte erneut versuchen",
+      "addComponent": "Komponente hinzufügen",
+      "addNodeHint": "Klicken, um einen Knoten hinzuzufügen",
+      "connectNodesHint": "Ziehen, um Knoten zu verbinden",
+      "saveTime": "Gespeichert um",
+      "autoSave": "Automatisch speichern",
+      "aiGenerate": "KI-Erzeugung",
+      "saveFailed": "Speichern fehlgeschlagen",
+      "canvasNotLoaded": "Der Workflow-Canvas wurde nicht geladen",
+      "unsavedExitMessage": "Dieser Workflow hat ungespeicherte Änderungen. Vor dem Verlassen speichern?",
+      "exitDirectly": "Ohne Speichern verlassen",
+      "saveAndExit": "Speichern und verlassen",
+      "overwriteMessage": "Aktuellen Workflow mit {name} überschreiben?",
+      "applySuccess": "Erfolgreich übernommen",
+      "exportFailedMessage": "Workflow konnte nicht exportiert werden",
+      "importFormatMessage": "Workflow-Datei im Format {format} auswählen",
+      "importWorkflow": "Workflow importieren",
+      "exportWorkflow": "Workflow exportieren",
+      "paste": {
+        "invalidJson": "Daten sind kein gültiges JSON",
+        "objectRequired": "Daten müssen ein Objekt sein",
+        "nodesRequired": "In den Daten fehlt das Feld nodes",
+        "edgesRequired": "In den Daten fehlt das Feld edges",
+        "nodesArrayRequired": "nodes muss ein Array sein",
+        "nodeObjectRequired": "nodes[{index}] muss ein Objekt sein",
+        "nodeIdRequired": "In nodes[{index}] fehlt die id"
+      },
+      "streamingUnavailableMessage": "Streaming-Vervollständigung wird im aktuellen Ressourcenbereich nicht unterstützt: {scope}"
+    },
+    "menu": {
+      "basicComponents": "Basis-Komponente",
+      "aiCapabilities": "KI-Funktionen",
+      "businessLogic": "Geschäftslogik",
+      "dataProcessing": "Datenverarbeitung"
+    },
+    "defaultModel": {
+      "label": "Standardmodell",
+      "unconfigured": "Kein Standardmodell konfiguriert",
+      "requiredMessage": "Standardmodell ist erforderlich",
+      "selectRequiredMessage": "{label} in den Standardmodell-Einstellungen ist erforderlich",
+      "sttRequiredMessage": "Spracherkennungsmodell in den Standardmodell-Einstellungen ist erforderlich",
+      "ttsRequiredMessage": "Sprachausgabemodell in den Standardmodell-Einstellungen ist erforderlich",
+      "settingsTitle": "Standardmodell-Einstellungen",
+      "description": "Knoten mit Standardmodell verwenden die folgende Konfiguration",
+      "applyToAll": "Auf alle Knoten anwenden",
+      "applyDescription": "Dadurch wird die Modellquelle aller Knoten auf „Standardmodell“ gesetzt und ersetzt die bisherigen Quellen „Eigenes Modell“ / „Variablenverweis“. Bitte vorsichtig vorgehen.",
+      "apply": "Anwenden",
+      "applySuccess": "Erfolgreich angewendet!",
+      "unsavedMessage": "Die Standardmodell-Einstellungen haben ungespeicherte Änderungen. Speichern?",
+      "closeDirectly": "Ohne Speichern schließen"
+    },
+    "publishHistory": {
+      "title": "Veröffentlichungsverlauf",
+      "latest": "Neueste Version",
+      "publishedOn": "veröffentlicht am",
+      "restore": "Diese Version wiederherstellen",
+      "descriptionLabel": "Versionshinweise",
+      "emptyDescription": "Keine Versionshinweise",
+      "publishTitle": "Inhalt veröffentlichen",
+      "titleLengthMessage": "Der Titel darf höchstens {max} Zeichen lang sein",
+      "descriptionLengthMessage": "Die Versionshinweise dürfen höchstens {max} Zeichen lang sein"
+    },
+    "llm": {
+      "description": "Inhalt oder Werkzeugaufrufe in einem einzigen Modellaufruf erzeugen",
+      "context": {
+        "label": "Kontext",
+        "description": "Wenn aktiviert, wird die ausgewählte Variable als Kontext mitgegeben. Wenn deaktiviert, antwortet das Modell nur auf die aktuelle Eingabe.",
+        "placeholder": "Kontextvariable auswählen",
+        "requiredMessage": "Kontextvariable ist erforderlich"
+      },
+      "tools": {
+        "label": "Werkzeugdefinitionen",
+        "description": "Werkzeuge im Format „OpenAI Function Calling“ definieren. Das Modell entscheidet anhand dieser Definitionen, welche Werkzeuge es aufruft; die Werkzeuge werden hier nicht ausgeführt. Die Anfragen (Werkzeugnamen und Argumente) werden in tool_calls zurückgegeben.",
+        "placeholder": "Werkzeugvariable auswählen",
+        "addTitle": "Werkzeug hinzufügen",
+        "editTitle": "Werkzeug bearbeiten"
+      },
+      "toolName": {
+        "label": "Werkzeugname",
+        "placeholder": "Werkzeugnamen eingeben",
+        "requiredMessage": "Werkzeugname ist erforderlich",
+        "duplicateMessage": "Werkzeugname existiert bereits",
+        "missingMessage": "Kein Werkzeugname gefunden"
+      },
+      "toolDescription": {
+        "label": "Werkzeugbeschreibung",
+        "placeholder": "Werkzeugbeschreibung eingeben",
+        "requiredMessage": "Werkzeugbeschreibung ist erforderlich"
+      },
+      "toolParameters": {
+        "label": "Werkzeugparameter",
+        "addTitle": "Werkzeugparameter hinzufügen",
+        "editTitle": "Werkzeugparameter bearbeiten",
+        "empty": "Keine Parameter",
+        "nameRequiredMessage": "Parametername ist erforderlich",
+        "nameLengthMessage": "Parameternamen dürfen höchstens {max} Zeichen lang sein",
+        "typeMessage": "Der Datentyp des Parameters {name} wird nicht unterstützt",
+        "descriptionMessage": "Die Beschreibung des Parameters {name} muss Text mit höchstens {max} Zeichen sein"
+      },
+      "dataType": {
+        "placeholder": "Datentyp auswählen",
+        "requiredMessage": "Datentyp ist erforderlich"
+      },
+      "jsonParse": {
+        "label": "JSON auslesen",
+        "placeholder": "Auszulesenden JSON-Text eingeben",
+        "invalidMessage": "JSON konnte nicht ausgelesen werden. Bitte Format prüfen",
+        "action": "Auslesen"
+      },
+      "toolImport": {
+        "title": "Werkzeuge importieren",
+        "placeholder": "JSON im OpenAI-Tools-Format einfügen, z. B.:",
+        "invalidMessage": "Keine gültigen Werkzeugdefinitionen gefunden",
+        "weatherDescription": "Wetter abrufen",
+        "cityDescription": "Stadt"
+      },
+      "reasoningKey": "Schlüssel für Denkprozess",
+      "refusal": "Ablehnungsinhalt",
+      "isRefusal": "Abgelehnt",
+      "usage": "Token-Verbrauch",
+      "toolCalls": "Werkzeugaufrufe",
+      "finishReason": "Beendigungsgrund"
+    },
+    "loop": {
+      "label": "Schleifenknoten",
+      "description": "Aufgaben mit festgelegter Anzahl und Logik wiederholen",
+      "type": {
+        "label": "Schleifentyp",
+        "requiredMessage": "Schleifentyp ist erforderlich",
+        "array": "Array-Schleife",
+        "number": "Zählschleife",
+        "infinite": "Endlosschleife"
+      },
+      "array": "Schleifen-Array",
+      "number": "Durchläufe",
+      "settings": "Schleifeneinstellungen",
+      "details": "Schleifendetails",
+      "validation": {
+        "breakRequired": "Die Schleife muss einen Abbruch-Knoten enthalten"
+      }
+    },
+    "loopStart": {
+      "label": "Schleifenstart",
+      "index": "Index",
+      "item": "Schleifenelement",
+      "currentItem": "Schleifenelement",
+      "currentIndex": "Schleifenindex",
+      "copyParameter": "Parameter kopieren",
+      "variables": {
+        "label": "Schleifenvariablen",
+        "reservedMessage": "Dieser Parameter ist für die Schleifen-Engine reserviert",
+        "invalidMessage": "Parameter dürfen nur englische Buchstaben, Ziffern und Unterstriche enthalten"
+      }
+    },
+    "loopBody": {
+      "label": "Schleifenrumpf"
+    },
+    "loopContinue": {
+      "label": "Fortfahren",
+      "description": "Aktuellen Durchlauf beenden und mit dem nächsten fortfahren",
+      "isContinue": "Schleife fortsetzen"
+    },
+    "loopBreak": {
+      "label": "Abbrechen",
+      "description": "Schleife stoppen und den Rumpf verlassen",
+      "isBreak": "Schleife verlassen"
+    },
+    "node": {
+      "title": "Knoten",
+      "delete": {
+        "title": "Knoten löschen: {name}?",
+        "batchTitle": "{count} ausgewählten Knoten löschen? | {count} ausgewählte Knoten löschen?"
+      },
+      "name": {
+        "label": "Knotenname",
+        "placeholder": "Knotennamen eingeben",
+        "duplicateMessage": "Knotenname existiert bereits!"
+      },
+      "disabledMessage": "Dieser Knoten ist deaktiviert",
+      "applicationUnavailableMessage": "Dieser Agent ist nicht verfügbar",
+      "toolUnavailableMessage": "Dieses Werkzeug ist nicht verfügbar",
+      "exception": {
+        "label": "Ausnahmebehandlung",
+        "messageLabel": "Ausnahmeinformationen"
+      },
+      "executionCondition": {
+        "title": "Ausführungsbedingung",
+        "prefix": "Wenn",
+        "description": "verbundene vorherige Knoten fertig sind, diesen Knoten ausführen"
+      },
+      "setting": "Knoteneinstellungen",
+      "validation": {
+        "nextNodeMissing": "Der nächste Knoten existiert nicht",
+        "outsideFlow": "Knoten außerhalb des Workflows: {names}",
+        "unavailable": "Knoten {name} ist nicht verfügbar",
+        "branchConnectionRequired": "Der Zweig {branch} des Knotens {name} muss verbunden sein",
+        "cannotEnd": "Knoten {name} darf kein Endknoten sein"
+      },
+      "copyDisabledMessage": "{name} kann nicht kopiert werden",
+      "deleteDisabledMessage": "Knoten {name} kann nicht gelöscht werden",
+      "apiParameters": {
+        "title": "API-Parameter"
+      },
+      "baseRequiredMessage": "Ein Basisinformationen-Knoten ist erforderlich",
+      "baseUniqueMessage": "Nur ein Basisinformationen-Knoten ist erlaubt"
+    },
+    "start": {
+      "label": "Start",
+      "question": "Benutzerfrage",
+      "currentTime": "Aktuelle Uhrzeit",
+      "chatId": "Chat-ID",
+      "chatUserId": "ID des Chat-Benutzers",
+      "chatUserType": "Typ des Chat-Benutzers",
+      "chatUserGroup": "Gruppe des Chat-Benutzers",
+      "chatUser": "Chat-Benutzer",
+      "requiredMessage": "Ein Startknoten ist erforderlich",
+      "uniqueMessage": "Es darf nur einen Startknoten geben"
+    },
+    "aiChat": {
+      "label": "KI-Chat",
+      "description": "Antworten für mehrstufige Unterhaltungen erzeugen",
+      "vision": "Bilderkennung"
+    },
+    "intent": {
+      "label": "Absichtserkennung",
+      "description": "Frage einordnen und zum passenden Zweig leiten",
+      "categories": {
+        "label": "Absichtskategorien"
+      },
+      "category": "Kategorie",
+      "reason": "Grund"
+    },
+    "speechToText": {
+      "label": "Sprache zu Text",
+      "description": "Audio mit einem Spracherkennungsmodell in Text umwandeln",
+      "model": {
+        "label": "Spracherkennung"
+      },
+      "audioFile": "Sprachdatei"
+    },
+    "textToSpeech": {
+      "label": "Text zu Sprache",
+      "description": "Text mit einem Sprachausgabemodell in Audio umwandeln",
+      "model": {
+        "label": "Sprachausgabe"
+      },
+      "content": {
+        "label": "Textinhalt"
+      }
+    },
+    "imageGenerate": {
+      "label": "Text zu Bild",
+      "description": "Bilder aus dem angegebenen Text erzeugen",
+      "model": {
+        "label": "Bilderzeugung"
+      },
+      "positivePrompt": {
+        "description": "Beschreiben Sie die Elemente und visuellen Merkmale, die das Bild enthalten soll"
+      },
+      "negativePrompt": {
+        "placeholder": "Beschreiben Sie, was das Bild nicht enthalten soll, z. B. Farben oder bestimmte Inhalte"
+      }
+    },
+    "imageToVideo": {
+      "label": "Bild zu Video",
+      "description": "Videos aus den angegebenen Bildern erzeugen",
+      "model": {
+        "label": "Bild zu Video"
+      },
+      "positivePrompt": {
+        "description": "Beschreiben Sie Bewegung und visuelle Veränderungen im Video, das aus dem ersten Bild erzeugt wird"
+      },
+      "firstFrame": {
+        "label": "Erstes Bild",
+        "shortLabel": "Erstes Bild",
+        "placeholder": "Erstes Bild auswählen",
+        "requiredMessage": "Erstes Bild ist erforderlich"
+      },
+      "lastFrame": {
+        "label": "Letztes Bild",
+        "shortLabel": "Letztes Bild",
+        "placeholder": "Letztes Bild auswählen"
+      }
+    },
+    "textToVideo": {
+      "label": "Text zu Video",
+      "description": "Videos aus dem angegebenen Text erzeugen",
+      "model": {
+        "label": "Text zu Video"
+      },
+      "positivePrompt": {
+        "description": "Beschreiben Sie die Elemente und visuellen Merkmale, die das Video enthalten soll"
+      }
+    },
+    "imageUnderstand": {
+      "label": "Bildverstehen",
+      "description": "Bilder auswerten und eine Beschreibung oder Antwort ausgeben"
+    },
+    "videoUnderstand": {
+      "label": "Videoverstehen",
+      "description": "Videos auswerten und eine Beschreibung oder Antwort ausgeben"
+    },
+    "questionOptimization": {
+      "label": "Frage umformulieren",
+      "description": "Frage mit dem Gesprächsverlauf umformulieren, um bessere Suchergebnisse zu erhalten",
+      "systemPrompt": {
+        "defaultValue": "# Rolle\nDu bist Experte für die Optimierung von Fragen und erkennst aus dem Kontext genau, was der Benutzer meint, um seine Frage zu verbessern.\n\n## Fähigkeiten\n### Fähigkeit 1: Fragen optimieren\n2. Nimm die Frage des Benutzers entgegen.\n3. Analysiere die Bedeutung der Frage sorgfältig anhand des Kontexts.\n4. Gib die optimierte Frage aus.\n\n## Einschränkungen:\n - Gib nur die optimierte Frage zurück, ohne zusätzliche Erklärungen oder Kommentare.\n - Stelle sicher, dass die optimierte Frage die ursprüngliche Absicht genau wiedergibt, ohne ihre Bedeutung zu ändern."
+      },
+      "result": "Optimierte Frage"
+    },
+    "reply": {
+      "label": "Festgelegte Antwort",
+      "description": "Mit festgelegtem Inhalt im festgelegten Format antworten",
+      "format": {
+        "label": "Antwortformat",
+        "typeLabel": "Antworttyp",
+        "text": "Text",
+        "tool": "Werkzeug",
+        "toolDescription": "Der Antwortinhalt muss ein JSON-Objekt oder -Array mit den Feldern id, name, arguments und content sein",
+        "toolExampleContent": "Sonnig",
+        "file": "Datei",
+        "fileDescription": "Der Antwortinhalt muss aus Datei-IDs, Datei-URLs oder Dateiobjekten mit file_id bestehen (Arrays möglich); nur erreichbare Dateien können zurückgegeben werden",
+        "chart": "Diagramm"
+      },
+      "content": {
+        "label": "Antwortinhalt",
+        "placeholder": "Der Antwortinhalt kann Systemvariablen verwenden, z. B. {reference}",
+        "htmlPlaceholder": "HTML-Inhalt kann Systemvariablen verwenden, z. B. {reference}",
+        "filePlaceholder": "Kommagetrennte Datei-IDs; Systemvariablen möglich, z. B. {reference}",
+        "requiredMessage": "Antwortinhalt ist erforderlich"
+      }
+    },
+    "condition": {
+      "label": "Bedingungsprüfer",
+      "description": "Je nach Bedingung zu Zweigen leiten",
+      "branchName": "Name des Zweigs",
+      "match": {
+        "prefix": "Erfülle",
+        "all": "Alle",
+        "any": "Beliebige",
+        "suffix": "Bedingungen"
+      },
+      "actions": {
+        "addCondition": "Bedingung hinzufügen",
+        "addBranch": "Zweig hinzufügen"
+      },
+      "result": "Ergebnis der Bedingung"
+    },
+    "form": {
+      "label": "Formularabfrage",
+      "description": "Benutzerinformationen über ein Formular erfassen",
+      "content": {
+        "label": "Ausgabeinhalt des Formulars",
+        "description": "Inhalt festlegen, den dieser Knoten ausgibt; {form} ist der Platzhalter für das Formular",
+        "requiredMessage": "Ausgabeinhalt des Formulars ist erforderlich"
+      },
+      "configuration": "Formularkonfiguration",
+      "formData": "Alle Formulardaten",
+      "notSubmitted": "Nicht gesendet",
+      "defaultContent": "Hallo, bitte füllen Sie das folgende Formular aus:\n{form}\nKlicken Sie danach auf [Senden]."
+    },
+    "application": {
+      "label": "Agenten-Knoten"
+    },
+    "systemPrompt": {
+      "label": "System-Prompt",
+      "placeholder": "System-Prompt. Sie können Systemvariablen verwenden, z. B. {reference}",
+      "description": "Rolle des Modells oder Anweisungen, denen es folgt, festlegen"
+    },
+    "userPrompt": {
+      "label": "Benutzer-Prompt",
+      "placeholder": "Benutzer-Prompt. Sie können Systemvariablen verwenden, z. B. {reference}",
+      "description": "Die Frage oder Anweisung, die der Benutzer an das Modell sendet",
+      "requiredMessage": "Benutzer-Prompt ist erforderlich"
+    },
+    "positivePrompt": {
+      "label": "Prompt (positiv)",
+      "requiredMessage": "Positiver Prompt ist erforderlich"
+    },
+    "negativePrompt": {
+      "label": "Prompt (negativ)",
+      "detailLabel": "Negativer Prompt",
+      "videoPlaceholder": "Beschreiben Sie, was das Video nicht enthalten soll, z. B. Farben oder bestimmte Inhalte",
+      "description": "Elemente beschreiben, die im erzeugten Bild oder Video nicht vorkommen sollen"
+    },
+    "promptGeneration": {
+      "title": "Prompt erzeugen",
+      "placeholder": "Thema des Prompts eingeben",
+      "empty": "Der erzeugte Prompt erscheint hier"
+    },
+    "toolStart": {
+      "outputLabel": "Parameterausgabe"
+    },
+    "mcp": {
+      "label": "MCP-Aufruf",
+      "description": "Werkzeuge auf MCP-Servern aufrufen",
+      "serverConfig": {
+        "label": "MCP-Serverkonfiguration",
+        "requiredMessage": "MCP-Serverkonfiguration ist erforderlich"
+      },
+      "reference": {
+        "requiredMessage": "Referenziertes MCP-Werkzeug ist erforderlich"
+      },
+      "tools": {
+        "loadSuccess": "Werkzeuge erfolgreich abgerufen",
+        "loadFailed": "Werkzeuge konnten nicht abgerufen werden. Bitte MCP-Serverkonfiguration prüfen."
+      },
+      "parameters": {
+        "label": "Werkzeugparameter"
+      },
+      "variables": {
+        "title": "Variablen setzen"
+      }
+    },
+    "customTool": {
+      "label": "Eigenes Werkzeug",
+      "description": "Daten mit eigenen Skripten verarbeiten"
+    },
+    "tool": {
+      "label": "Werkzeug-Knoten"
+    },
+    "toolWorkflow": {
+      "label": "Workflow-Werkzeug"
+    }
+  },
+  "knowledge": {
+    "document": {
+      "title": "Dokumente",
+      "name": {
+        "label": "Dokumentname",
+        "placeholder": "Dokumentnamen eingeben",
+        "invalidCharactersMessage": "Dateinamen dürfen diese Zeichen nicht enthalten"
+      },
+      "sourceUrl": {
+        "label": "Dokumentadresse",
+        "placeholder": "Eine Dokument-URL pro Zeile eingeben. Dokumente mit ungültiger URL können nicht importiert werden.",
+        "requiredMessage": "Dokument-URL ist erforderlich"
+      },
+      "targetDocument": {
+        "label": "Zieldokument",
+        "placeholder": "Zieldokument auswählen",
+        "requiredMessage": "Zieldokument ist erforderlich"
+      },
+      "labels": {
+        "characters": "Zeichen",
+        "paragraphs": "Abschnitte"
+      },
+      "hitHandling": {
+        "label": "Umgang mit Suchergebnissen",
+        "description": "Wenn ein Benutzer eine Frage stellt, werden gefundene Abschnitte nach diesen Einstellungen verarbeitet.",
+        "optimization": "Modelloptimierung",
+        "directlyReturn": "Direkte Antwort",
+        "similarityAbove": "Wenn die Ähnlichkeit höher ist als",
+        "returnParagraphContent": "Abschnittsinhalt direkt zurückgeben"
+      },
+      "settings": {
+        "title": "Dokumenteinstellungen",
+        "allowPreview": "Vorschau in den Wissensquellen erlauben",
+        "allowDownload": "Download aus den Wissensquellen erlauben"
+      },
+      "status": {
+        "label": "Dateistatus",
+        "embedding": "Indizierung",
+        "generate": "Fragen werden erzeugt",
+        "sync": "Synchronisierung",
+        "tokenize": "Stichwortindex wird erstellt",
+        "progress": "Abgeschlossen"
+      },
+      "actions": {
+        "quickCreate": "Leeres Dokument erstellen",
+        "generatePreview": "Vorschau erzeugen",
+        "downloadOriginal": "Originaldokument herunterladen",
+        "replaceOriginal": "Originaldokument ersetzen"
+      },
+      "delete": {
+        "title": "Dokument löschen: {name}?",
+        "description": "Dabei wird auch {count} Abschnitt dieses Dokuments gelöscht. | Dabei werden auch {count} Abschnitte dieses Dokuments gelöscht.",
+        "batchTitle": "{count} ausgewähltes Dokument löschen? | {count} ausgewählte Dokumente löschen?",
+        "batchDescription": "Alle Abschnitte der ausgewählten Dokumente werden ebenfalls gelöscht."
+      },
+      "sync": {
+        "title": "Dokument synchronisieren: {name}?",
+        "batchTitle": "{count} ausgewähltes Dokument synchronisieren? | {count} ausgewählte Dokumente synchronisieren?",
+        "description": "Unveränderte Dokumente werden übersprungen; bei geänderten Dokumenten werden die vorhandenen Abschnitte aktualisiert.",
+        "workflowDescription": "Nur dieses Web-Dokument wird synchronisiert, mit den Extraktions- und Teilungseinstellungen des Workflows.",
+        "missingUrlMessage": "Legen Sie vor dem Synchronisieren die Dokument-URL fest."
+      },
+      "upload": {
+        "title": "Dokumente hochladen",
+        "textLabel": "Textdateien",
+        "textTitle": "Textdateien hochladen",
+        "tableLabel": "Tabellen",
+        "tableTitle": "Tabellen hochladen",
+        "qaLabel": "Frage-Antwort-Paare",
+        "qaTitle": "Frage-Antwort-Paare hochladen",
+        "delimiterHint": "Verwenden Sie einheitliche Abschnitts-Trennzeichen, bevor Sie Dateien hochladen.",
+        "templateHint": "Vorlage herunterladen und ausfüllen",
+        "downloadTemplate": "{format}-Vorlage herunterladen",
+        "columnHeaderHint": "Verwenden Sie aussagekräftige Spaltenüberschriften in der ersten Zeile. Jede weitere Zeile wird ein Abschnitt.",
+        "sheetHint": "Jedes Tabellenblatt wird ein eigenes Dokument mit dem Namen des Blatts."
+      },
+      "import": {
+        "title": "Dokumente importieren",
+        "start": "Import starten",
+        "continue": "Weitere importieren",
+        "goToDocuments": "Zu den Dokumenten",
+        "allDocuments": "Alle Dokumente",
+        "selectionRequiredMessage": "Mindestens ein Dokument ist erforderlich",
+        "larkFormatsHint": "Unterstützte Dokument- und Tabellenformate: {formats}.",
+        "delimiterHint": "Verwenden Sie einheitliche Abschnitts-Trennzeichen, bevor Sie Dokumente importieren."
+      },
+      "preview": {
+        "title": "Segmentierungsvorschau",
+        "emptyDocuments": "Keine Dokumente für die Vorschau",
+        "finishEditingMessage": "Speichern oder verwerfen Sie zuerst Ihre Änderungen an den Abschnitten."
+      }
+    },
+    "image": {
+      "title": "Bilder",
+      "detailTitle": "Bilddetails",
+      "name": {
+        "label": "Bildname"
+      },
+      "upload": {
+        "title": "Bilder hochladen"
+      },
+      "preview": {
+        "emptyMessage": "Die Bildvorschau enthält keine Abschnitte. Gehen Sie zurück und erzeugen Sie die Vorschau erneut."
+      },
+      "unsupportedFormatMessage": "Unterstützte Bildformate: {formats}.",
+      "delete": {
+        "title": "Bild löschen: {name}?",
+        "batchTitle": "{count} ausgewähltes Bild löschen? | {count} ausgewählte Bilder löschen?",
+        "description": "Dabei wird auch {count} Abschnitt dieses Bildes gelöscht. | Dabei werden auch {count} Abschnitte dieses Bildes gelöscht.",
+        "batchDescription": "Alle Abschnitte der ausgewählten Bilder werden ebenfalls gelöscht."
+      }
+    },
+    "title": "Wissensdatenbank",
+    "list": "Liste der Wissensdatenbanken",
+    "menu": {
+      "library": "Bibliothek",
+      "retrieval": "Suchoptimierung",
+      "integration": "Zugriff & Integrationen"
+    },
+    "categories": {
+      "all": "Alle Wissensdatenbanken",
+      "shared": "Geteilte Wissensdatenbanken"
+    },
+    "help": {
+      "embeddingModelHint": "Ausgewählte Wissensdatenbanken müssen dasselbe Embedding verwenden"
+    },
+    "base": {
+      "label": "Allgemeine Wissensdatenbank",
+      "createTitle": "Allgemeine Wissensdatenbank erstellen",
+      "description": "Dateien hochladen oder Inhalte manuell eingeben."
+    },
+    "web": {
+      "label": "Web-Wissensdatenbank",
+      "createTitle": "Web-Wissensdatenbank erstellen",
+      "description": "Inhalte über Website-Links importieren."
+    },
+    "lark": {
+      "label": "Lark-Wissensdatenbank",
+      "createTitle": "Lark-Wissensdatenbank erstellen",
+      "description": "Inhalte aus Lark-Dokumenten importieren."
+    },
+    "workflow": {
+      "label": "Workflow-Wissensdatenbank",
+      "createTitle": "Workflow-Wissensdatenbank erstellen",
+      "description": "Wissensdatenbank mit einem eigenen Workflow aufbauen.",
+      "publishDataSourceRequiredMessage": "Fügen Sie mindestens einen Datenquellen-Knoten hinzu, bevor Sie den Wissens-Workflow veröffentlichen.",
+      "documentImportUnavailableMessage": "Dieser Wissens-Workflow wurde noch nicht veröffentlicht. Veröffentlichen Sie ihn, bevor Sie Dokumente importieren.",
+      "transform": {
+        "title": "In Workflow-Wissensdatenbank umwandeln",
+        "description": "Bestehende Wissensdatenbanken lassen sich jetzt in Workflow-Wissensdatenbanken umwandeln – offener und flexibler. Ordnen Sie per Drag-and-drop den gesamten Ablauf an, von verschiedenen Datenquellen bis zum Schreiben in die Wissensdatenbank, passend zu Ihren Anforderungen. Sie können die Datenquellen und Werkzeuge aus „Werkzeuge“ nutzen.",
+        "futureDocumentsHint": "Die neue Verarbeitung gilt für alle Dokumente, die nach der Umwandlung importiert werden.",
+        "irreversibleMessage": "Hinweis: Die Umwandlung kann nicht rückgängig gemacht werden.",
+        "confirmMessage": "Die Umwandlung kann nicht rückgängig gemacht werden. Bitte vorsichtig vorgehen.",
+        "action": "Konvertieren",
+        "successMessage": "Erfolgreich umgewandelt"
+      },
+      "template": {
+        "processingSettings": "Einstellungen der Dokumentverarbeitung",
+        "webSplit": "Intelligente Aufteilung für Web",
+        "smartSplit": "Intelligente Aufteilung",
+        "qaSource": "Frage-Antwort-Paare",
+        "qaSplit": "Aufteilung in Frage-Antwort-Paare",
+        "documentSegments": "Liste der Dokumentabschnitte",
+        "aggregateSegments": "Listen der Dokumentabschnitte zusammenführen",
+        "webSource": "Website"
+      }
+    },
+    "fields": {
+      "name": {
+        "placeholder": "Namen für diese Wissensdatenbank eingeben",
+        "requiredMessage": "Name der Wissensdatenbank ist erforderlich"
+      },
+      "description": {
+        "placeholder": "Beschreibung für diese Wissensdatenbank eingeben",
+        "requiredMessage": "Beschreibung der Wissensdatenbank ist erforderlich"
+      },
+      "embeddingModel": {
+        "placeholder": "Embedding auswählen",
+        "requiredMessage": "Embedding ist erforderlich"
+      },
+      "targetKnowledge": {
+        "label": "Ziel-Wissensdatenbank",
+        "placeholder": "Ziel-Wissensdatenbank auswählen",
+        "requiredMessage": "Ziel-Wissensdatenbank ist erforderlich"
+      },
+      "webRootUrl": {
+        "label": "Start-URL der Website",
+        "placeholder": "Start-URL der Website eingeben",
+        "requiredMessage": "Start-URL der Website ist erforderlich"
+      },
+      "selector": {
+        "label": "CSS-Selektor",
+        "placeholder": "Standard ist body. Verwenden Sie .klassenname, #idname oder tagname."
+      }
+    },
+    "stats": {
+      "documents": "Dok. | Dok.",
+      "paragraphs": "Abschnitt | Abschnitte",
+      "characters": "Zeichen | Zeichen",
+      "images": "Bild | Bilder",
+      "retrievalCount": "Anzahl Abrufe",
+      "lastRetrievedAt": "Zuletzt abgerufen"
+    },
+    "actions": {
+      "migrate": "Migrieren",
+      "migrateTo": "Dokument migrieren nach",
+      "generateEmbeddings": "Embeddings erzeugen",
+      "buildKeywordIndex": "Stichwortindex erstellen",
+      "cancelEmbeddings": "Erzeugen der Embeddings abbrechen",
+      "cancelKeywordIndex": "Erstellen des Stichwortindex abbrechen"
+    },
+    "paragraphScope": {
+      "label": "Abschnitte auswählen",
+      "unsuccessful": "Bereits erfolgreiche Abschnitte überspringen",
+      "all": "Alle Abschnitte"
+    },
+    "generateQuestions": {
+      "title": "Fragen erzeugen",
+      "cancel": "Erzeugen der Fragen abbrechen",
+      "prompt": {
+        "label": "Prompt",
+        "description": "Das System ersetzt {data} im Prompt durch den Abschnittstext und sendet ihn an das KI-Modell.\nBitten Sie das Modell, jede erzeugte Frage in {questionTags} einzuschließen, damit das System sie dem Abschnitt zuordnen kann.\nSie können den Prompt anpassen oder ein anderes Modell wählen, um die Ergebnisse zu verbessern.",
+        "requiredMessage": "Prompt ist erforderlich",
+        "defaultValue": "Inhalt: {data}\n\nFasse den obigen Inhalt zusammen und erzeuge daraus 5 Fragen.\nAnforderungen an die Ausgabe:\n- Gib nur die Fragen aus.\n- Schließe jede Frage in {questionTags} ein."
+      }
+    },
+    "import": {
+      "embeddingNotice": "Wissensdatenbank erfolgreich importiert. Die Dokumente haben noch keine Embeddings. Wählen Sie in den Einstellungen ein Embedding und erzeugen Sie dann die Embeddings."
+    },
+    "export": {
+      "title": "Wissensdatenbank exportieren",
+      "documentsExcel": "Dokumente als Excel exportieren",
+      "documentsZip": "Dokumente als ZIP exportieren",
+      "includeSourceFiles": "Quelldateien einschließen",
+      "sourceFilesDescription": "Originaldateien in die ZIP-Datei aufnehmen, damit die Dateizuordnungen beim Import automatisch wiederhergestellt werden. Nicht ankreuzen, um nur den Text zu exportieren."
+    },
+    "delete": {
+      "title": "Wissensdatenbank löschen: {name}?",
+      "batchTitle": "{count} ausgewählte Wissensdatenbank(en) löschen?"
+    },
+    "messages": {
+      "missingWorkspace": "Dieser Wissensdatenbank fehlen Informationen zum Arbeitsbereich.",
+      "migrateSuccess": "Erfolgreich migriert"
+    },
+    "paragraph": {
+      "detailTitle": "Abschnittsdetails",
+      "relatedQuestions": {
+        "label": "Verwandte Fragen",
+        "requiredMessage": "Verwandte Frage ist erforderlich",
+        "lengthMessage": "Fragen dürfen höchstens {max} Zeichen lang sein"
+      },
+      "actions": {
+        "add": "Abschnitt hinzufügen",
+        "insertAbove": "Abschnitt oberhalb einfügen",
+        "movePosition": "Position verschieben"
+      },
+      "position": {
+        "top": "Nach oben verschieben",
+        "up": "Nach oben",
+        "down": "Nach unten",
+        "bottom": "Nach unten verschieben"
+      },
+      "delete": {
+        "title": "Abschnitt löschen: {name}?",
+        "batchTitle": "{count} ausgewählten Abschnitt löschen? | {count} ausgewählte Abschnitte löschen?"
+      },
+      "empty": "Keine Abschnitte"
+    },
+    "question": {
+      "title": "Fragen",
+      "detailTitle": "Fragendetails",
+      "lastRetrievedAt": "Letzter Abruf",
+      "content": {
+        "placeholder": "Frage eingeben",
+        "batchPlaceholder": "Fragen eingeben, eine pro Zeile",
+        "lengthMessage": "Jede Frage darf höchstens {max} Zeichen lang sein."
+      },
+      "paragraphs": {
+        "title": "Abschnitte verknüpfen",
+        "count": "Verknüpfte Segmente",
+        "empty": "Keine verknüpften Abschnitte"
+      },
+      "actions": {
+        "create": "Fragen erstellen",
+        "quickCreate": "Frage schnell erstellen"
+      }
+    },
+    "retrieval": {
+      "parameters": "Suchparameter",
+      "mode": "Suchmodus",
+      "embedding": {
+        "label": "Vektorsuche",
+        "description": "Die Vektorsuche findet Ergebnisse über Vektorähnlichkeit und eignet sich für große Wissensmengen."
+      },
+      "keywords": {
+        "label": "Volltextsuche",
+        "description": "Die Volltextsuche findet Ergebnisse über Textähnlichkeit und eignet sich für kleine Wissensmengen."
+      },
+      "blend": {
+        "label": "Hybride Suche",
+        "description": "Die hybride Suche nutzt Vektor- und Textähnlichkeit und eignet sich für mittlere Wissensmengen."
+      },
+      "similarity": {
+        "label": "Ähnlichkeit höher als",
+        "description": "Je höher die Ähnlichkeit, desto stärker die Relevanz."
+      },
+      "topNumber": "Top-Abschnitte",
+      "maxReferenceCharacters": "Maximal referenzierte Zeichen",
+      "imageVector": "Bildvektor",
+      "textVector": "Textvektor"
+    },
+    "hitTest": {
+      "title": "Suchtest",
+      "description": "Wissen finden, das zu den Benutzerfragen passt, um die Antwortqualität zu verbessern.",
+      "query": {
+        "title": "Diese Abfrage",
+        "placeholder": "Testinhalt eingeben",
+        "imageDropHint": "Bilder zum Hochladen in das Eingabefeld ziehen"
+      },
+      "results": {
+        "title": "Abfrageergebnisse",
+        "initialEmpty": "Gefundenes Wissen erscheint hier",
+        "empty": "Kein passendes Wissen gefunden. Passen Sie die Suchparameter an."
+      },
+      "test": "Testen"
+    },
+    "externalRetrieval": {
+      "title": "Externer Suchdienst",
+      "description": "Fremde Dienste können diese Wissensdatenbank über API / MCP durchsuchen.",
+      "apiService": {
+        "label": "API-Dienst",
+        "description": "Wenn aktiviert, können Chat-Benutzer diese Wissensdatenbank mit einem API-Schlüssel über die API durchsuchen."
+      },
+      "apiExample": "Beispiel für eine API-Anfrage",
+      "loadFailed": "Der externe Suchdienst konnte nicht geladen werden"
+    },
+    "baseSettings": {
+      "title": "Grundeinstellungen",
+      "type": {
+        "label": "Art der Wissensdatenbank"
+      },
+      "otherSettings": "Weitere Einstellungen",
+      "authentication": {
+        "description": "Wenn aktiviert, können nur berechtigte Chat-Benutzer diese Wissensdatenbank durchsuchen."
+      },
+      "fileCountLimit": {
+        "label": "Max. Dateien pro Upload"
+      },
+      "fileSizeLimit": {
+        "label": "Maximale Größe pro hochgeladenem Dokument",
+        "description": "Legen Sie dieses Limit passend zur Serverleistung fest, um Abstürze zu vermeiden."
+      },
+      "embeddingModel": {
+        "changeConfirm": "Nach einem Wechsel des Embedding-Modells müssen die Embeddings dieser Wissensdatenbank neu erzeugt werden. Trotzdem speichern?"
+      }
+    },
+    "documentStrategy": {
+      "title": "Verarbeitung",
+      "syncHint": "Beim Synchronisieren neu gefundene URLs werden mit dieser Strategie verarbeitet. Änderungen gelten ab der nächsten Synchronisierung.",
+      "splitRules": "Abschnittsaufteilung",
+      "smart": {
+        "label": "Intelligente Aufteilung (empfohlen)",
+        "description": "Verwenden Sie die intelligente Aufteilung, wenn Sie unsicher sind, welche Regeln passen."
+      },
+      "advanced": {
+        "label": "Erweiterte Aufteilung",
+        "description": "Trennzeichen, Abschnittslänge und Bereinigungsregeln passend zum Dokumentformat wählen."
+      },
+      "delimiter": {
+        "label": "Abschnitts-Trennzeichen",
+        "placeholder": "Abschnitts-Trennzeichen auswählen",
+        "description": "Das Dokument wird rekursiv in der gewählten Reihenfolge der Trennzeichen geteilt. Abschnitte, die länger als die eingestellte Länge sind, werden gekürzt."
+      },
+      "splitPatterns": {
+        "space": "Leerzeichen",
+        "semicolon": "Semikolon",
+        "comma": "Komma",
+        "period": "Punkt",
+        "lineBreak": "Zeilenumbruch",
+        "blankLine": "Leerzeile"
+      },
+      "paragraphLength": "Abschnittslänge",
+      "childChunkLength": {
+        "label": "Länge der Teilabschnitte",
+        "description": "Die Vektorsuche nutzt diese kleineren Teile. Passt ein Teil, wird der ganze Abschnitt angezeigt."
+      },
+      "autoClean": {
+        "label": "Automatische Bereinigung",
+        "description": "(Überflüssige Zeichen, Leerzeichen, Leerzeilen und Tabulatoren entfernen)"
+      },
+      "imageProcessing": "Bildverarbeitung",
+      "visualEnhancement": {
+        "label": "Visuelle Anreicherung",
+        "description": "Bilder im Dokument an das gewählte Modell oder Werkzeug senden und dessen Ausgabe als Bildbeschreibung speichern."
+      },
+      "enhancementMethod": {
+        "label": "Art der Anreicherung",
+        "model": "Ein Modell verwenden",
+        "tool": "Ein Werkzeug verwenden"
+      },
+      "visionModel": {
+        "placeholder": "Bilderkennungsmodell auswählen",
+        "requiredMessage": "Bilderkennungsmodell ist erforderlich"
+      },
+      "enhancementTool": {
+        "label": "Werkzeug zur Anreicherung",
+        "placeholder": "Werkzeug zur Anreicherung auswählen",
+        "requiredMessage": "Werkzeug zur Anreicherung ist erforderlich"
+      },
+      "indexEnhancement": "Index-Anreicherung",
+      "titleAsQuestion": {
+        "label": "Abschnittstitel als Fragen indexieren",
+        "description": "Den Titel jedes Abschnitts automatisch als verwandte Frage hinzufügen."
+      }
+    },
+    "sync": {
+      "title": "Wissensdatenbank synchronisieren",
+      "label": "Synchronisierung",
+      "method": "Synchronisierungsart",
+      "incremental": {
+        "label": "Inkrementelle Synchronisierung",
+        "description": "Unveränderte Dokumente überspringen, geänderte aktualisieren und Dokumente entfernen, die es in der Quelle nicht mehr gibt."
+      },
+      "replace": {
+        "label": "Passende Dokumente ersetzen",
+        "description": "Dokumente erneut aus der Quelle abrufen und passende Dokumente ersetzen. Bestehende Dokumente ohne Entsprechung bleiben erhalten."
+      },
+      "complete": {
+        "label": "Vollständige Synchronisierung",
+        "description": "Alle Dokumente dieser Quelle neu abrufen und aufbauen. Dokumente aus anderen Quellen bleiben erhalten."
+      },
+      "incrementalWarning": "Die inkrementelle Synchronisierung aktualisiert die Abschnitte geänderter Dokumente und überspringt unveränderte.",
+      "rebuildWarning": "Beim Synchronisieren werden vorhandene Daten gelöscht, bevor neue abgerufen werden. Bitte vorsichtig vorgehen.",
+      "taskSubmitted": "Synchronisierungsaufgabe übermittelt"
+    },
+    "scheduledSync": {
+      "title": "Geplante Synchronisierung",
+      "settings": "Synchronisierungseinstellungen",
+      "enabled": {
+        "label": "Geplante Synchronisierung aktivieren",
+        "description": "(Dokumente dieser Wissensdatenbank automatisch nach Zeitplan synchronisieren)"
+      },
+      "period": {
+        "label": "Synchronisierungsplan",
+        "placeholder": "Synchronisierungsplan auswählen",
+        "requiredMessage": "Synchronisierungsplan ist erforderlich"
+      },
+      "time": {
+        "requiredMessage": "Uhrzeit der Synchronisierung ist erforderlich"
+      },
+      "date": {
+        "requiredMessage": "Datum der Synchronisierung ist erforderlich"
+      },
+      "interval": {
+        "minHoursMessage": "Das Synchronisierungsintervall muss mindestens {count} Stunde betragen. | Das Synchronisierungsintervall muss mindestens {count} Stunden betragen.",
+        "minMinutesMessage": "Das Synchronisierungsintervall muss mindestens {count} Minute betragen. | Das Synchronisierungsintervall muss mindestens {count} Minuten betragen."
+      }
+    },
+    "syncLog": {
+      "title": "Synchronisierungsprotokolle",
+      "time": "Zeitpunkt der Synchronisierung",
+      "content": "Synchronisierungsdetails",
+      "status": {
+        "label": "Synchronisierungsstatus",
+        "running": "Synchronisierung",
+        "synced": "Synchronisiert",
+        "skipped": "Übersprungen",
+        "deleted": "Gelöscht"
+      },
+      "messages": {
+        "running": "Synchronisierung läuft",
+        "taskInProgress": "Übersprungen, weil eine andere Synchronisierung läuft oder wartet.",
+        "syncDisabled": "Übersprungen, weil die geplante Synchronisierung deaktiviert ist.",
+        "skipped": "Diese Synchronisierung wurde übersprungen."
+      }
+    },
+    "tags": {
+      "title": "Tag-Verwaltung",
+      "label": "Tags",
+      "untagged": "Keine Tags",
+      "settings": "Tag-Einstellungen",
+      "key": {
+        "label": "Tag-Name",
+        "placeholder": "Tag-Namen eingeben",
+        "selectPlaceholder": "Tag auswählen",
+        "requiredMessage": "Tag-Name ist erforderlich",
+        "selectRequiredMessage": "Tag ist erforderlich"
+      },
+      "value": {
+        "label": "Tag-Wert",
+        "placeholder": "Tag-Wert eingeben",
+        "selectPlaceholder": "Tag-Wert auswählen",
+        "requiredMessage": "Tag-Wert ist erforderlich",
+        "selectRequiredMessage": "Tag-Wert ist erforderlich",
+        "unavailableMessage": "Dieser Tag-Wert ist nicht mehr verfügbar. Bitte einen anderen Wert wählen."
+      },
+      "actions": {
+        "add": "Tags hinzufügen",
+        "create": "Tag erstellen",
+        "createValue": "Tag-Wert erstellen",
+        "addValue": "Tag-Wert hinzufügen",
+        "edit": "Tag bearbeiten",
+        "editValue": "Tag-Wert bearbeiten"
+      },
+      "documents": {
+        "title": "Dokumente verknüpfen",
+        "related": "Verknüpfte Dokumente",
+        "unrelated": "Nicht verknüpfte Dokumente"
+      },
+      "import": {
+        "title": "Tags importieren",
+        "downloadTemplate": "Vorlage herunterladen",
+        "unsupportedFormatMessage": "Es werden nur XLS- und XLSX-Dateien unterstützt."
+      },
+      "delete": {
+        "title": "Tag löschen: {name}?",
+        "batchTitle": "{count} ausgewählten Tag löschen? | {count} ausgewählte Tags löschen?",
+        "description": "Beim Löschen eines Tags wird es auch aus allen Ressourcen entfernt, die es nutzen. Bitte vorsichtig vorgehen."
+      },
+      "messages": {
+        "duplicateTag": "Dieser Tag-Name und -Wert sind bereits in der Liste."
+      }
+    },
+    "termbase": {
+      "title": "Fachbegriffe",
+      "description": "Fachbegriffe unverändert lassen, um Genauigkeit und Trefferquote der Volltextsuche zu verbessern.",
+      "content": {
+        "label": "Begriff",
+        "placeholder": "Begriff eingeben",
+        "batchPlaceholder": "Zu erhaltende Fachbegriffe oder eigenes Vokabular eingeben, einen pro Zeile"
+      },
+      "actions": {
+        "create": "Begriff erstellen",
+        "quickCreate": "Begriff schnell erstellen"
+      }
+    }
+  },
+  "appearance": {
+    "title": "Darstellung",
+    "customColor": "Eigene Farbe",
+    "colors": {
+      "default": "Standard",
+      "orange": "Kräftiges Orange",
+      "green": "Türkisgrün",
+      "purple": "Mystisches Lila",
+      "red": "Rouge-Rot"
+    },
+    "loginSettings": "Anmeldeseite der Plattform",
+    "website": "Website",
+    "login": "Anmelden",
+    "websiteLogoHint": "Logo im Browser-Tab. Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+    "loginLogoHint": "Logo links auf der Anmeldeseite. Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+    "loginBackground": "Hintergrund der Anmeldeseite",
+    "loginBackgroundHint": "Hintergrund links. Empfohlene Größe als Vektor: {vector}, als Bitmap: {bitmap}. Unterstützt JPG, PNG, GIF bis {size} MB",
+    "name": {
+      "label": "Name der Website",
+      "placeholder": "Namen der Website eingeben",
+      "requiredMessage": "Name der Website ist erforderlich"
+    },
+    "slogan": {
+      "label": "Begrüßungstext",
+      "placeholder": "Begrüßungstext der Website eingeben",
+      "requiredMessage": "Begrüßungstext der Website ist erforderlich"
+    },
+    "loginPreviewHint": "Die Vorschau zeigt die Standard-Anmeldeseite von FredKI und kann angepasst werden",
+    "platformSettings": "Plattformeinstellungen",
+    "userManualPlaceholder": "URL des Benutzerhandbuchs eingeben",
+    "forumPlaceholder": "URL des Forum-Supports eingeben",
+    "projectPlaceholder": "Projekt-URL eingeben",
+    "platformPreviewHint": "Die Vorschau zeigt die Standardoberfläche von FredKI und kann angepasst werden",
+    "abandonChanges": "Änderungen verwerfen",
+    "saveAndApply": "Speichern und anwenden",
+    "imageFormatMessage": "Es werden nur JPG-, PNG- oder GIF-Bilder unterstützt"
+  },
+  "chatUser": {
+    "title": "Chat-Benutzer",
+    "requiredMessage": "Chat-Benutzer ist erforderlich",
+    "source": {
+      "local": "Lokal erstellt"
+    },
+    "import": {
+      "description": "Chat-Benutzer aus den konfigurierten Benutzerquellen synchronisieren. Benutzer mit bereits vorhandenem Benutzernamen oder Namen werden nicht erneut importiert."
+    },
+    "quota": {
+      "title": "Kontingent-Einstellungen",
+      "saveSuccess": "Kontingent-Einstellungen erfolgreich gespeichert",
+      "usage": "Tokens verbraucht/gesamt",
+      "expiresAt": "Ablauf der Tokens",
+      "unlimited": "Unbegrenzt",
+      "method": {
+        "label": "Kontingentmodus",
+        "unlimited": "Unbegrenzt",
+        "periodic": "Nach Zeitraum begrenzen"
+      },
+      "period": {
+        "label": "Punkt",
+        "requiredMessage": "Zeitraum ist erforderlich"
+      },
+      "tokenLimit": {
+        "label": "Token-Limit (K)",
+        "requiredMessage": "Token-Limit ist erforderlich"
+      }
+    }
+  },
+  "email": {
+    "title": "E-Mail-Einstellungen",
+    "account": {
+      "label": "SMTP-Konto",
+      "placeholder": "SMTP-Konto eingeben",
+      "requiredMessage": "SMTP-Konto ist erforderlich"
+    },
+    "senderEmail": {
+      "label": "Absender-E-Mail",
+      "placeholder": "Absender-E-Mail-Adresse eingeben",
+      "requiredMessage": "Absender-E-Mail-Adresse ist erforderlich"
+    },
+    "password": {
+      "placeholder": "Absender-Passwort eingeben"
+    },
+    "ssl": {
+      "label": "SSL aktivieren",
+      "description": "SSL wird meist benötigt, wenn der SMTP-Port 465 ist"
+    },
+    "tls": {
+      "label": "TLS aktivieren",
+      "description": "TLS wird meist benötigt, wenn der SMTP-Port 587 ist"
+    }
+  },
+  "system": {
+    "title": "Systemverwaltung",
+    "menu": {
+      "identity": "Identität und Zugriff",
+      "resourceManagement": "Ressourcenverwaltung",
+      "sharedResources": "Geteilte Ressourcen",
+      "chatManagement": "Chat-Verwaltung",
+      "chatUserGroup": "Chat-Benutzergruppen",
+      "chatUserAuthentication": "Authentifizierung der Chat-Benutzer",
+      "settings": "Systemeinstellungen",
+      "userAuthentication": "Benutzerauthentifizierung"
+    },
+    "member": {
+      "label": "Mitglieder",
+      "placeholder": "Mitglieder auswählen",
+      "requiredMessage": "Mindestens ein Mitglied ist erforderlich",
+      "add": "Mitglieder hinzufügen",
+      "removeTitle": "Mitglied entfernen: {name}?",
+      "batchRemoveTitle": "{count} ausgewähltes Mitglied entfernen? | {count} ausgewählte Mitglieder entfernen?"
+    }
+  },
+  "operateLog": {
+    "title": "Vorgangsprotokolle",
+    "menu": "Vorgangsmenü",
+    "operationDetails": "Vorgangsdetails",
+    "operator": "Ausgeführt von",
+    "operationTime": "Zeitpunkt des Vorgangs",
+    "apiDetails": "API-Details",
+    "cleanStrategy": {
+      "title": "Bereinigungsregel",
+      "recordsPrefix": "Chat-Einträge löschen, die älter sind als",
+      "recordsSuffix": "Tag | Tage"
+    }
+  },
+  "role": {
+    "title": "Rollenverwaltung",
+    "createTitle": "Rolle erstellen",
+    "renameTitle": "Rolle umbenennen",
+    "internalLabel": "System",
+    "name": {
+      "label": "Rollenname",
+      "placeholder": "Rollennamen eingeben",
+      "requiredMessage": "Rollenname ist erforderlich"
+    },
+    "inheritedRole": {
+      "label": "Rolle übernehmen",
+      "requiredMessage": "Geerbte Rolle ist erforderlich"
+    },
+    "types": {
+      "admin": "Systemadministrator",
+      "workspaceAdmin": "Administrator des Arbeitsbereichs",
+      "user": "Standardbenutzer"
+    },
+    "permission": {
+      "title": "Berechtigungskonfiguration",
+      "category": "Kategorie",
+      "module": "Modul",
+      "target": "Ziel"
+    },
+    "delete": {
+      "title": "Rolle löschen: {name}?",
+      "description": "Nach dem Löschen werden alle Mitglieder aus dieser Rolle entfernt. Bitte vorsichtig vorgehen."
+    }
+  },
+  "userGroup": {
+    "title": "Benutzergruppe",
+    "createTitle": "Benutzergruppe erstellen",
+    "renameTitle": "Benutzergruppe umbenennen",
+    "placeholder": "Benutzergruppe auswählen",
+    "requiredMessage": "Benutzergruppe ist erforderlich",
+    "name": {
+      "label": "Name der Benutzergruppe",
+      "placeholder": "Namen der Benutzergruppe eingeben",
+      "requiredMessage": "Name der Benutzergruppe ist erforderlich"
+    },
+    "memberCount": "Anzahl Mitglieder",
+    "set": "Benutzergruppen festlegen",
+    "delete": {
+      "title": "Benutzergruppe löschen: {name}?",
+      "description": "Beim Löschen werden die Mitglieder aus der Gruppe entfernt und die über sie geerbten Ressourcenrechte entzogen. Bitte vorsichtig vorgehen.",
+      "chatDescription": "Beim Löschen werden die Mitglieder aus der Gruppe entfernt. Bitte vorsichtig vorgehen.",
+      "removeDescription": "Beim Entfernen verlieren die Mitglieder die über diese Benutzergruppe geerbten Ressourcenrechte. Bitte vorsichtig vorgehen."
+    }
+  },
+  "user": {
+    "title": "Benutzerverwaltung",
+    "createTitle": "Benutzer erstellen",
+    "editTitle": "Benutzer bearbeiten",
+    "placeholder": "Benutzernamen oder Namen auswählen",
+    "username": {
+      "label": "Benutzername",
+      "placeholder": "Benutzernamen eingeben",
+      "requiredMessage": "Benutzername ist erforderlich",
+      "existsMessage": "Benutzername existiert bereits"
+    },
+    "name": {
+      "label": "Name der Wissensdatenbank",
+      "placeholder": "Namen eingeben",
+      "requiredMessage": "Name ist erforderlich",
+      "existsMessage": "Name existiert bereits"
+    },
+    "email": {
+      "label": "E-Mail",
+      "placeholder": "E-Mail eingeben",
+      "requiredMessage": "E-Mail ist erforderlich",
+      "invalidMessage": "Gültige E-Mail-Adresse eingeben",
+      "existsMessage": "E-Mail existiert bereits"
+    },
+    "phone": {
+      "label": "Telefon",
+      "placeholder": "Telefonnummer eingeben",
+      "invalidMessage": "Gültige Telefonnummer eingeben"
+    },
+    "password": {
+      "defaultLabel": "Standardpasswort",
+      "changeTitle": "Passwort des Benutzers ändern",
+      "changeSuccess": "Passwort erfolgreich geändert"
+    },
+    "role": {
+      "label": "Rolle",
+      "placeholder": "Rolle auswählen",
+      "requiredMessage": "Rolle ist erforderlich",
+      "settingsTitle": "Rolleneinstellungen",
+      "add": "Rolle hinzufügen",
+      "set": "Rollen festlegen"
+    },
+    "workspace": {
+      "placeholder": "Arbeitsbereich auswählen",
+      "requiredMessage": "Arbeitsbereich ist erforderlich"
+    },
+    "assignment": {
+      "label": "Zuweisungsart",
+      "append": "Anhängen",
+      "replace": "Originaldokument ersetzen"
+    },
+    "source": {
+      "label": "Benutzerquelle",
+      "placeholder": "Benutzerquelle auswählen",
+      "requiredMessage": "Benutzerquelle ist erforderlich",
+      "local": "Systembenutzer",
+      "localFile": "Lokale Datei"
+    },
+    "import": {
+      "title": "Benutzer importieren",
+      "onlyNewHint": "Es werden nur neue Benutzer importiert",
+      "downloadTemplate": "Vorlage herunterladen",
+      "formatMessage": "Es können nur xlsx-Dateien hochgeladen werden",
+      "successMessage": "{count} Benutzer erfolgreich importiert | {count} Benutzer erfolgreich importiert",
+      "skippedMessage": "{count} Benutzer übersprungen | {count} Benutzer übersprungen",
+      "conflictMessage": "Konflikt bei {type}"
+    },
+    "delete": {
+      "title": "Benutzer löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Benutzer löschen? | {count} ausgewählte Benutzer löschen?",
+      "description": "Beim Löschen dieses Benutzers bleiben die von ihm erstellten Ressourcen (Agenten, Wissensdatenbanken und Modelle) erhalten. Bitte vorsichtig vorgehen."
+    }
+  },
+  "workspace": {
+    "title": "Arbeitsbereich",
+    "all": "Alle Arbeitsbereiche",
+    "default": "Standard-Arbeitsbereich",
+    "createTitle": "Arbeitsbereich erstellen",
+    "renameTitle": "Arbeitsbereich umbenennen",
+    "name": {
+      "label": "Name des Arbeitsbereichs",
+      "placeholder": "Namen des Arbeitsbereichs eingeben",
+      "requiredMessage": "Name des Arbeitsbereichs ist erforderlich"
+    },
+    "delete": {
+      "title": "Arbeitsbereich löschen: {name}?",
+      "description": "Nach dem Löschen werden alle Mitglieder aus diesem Arbeitsbereich entfernt. Bitte vorsichtig vorgehen.",
+      "batchRemoveTitle": "Die mit den ausgewählten Einträgen verknüpften Mitglieder entfernen?",
+      "batchRemoveDescription": "Betroffene Mitglieder: {memberCount}, Einträge gesamt: {recordCount}.",
+      "partialRemoveMessage": "{successCount} Mitglied erfolgreich entfernt; fehlgeschlagen: {failedCount} | {successCount} Mitglieder erfolgreich entfernt; fehlgeschlagen: {failedCount}"
+    }
+  }
+}

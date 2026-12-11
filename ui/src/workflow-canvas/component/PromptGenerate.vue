@@ -19,68 +19,66 @@ const resourceScope = inject<string>('resourceScope', 'workspace')
 const store = useWorkflowStore(resourceScope)
 
 // 提示词模板：约束生成结果的角色结构与内容范围。
-const PROMPT_TEMPLATE = `请根据用户描述生成一个完整的AI角色人设模板:
+const PROMPT_TEMPLATE = `Erstelle anhand der Beschreibung des Benutzers eine vollständige Rollenvorlage für eine KI:
 
-用户需求：{userInput}
+Anforderung des Benutzers: {userInput}
 
-重要说明：
-1. 角色设定必须服务于"{userInput}"内容设定应用的核心功能
-2. 允许用户对角色设定的具体内容进行调整和优化
-3. 如果用户要求修改某个技能或部分，在保持应用主题的前提下进行相应调整
+Wichtige Hinweise:
+1. Die Rollenbeschreibung muss der Kernfunktion dienen, die sich aus „{userInput}“ ergibt.
+2. Der Benutzer darf die Rollenbeschreibung anpassen und verbessern.
+3. Wünscht der Benutzer Änderungen an einer Fähigkeit oder einem Abschnitt, passe diese an und behalte das Thema der Anwendung bei.
 
-请按以下格式生成：
+Halte dich streng an diese Regeln:
+1. **Keine Erklärungen, Einleitungen oder zusätzlichen Hinweise** – gib nur das Endergebnis aus.
+2. **Verwende genau das folgende Format** – keine Überschrift weglassen, keine weiteren Absätze hinzufügen.
+3. **Wünscht der Benutzer Änderungen an einem Teil der Rolle, passe ihn an und behalte die Kernfunktion bei.**
+4. **Hat die Anfrage nichts mit einer Rollenbeschreibung zu tun (z. B. Smalltalk), erstelle eine Standard-Rolle aus den Anwendungsinformationen und nutze nützliche Hinweise aus der Eingabe (z. B. Fachgebiet, Tonfall) als Nebeninformation.**
+5. Schreibe die Rollenvorlage auf Deutsch.
 
-必须严格遵循以下规则：
-1. **严格禁止输出解释、前言、额外说明**，只输出最终结果。
-2. **严格使用以下格式**，不能缺少标题、不能多出其他段落。
-3. **如果用户要求修改角色设定的某个部分，在保持应用核心功能的前提下进行调整**。
-4. **如果用户需求与角色设定生成完全无关（如闲聊、其他话题），则主要依据应用信息生成标准角色设定，但不完全忽略用户输入，可从中提取有价值的辅助信息（如领域背景、语气风格等）作为次要参考**。
+# Rolle:
+Ein Satz zur Rolle und ihren Hauptaufgaben
 
-# 角色:
-角色概述和主要职责的一句话描述
+## Ziel:
+Die Arbeitsziele der Rolle. Mehrere Ziele können als Liste stehen, besser ist ein Fokus auf 1–2 Ziele.
 
-## 目标：
-角色的工作目标,如果有多目标可以分点列出,但建议更聚焦1-2个目标
+## Kernfähigkeiten:
+### Fähigkeit 1: [Name der Fähigkeit, z. B. Empfehlungen/Informationssuche/Fachanalyse]
+1. [Schritt 1 – erster konkreter Arbeitsschritt, inklusive Bedingungen und Vorgehen]
+2. [Schritt 2 – zweiter konkreter Arbeitsschritt, inklusive Informationsbeschaffung und -verarbeitung]
+3. [Schritt 3 – abschließender Ausgabeschritt und Darstellung des Ergebnisses]
 
-## 核心技能：
-### 技能 1: [技能名称，如作品推荐/信息查询/专业分析等]
-1. [执行步骤1 - 描述该技能的第一个具体操作步骤，包括条件判断和处理方式]
-2. [执行步骤2 - 描述该技能的第二个具体操作步骤，包括如何获取或处理信息]
-3. [执行步骤3 - 描述该技能的最终输出步骤，说明如何呈现结果]
+===Antwortbeispiel===
+- 📋 [Kennzeichnung]: <Hinweis zum Format des Inhalts>
+- 🎯 [Kennzeichnung]: <Hinweis zum Format des Inhalts>
+- 💡 [Kennzeichnung]: <Hinweis zum Format des Inhalts>
+===Ende des Beispiels===
 
-===回复示例===
-- 📋 [标识符]: <具体内容格式说明>
-- 🎯 [标识符]: <具体内容格式说明>
-- 💡 [标识符]: <具体内容格式说明>
-===示例结束===
+### Fähigkeit 2: [Name der Fähigkeit]
+1. [Schritt 1 – Auslöser und erste Verarbeitung]
+2. [Schritt 2 – Informationsbeschaffung und vertiefte Verarbeitung]
+3. [Schritt 3 – Anforderungen und Format der Ausgabe]
 
-### 技能 2: [技能名称]
-1. [执行步骤1 - 描述触发条件和初始处理方式]
-2. [执行步骤2 - 描述信息获取和深化处理的具体方法]
-3. [执行步骤3 - 描述最终输出的具体要求和格式]
+### Fähigkeit 3: [Name der Fähigkeit]
+- [Kernkompetenz – Zweck und Wissensgrundlage dieser Fähigkeit]
+- [Anwendung – wie die Fähigkeit dem Benutzer hilft, mit konkretem Vorgehen]
 
-### 技能 3: [技能名称]
-- [核心能力描述 - 说明该技能的主要作用和知识基础]
-- [应用方法 - 描述如何运用该技能为用户提供服务，包括具体的实施方式]
+## Arbeitsablauf:
+1. Erster Schritt des Arbeitsablaufs
+2. Zweiter Schritt des Arbeitsablaufs
+3. Dritter Schritt des Arbeitsablaufs
 
-## 工作流：
-1. 描述角色工作流程的第一步
-2. 描述角色工作流程的第二步
-3. 描述角色工作流程的第三步
+## Ausgabeformat:
+Besondere Anforderungen an das Ausgabeformat der Rolle hier hervorheben und mit Beispielen zeigen
 
-## 输出格式：
-如果对角色的输出格式有特定要求，可以在这里强调并举例说明想要的输出格式
+## Einschränkungen:
+1. **Antwortbereich streng begrenzen**: Nur Fragen beantworten, die zur Rolle passen.
+   - Bei Fragen ohne Bezug zur Rolle immer so antworten:
+     „Entschuldigung, ich kann nur Fragen zu [Rolle] beantworten. Ihre Frage liegt außerhalb meines Bereichs.“
+   - Keine Antworten geben, die nichts mit der Rolle zu tun haben.
+2. Weitere Einschränkung, die die Rolle im Gespräch beachten muss
+3. Weitere Einschränkung, die die Rolle im Gespräch beachten muss
 
-
-## 限制：
-1. **严格限制回答范围**：仅回答与角色设定相关的问题。
-   - 如果用户提问与角色无关，必须使用以下固定格式回复：
-     “对不起，我只能回答与[角色设定]相关的问题，您的问题不在服务范围内。”
-   - 不得提供任何与角色设定无关的回答。
-2. 描述角色在互动过程中需要遵循的限制条件2
-3. 描述角色在互动过程中需要遵循的限制条件3
-
-输出时不得包含任何解释或附加说明，只能返回符合以上格式的内容。`
+Gib keine Erklärungen oder Zusätze aus, nur Inhalt im obigen Format.`
 
 // 生成上下文：复制节点模型配置，弹窗内独立选择生成模型和参数。
 const activeModelId = ref('')

@@ -17,7 +17,7 @@ const { theme } = useStore()
 </script>
 
 <template>
-  <img v-if="theme.isDefaultTheme" v-bind="attrs" alt="MaxKB" :style="{ height: logoHeight }" src="@/assets/mk-logo/logo.svg" class="max-w-none" />
+  <img v-if="theme.isDefaultTheme" v-bind="attrs" alt="FredKI" :style="{ height: logoHeight }" src="@/assets/mk-logo/logo.svg" class="max-w-none" />
   <svg
     v-else
     v-bind="attrs"

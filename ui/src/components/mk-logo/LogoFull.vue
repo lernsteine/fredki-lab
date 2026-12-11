@@ -20,7 +20,7 @@ const { theme } = useStore()
   <img
     v-if="theme.themeInfo?.loginLogo"
     v-bind="attrs"
-    alt="MaxKB"
+    alt="FredKI"
     :style="{ height: logoHeight }"
     :src="theme.themeInfo.loginLogo"
     class="max-w-none object-contain object-left"
@@ -28,9 +28,9 @@ const { theme } = useStore()
   <img
     v-else-if="theme.isDefaultTheme"
     v-bind="attrs"
-    alt="MaxKB"
+    alt="FredKI"
     :style="{ height: logoHeight }"
-    src="@/assets/mk-logo/MaxKB-logo.svg"
+    src="@/assets/mk-logo/fredki_logo.png"
     class="max-w-none"
   />
   <svg
