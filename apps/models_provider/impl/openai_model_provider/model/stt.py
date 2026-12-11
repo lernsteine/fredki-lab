@@ -50,7 +50,7 @@ class OpenAISpeechToText(MaxKBBaseModel, BaseSpeechToText):
         client = OpenAI(base_url=self.api_base, api_key=self.api_key)
         try:
             client.models.with_raw_response.list()
-        except Exception:
+        except Exception:  # noqa: BLE001
             # FredKI: whisper.cpp und ähnliche Server haben kein /models – stattdessen Probe-Transkription
             test_mp3 = os.path.join(
                 os.path.dirname(__file__), "..", "..", "vllm_model_provider", "model", "iat_mp3_16k.mp3"
