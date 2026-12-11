@@ -1,0 +1,33 @@
+{
+  "records": {
+    "title": "Ausführungsverlauf",
+    "view": "Ausführungsverlauf anzeigen",
+    "resourceType": "Ressourcentyp",
+    "executionTime": "Ausführungszeit",
+    "initiator": "Ausgelöst von",
+    "triggerSource": "Auslösequelle"
+  },
+  "details": {
+    "title": "Ausführungsdetails",
+    "empty": "Keine Ausführungsdetails",
+    "input": "Eingabe",
+    "output": "Ausgabe",
+    "inputParams": "Eingabeparameter",
+    "outputParams": "Ausgabeparameter",
+    "retrievalContent": "Suchinhalt",
+    "currentChat": "Aktueller Chat",
+    "history": "Verlauf",
+    "answer": "Antwort",
+    "errorMessage": "Fehlermeldung",
+    "errorLog": "Fehlerprotokoll"
+  },
+  "result": {
+    "title": "Ausführungsergebnis",
+    "success": "Ausführung erfolgreich",
+    "failure": "Ausführung fehlgeschlagen"
+  },
+  "cancel": {
+    "label": "Ausführung abbrechen",
+    "title": "Aktuelle Ausführung abbrechen?"
+  }
+}

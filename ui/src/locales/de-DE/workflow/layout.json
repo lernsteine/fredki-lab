@@ -1,0 +1,72 @@
+{
+  "layout": {
+    "noResults": "Keine Ergebnisse",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "fitView": "Ansicht anpassen",
+    "collapseAll": "Alle Knoten einklappen",
+    "expandAll": "Alle Knoten ausklappen",
+    "autoLayout": "Automatisches Layout",
+    "layoutFailedMessage": "Automatisches Layout fehlgeschlagen. Bitte erneut versuchen",
+    "addComponent": "Komponente hinzufügen",
+    "addNodeHint": "Klicken, um einen Knoten hinzuzufügen",
+    "connectNodesHint": "Ziehen, um Knoten zu verbinden",
+    "saveTime": "Gespeichert um",
+    "autoSave": "Automatisch speichern",
+    "aiGenerate": "KI-Erzeugung",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "canvasNotLoaded": "Der Workflow-Canvas wurde nicht geladen",
+    "unsavedExitMessage": "Dieser Workflow hat ungespeicherte Änderungen. Vor dem Verlassen speichern?",
+    "exitDirectly": "Ohne Speichern verlassen",
+    "saveAndExit": "Speichern und verlassen",
+    "overwriteMessage": "Aktuellen Workflow mit {name} überschreiben?",
+    "applySuccess": "Erfolgreich übernommen",
+    "exportFailedMessage": "Workflow konnte nicht exportiert werden",
+    "importFormatMessage": "Workflow-Datei im Format {format} auswählen",
+    "importWorkflow": "Workflow importieren",
+    "exportWorkflow": "Workflow exportieren",
+    "paste": {
+      "invalidJson": "Daten sind kein gültiges JSON",
+      "objectRequired": "Daten müssen ein Objekt sein",
+      "nodesRequired": "In den Daten fehlt das Feld nodes",
+      "edgesRequired": "In den Daten fehlt das Feld edges",
+      "nodesArrayRequired": "nodes muss ein Array sein",
+      "nodeObjectRequired": "nodes[{index}] muss ein Objekt sein",
+      "nodeIdRequired": "In nodes[{index}] fehlt die id"
+    },
+    "streamingUnavailableMessage": "Streaming-Vervollständigung wird im aktuellen Ressourcenbereich nicht unterstützt: {scope}"
+  },
+  "menu": {
+    "basicComponents": "Basiskomponenten",
+    "aiCapabilities": "KI-Funktionen",
+    "businessLogic": "Geschäftslogik",
+    "dataProcessing": "Datenverarbeitung"
+  },
+  "defaultModel": {
+    "label": "Standardmodell",
+    "unconfigured": "Kein Standardmodell konfiguriert",
+    "requiredMessage": "Standardmodell ist erforderlich",
+    "selectRequiredMessage": "{label} in den Standardmodell-Einstellungen ist erforderlich",
+    "sttRequiredMessage": "Spracherkennungsmodell in den Standardmodell-Einstellungen ist erforderlich",
+    "ttsRequiredMessage": "Sprachausgabemodell in den Standardmodell-Einstellungen ist erforderlich",
+    "settingsTitle": "Standardmodell-Einstellungen",
+    "description": "Knoten mit Standardmodell verwenden die folgende Konfiguration",
+    "applyToAll": "Auf alle Knoten anwenden",
+    "applyDescription": "Dadurch wird die Modellquelle aller Knoten auf „Standardmodell“ gesetzt und ersetzt die bisherigen Quellen „Eigenes Modell“ / „Variablenverweis“. Bitte vorsichtig vorgehen.",
+    "apply": "Anwenden",
+    "applySuccess": "Erfolgreich angewendet!",
+    "unsavedMessage": "Die Standardmodell-Einstellungen haben ungespeicherte Änderungen. Speichern?",
+    "closeDirectly": "Ohne Speichern schließen"
+  },
+  "publishHistory": {
+    "title": "Veröffentlichungsverlauf",
+    "latest": "Neueste Version",
+    "publishedOn": "veröffentlicht am",
+    "restore": "Diese Version wiederherstellen",
+    "descriptionLabel": "Versionshinweise",
+    "emptyDescription": "Keine Versionshinweise",
+    "publishTitle": "Inhalt veröffentlichen",
+    "titleLengthMessage": "Der Titel darf höchstens {max} Zeichen lang sein",
+    "descriptionLengthMessage": "Die Versionshinweise dürfen höchstens {max} Zeichen lang sein"
+  }
+}

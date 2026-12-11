@@ -1,0 +1,34 @@
+{
+  "chatLog": {
+    "title": "Chattloggar",
+    "labels": {
+      "abstract": "Sammanfattning",
+      "chatCount": "Antal chattar",
+      "annotations": "Anteckningar",
+      "user": "Användare",
+      "lastChatTime": "Senaste chatt"
+    },
+    "feedback": {
+      "label": "Användarfeedback",
+      "positive": "Gilla",
+      "negative": "Ogilla"
+    },
+    "source": {
+      "online": "Webbapp",
+      "apiCall": "API-anrop",
+      "wechatPublicAccount": "WeChat Official Account",
+      "enterpriseWechatRobot": "WeCom-bot",
+      "trigger": "Utlösare"
+    },
+    "cleanStrategy": {
+      "title": "Rensningspolicy",
+      "recordsPrefix": "Ta bort chattar äldre än",
+      "recordsSuffix": "dag | dagar",
+      "attachmentsPrefix": "Ta bort bilagor från chattar äldre än",
+      "attachmentsSuffix": "dag | dagar"
+    },
+    "addKnowledge": {
+      "title": "Lägg till i kunskap"
+    }
+  }
+}

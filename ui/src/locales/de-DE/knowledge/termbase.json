@@ -1,0 +1,15 @@
+{
+  "termbase": {
+    "title": "Fachbegriffe",
+    "description": "Fachbegriffe unverändert lassen, um Genauigkeit und Trefferquote der Volltextsuche zu verbessern.",
+    "content": {
+      "label": "Begriff",
+      "placeholder": "Begriff eingeben",
+      "batchPlaceholder": "Zu erhaltende Fachbegriffe oder eigenes Vokabular eingeben, einen pro Zeile"
+    },
+    "actions": {
+      "create": "Begriff erstellen",
+      "quickCreate": "Begriff schnell erstellen"
+    }
+  }
+}

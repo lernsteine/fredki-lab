@@ -1,0 +1,20 @@
+{
+  "title": "Benutzergruppe",
+  "createTitle": "Benutzergruppe erstellen",
+  "renameTitle": "Benutzergruppe umbenennen",
+  "placeholder": "Benutzergruppe auswählen",
+  "requiredMessage": "Benutzergruppe ist erforderlich",
+  "name": {
+    "label": "Name der Benutzergruppe",
+    "placeholder": "Namen der Benutzergruppe eingeben",
+    "requiredMessage": "Name der Benutzergruppe ist erforderlich"
+  },
+  "memberCount": "Anzahl Mitglieder",
+  "set": "Benutzergruppen festlegen",
+  "delete": {
+    "title": "Benutzergruppe löschen: {name}?",
+    "description": "Beim Löschen werden die Mitglieder aus der Gruppe entfernt und die über sie geerbten Ressourcenrechte entzogen. Bitte vorsichtig vorgehen.",
+    "chatDescription": "Beim Löschen werden die Mitglieder aus der Gruppe entfernt. Bitte vorsichtig vorgehen.",
+    "removeDescription": "Beim Entfernen verlieren die Mitglieder die über diese Benutzergruppe geerbten Ressourcenrechte. Bitte vorsichtig vorgehen."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "title": "Werkzeuge",
+  "createTitle": "Werkzeug erstellen",
+  "editTitle": "Werkzeug bearbeiten",
+  "copyTitle": "Werkzeug kopieren",
+  "categories": {
+    "all": "Alle Werkzeuge",
+    "shared": "Geteilte Werkzeuge"
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Werkzeugnamen eingeben",
+      "requiredMessage": "Werkzeugname ist erforderlich"
+    },
+    "code": {
+      "requiredMessage": "Python-Code ist erforderlich"
+    }
+  },
+  "skill": {
+    "label": "Skills",
+    "createTitle": "Skill erstellen",
+    "editTitle": "Skill bearbeiten",
+    "copyTitle": "Skill kopieren",
+    "name": {
+      "placeholder": "Skill-Namen eingeben",
+      "requiredMessage": "Skill-Name ist erforderlich"
+    },
+    "file": {
+      "label": "Skill-Datei",
+      "description": "ZIP-Datei unter {size} MB hochladen.",
+      "requiredMessage": "Skill-ZIP-Datei ist erforderlich",
+      "sizeLimitMessage": "Die Datei muss kleiner als {size} MB sein."
+    }
+  },
+  "workflow": {
+    "label": "Workflow",
+    "createTitle": "Workflow erstellen",
+    "editTitle": "Workflow bearbeiten",
+    "copyTitle": "Workflow kopieren",
+    "name": {
+      "placeholder": "Workflow-Namen eingeben",
+      "requiredMessage": "Workflow-Name ist erforderlich"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "createTitle": "MCP-Werkzeug erstellen",
+    "editTitle": "MCP-Werkzeug bearbeiten",
+    "copyTitle": "MCP-Werkzeug kopieren",
+    "serviceTitle": "MCP-Server",
+    "settingsTitle": "MCP-Einstellungen",
+    "customService": "Eigener MCP-Server",
+    "name": {
+      "placeholder": "Namen des MCP-Werkzeugs eingeben",
+      "requiredMessage": "Name des MCP-Werkzeugs ist erforderlich"
+    },
+    "config": {
+      "description": "Nur SSE und Streamable HTTP werden unterstützt",
+      "requiredMessage": "MCP-Serverkonfiguration ist erforderlich",
+      "invalidMessage": "MCP-Serverkonfiguration als gültiges JSON-Objekt eingeben.",
+      "invalidJsonMessage": "Die MCP-Serverkonfiguration muss gültiges JSON sein."
+    },
+    "tools": {
+      "label": "MCP-Werkzeuge",
+      "placeholder": "MCP-Werkzeuge auswählen",
+      "requiredMessage": "Mindestens ein MCP-Werkzeug ist erforderlich"
+    }
+  },
+  "dataSource": {
+    "createTitle": "Datenquelle erstellen",
+    "editTitle": "Datenquelle bearbeiten",
+    "copyTitle": "Datenquelle kopieren",
+    "name": {
+      "placeholder": "Namen der Datenquelle eingeben",
+      "requiredMessage": "Name der Datenquelle ist erforderlich"
+    },
+    "code": {
+      "requiredMessage": "Python-Code ist erforderlich"
+    }
+  },
+  "store": {
+    "title": "Werkzeug-Store",
+    "categories": {
+      "webSearch": "Websuche",
+      "databaseSearch": "Datenbankabfragen"
+    },
+    "searchResults": "{count} passendes Werkzeug | {count} passende Werkzeuge",
+    "apply": "Werkzeug verwenden",
+    "addTitle": "Werkzeug hinzufügen"
+  },
+  "help": {
+    "shownWhenUsed": "Bei der Werkzeugnutzung angezeigt",
+    "hiddenWhenUsed": "Bei der Werkzeugnutzung ausgeblendet"
+  },
+  "initParams": {
+    "title": "Startparameter"
+  },
+  "inputParams": {
+    "name": {
+      "label": "Parametername",
+      "placeholder": "Parameternamen eingeben",
+      "requiredMessage": "Parametername ist erforderlich"
+    },
+    "description": {
+      "label": "Parameterbeschreibung",
+      "placeholder": "Parameterbeschreibung eingeben"
+    }
+  },
+  "pythonCode": {
+    "title": "Werkzeug-Code (Python)",
+    "generate": {
+      "title": "Python-Code erzeugen",
+      "placeholder": "Beschreiben Sie, was das Werkzeug tun soll",
+      "empty": "Der erzeugte Python-Code erscheint hier"
+    }
+  },
+  "debug": {
+    "run": "Ausführen",
+    "resultTitle": "Ergebnis der Ausführung",
+    "runSuccess": "Ausführung erfolgreich",
+    "runFailed": "Ausführung fehlgeschlagen",
+    "failureMessage": "Das Werkzeug konnte nicht ausgeführt werden.",
+    "debugResultTitle": "Debug-Ergebnis",
+    "answering": "Antwortet",
+    "requestFailedMessage": "Debug-Anfrage fehlgeschlagen ({status})",
+    "noResponseMessage": "Keine Debug-Antwort erhalten",
+    "failedMessage": "Debuggen fehlgeschlagen"
+  },
+  "delete": {
+    "title": "Werkzeug löschen: {name}?",
+    "description": "{count} Ressource nutzt dieses Werkzeug und funktioniert nach dem Löschen nicht mehr. | {count} Ressourcen nutzen dieses Werkzeug und funktionieren nach dem Löschen nicht mehr.",
+    "batchTitle": "{count} ausgewähltes Werkzeug löschen? | {count} ausgewählte Werkzeuge löschen?"
+  },
+  "disable": {
+    "title": "Werkzeug deaktivieren: {name}?",
+    "description": "Ressourcen, die dieses Werkzeug nutzen, schlagen bei der Ausführung fehl."
+  },
+  "messages": {
+    "publishBeforeEnabling": "Veröffentlichen Sie den Workflow, bevor Sie dieses Werkzeug aktivieren.",
+    "createUnsupported": "In der Ressourcenverwaltung können keine Werkzeuge erstellt werden.",
+    "missingWorkspace": "Dem Werkzeug fehlen Informationen zum Arbeitsbereich"
+  },
+  "updateVersion": {
+    "action": "Version aktualisieren",
+    "title": "Werkzeug aktualisieren: {name}?",
+    "description": "Das Aktualisieren kann Ressourcen beeinflussen, die dieses Werkzeug nutzen.",
+    "success": "Version erfolgreich aktualisiert"
+  }
+}

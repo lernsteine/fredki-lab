@@ -1,0 +1,60 @@
+{
+  "access": {
+    "title": "Veröffentlichungskanäle",
+    "connection": {
+      "label": "Verbindungsart",
+      "longConnection": "Dauerhafte Verbindung verwenden",
+      "callback": "Callback-URL verwenden",
+      "callbackHint": "Nachrichten über eine konfigurierte Callback-URL empfangen und Ergebnisse zurückgeben"
+    },
+    "callback": {
+      "label": "Callback-URL",
+      "pasteHint": "URL kopieren nach"
+    },
+    "consoles": {
+      "wecom": "WeCom-Admin-Konsole",
+      "dingtalk": "DingTalk Open Platform",
+      "wechat": "WeChat Official Accounts Platform",
+      "lark": "Lark Developer Console"
+    },
+    "wecomBot": {
+      "label": "WeCom-KI-Bot",
+      "description": "WeCom-KI-Bot erstellen",
+      "longConnectionHint": "Nachrichten ohne Domain oder IP-Adresse empfangen und Ergebnisse zurückgeben",
+      "callbackTip": "- Smart Zone - AI bots - Create bot - API mode - „URL“"
+    },
+    "wecom": {
+      "label": "WeCom-App",
+      "description": "WeCom-Agent erstellen",
+      "corporationId": "Corp ID",
+      "callbackTip": "- App management - Custom apps - Ihre App - Receive messages - API settings - „URL“"
+    },
+    "dingtalk": {
+      "label": "DingTalk-App",
+      "description": "DingTalk-Agent erstellen",
+      "longConnectionHint": "Über eine dauerhafte DingTalk-Stream-Verbindung Nachrichten ohne Domain oder IP-Adresse empfangen und Ergebnisse zurückgeben",
+      "callbackTip": "- Auf der Bot-Seite den „Message receiving mode“ auf HTTP mode stellen und die obige URL in „Message receiving URL“ einfügen"
+    },
+    "wechat": {
+      "label": "WeChat Official Account",
+      "description": "WeChat-Official-Account-Agent erstellen",
+      "developerId": "Entwickler-ID (APP ID)",
+      "developerSecret": "Entwickler-Secret (APP SECRET)",
+      "token": "Token (TOKEN)",
+      "encodingAesKey": "Schlüssel für Nachrichtenverschlüsselung",
+      "certified": "Verifiziert",
+      "callbackTip": "- Settings and development - Basic configuration - Server configuration - „Server URL“"
+    },
+    "lark": {
+      "label": "Lark-App",
+      "description": "Lark-Agent erstellen",
+      "longConnectionHint": "Über eine dauerhafte Lark-WebSocket-Verbindung Nachrichten empfangen und Ergebnisse zurückgeben, ohne eine Abo-URL zu konfigurieren",
+      "callbackHint": "Nachrichten über eine konfigurierte Callback-URL für Ereignis-Abos empfangen und Ergebnisse zurückgeben",
+      "callbackTip": "- Events and callbacks - Event configuration - Subscription method - „Request URL“"
+    },
+    "slack": {
+      "label": "Slack",
+      "description": "Slack-Agent erstellen"
+    }
+  }
+}

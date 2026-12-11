@@ -1,0 +1,46 @@
+{
+  "title": "Översikt",
+  "resources": {
+    "title": "Resurser",
+    "llm": "LLM",
+    "embedding": "Inbäddning"
+  },
+  "quickCreate": {
+    "title": "Snabbskapa",
+    "applicationTitle": "Skapa agent",
+    "applicationDescription": "Bygg manuellt, generera med AI eller importera",
+    "knowledgeTitle": "Skapa kunskap",
+    "knowledgeDescription": "Skapa från lokala dokument, webbplatser och andra källor",
+    "toolDescription": "Skapa eller anslut skript, arbetsflöden, MCP och andra verktyg",
+    "modelDescription": "Konfigurera LLM:er, inbäddningsmodeller och mer"
+  },
+  "monitoring": {
+    "title": "Övervakning",
+    "activeUsers": "Aktiva användare",
+    "newUsers": "Nya användare",
+    "conversations": "Chattar",
+    "totalTokens": "Totalt antal tokens",
+    "satisfaction": "Användarnöjdhet",
+    "approval": "Håller med",
+    "disapproval": "Håller inte med"
+  },
+  "ranking": {
+    "title": "Rankningar",
+    "detailTitle": "Rankningsdetaljer",
+    "agentTokens": "Tokenförbrukning · Toppagenter",
+    "agentConversations": "Chattar · Toppagenter",
+    "userTokens": "Tokenförbrukning · Toppanvändare",
+    "conversationCount": "Chattar: {count}",
+    "averageTokens": "Snitt {count} tokens",
+    "averageRounds": "Snitt {count} runda/användare | Snitt {count} rundor/användare",
+    "rank": "Placering",
+    "user": "Användare",
+    "applicationName": "Agentens namn",
+    "tokenUsage": "Tokenförbrukning",
+    "percentage": "Dela",
+    "roundsPerUser": "Rundor per användare",
+    "tokensPerRound": "Snitt tokens/runda",
+    "userConversations": "Chattar · Toppanvändare",
+    "tokensPerChat": "Snitt tokens/chatt"
+  }
+}

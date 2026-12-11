@@ -1,0 +1,21 @@
+{
+  "title": "Systemhantering",
+  "menu": {
+    "identity": "Identitet och åtkomst",
+    "resourceManagement": "Resurshantering",
+    "sharedResources": "Delade resurser",
+    "chatManagement": "Chatthantering",
+    "chatUserGroup": "Chattanvändargrupper",
+    "chatUserAuthentication": "Autentisering av chattanvändare",
+    "settings": "Systeminställningar",
+    "userAuthentication": "Användarautentisering"
+  },
+  "member": {
+    "label": "Medlemmar",
+    "placeholder": "Välj medlemmar",
+    "requiredMessage": "Minst en medlem krävs",
+    "add": "Lägg till medlemmar",
+    "removeTitle": "Ta bort medlem: {name}?",
+    "batchRemoveTitle": "Ta bort {count} vald medlem? | Ta bort {count} valda medlemmar?"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "overview": {
+    "webAccess": "Webbåtkomst",
+    "backendApi": "Åtkomst via backend-API",
+    "link": "Länk",
+    "resetTitle": "Skapa ny offentlig åtkomstlänk?",
+    "resetDescription": "Den gamla länken blir ogiltig och skript som är inbäddade på andra webbplatser måste också uppdateras. Var försiktig!",
+    "refreshSuccess": "Uppdaterades",
+    "embed": {
+      "title": "Bädda in",
+      "fullscreen": "Helskärmsläge",
+      "floating": "Flytande läge",
+      "mobile": "Mobilläge",
+      "copyHint": "Kopiera koden nedan för att bädda in"
+    },
+    "accessRestriction": {
+      "title": "Åtkomstbegränsningar",
+      "questionLimit": "Frågegräns per klient",
+      "perDay": "gånger/dag",
+      "authentication": "Autentisering",
+      "authenticationHint": "När aktiverat kan endast behöriga chattanvändare logga in på agenten.",
+      "whitelist": "Tillåtna ursprung för inbäddning",
+      "whitelistPlaceholder": "Ange tillåtna ursprung för inbäddning, ett per rad, till exempel:"
+    },
+    "display": {
+      "title": "Visningsinställningar",
+      "themeColor": "Egen temafärg",
+      "headerFontColor": "Teckenfärg för rubrik",
+      "background": "Chattbakgrund",
+      "aiAvatar": "Avatar för AI-svar",
+      "userAvatar": "Avatar för frågande användare",
+      "floatingIcon": "Ikon för flytande ingång",
+      "show": "Visa",
+      "imageHint": "Rekommenderad storlek: {dimensions}. Stöder JPG, PNG, GIF upp till {size} MB",
+      "backgroundHint": "Stöder JPG, PNG, GIF upp till {size} MB",
+      "iconPosition": "Ikonens standardposition",
+      "draggable": "Flyttbar position",
+      "left": "V",
+      "right": "H",
+      "top": "Ö",
+      "bottom": "N",
+      "showSource": "Visa kunskapskällor",
+      "showExecution": "Visa körningsdetaljer",
+      "showHistory": "Visa historik",
+      "allowShare": "Tillåt delning av chattposter",
+      "disclaimer": "Ansvarsfriskrivning",
+      "disclaimerPlaceholder": "Ange en ansvarsfriskrivning",
+      "defaultDisclaimer": "”Innehållet ovan har skapats av AI och är endast vägledande”"
+    }
+  }
+}

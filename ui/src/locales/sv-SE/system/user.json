@@ -1,0 +1,73 @@
+{
+  "title": "Användarhantering",
+  "createTitle": "Skapa användare",
+  "editTitle": "Redigera användare",
+  "placeholder": "Välj ett användarnamn eller namn",
+  "username": {
+    "label": "Användarnamn",
+    "placeholder": "Ange ett användarnamn",
+    "requiredMessage": "Användarnamn krävs",
+    "existsMessage": "Användarnamnet finns redan"
+  },
+  "name": {
+    "label": "Namn",
+    "placeholder": "Ange ett namn",
+    "requiredMessage": "Namn krävs",
+    "existsMessage": "Namnet finns redan"
+  },
+  "email": {
+    "label": "E-post",
+    "placeholder": "Ange en e-postadress",
+    "requiredMessage": "E-post krävs",
+    "invalidMessage": "Ange en giltig e-postadress",
+    "existsMessage": "E-postadressen finns redan"
+  },
+  "phone": {
+    "label": "Telefon",
+    "placeholder": "Ange ett telefonnummer",
+    "invalidMessage": "Ange ett giltigt telefonnummer"
+  },
+  "password": {
+    "defaultLabel": "Standardlösenord",
+    "changeTitle": "Byt användarens lösenord",
+    "changeSuccess": "Lösenordet har ändrats"
+  },
+  "role": {
+    "label": "Roll",
+    "placeholder": "Välj en roll",
+    "requiredMessage": "Roll krävs",
+    "settingsTitle": "Rollinställningar",
+    "add": "Lägg till roll",
+    "set": "Ange roller"
+  },
+  "workspace": {
+    "placeholder": "Välj en arbetsyta",
+    "requiredMessage": "Arbetsyta krävs"
+  },
+  "assignment": {
+    "label": "Tilldelningsmetod",
+    "append": "Lägg till",
+    "replace": "Ersätt"
+  },
+  "source": {
+    "label": "Användarkälla",
+    "placeholder": "Välj en användarkälla",
+    "requiredMessage": "Användarkälla krävs",
+    "local": "Systemanvändare",
+    "localFile": "Lokal fil"
+  },
+  "import": {
+    "title": "Importera användare",
+    "onlyNewHint": "Endast nya användare importeras",
+    "downloadTemplate": "Ladda ner mall",
+    "formatMessage": "Endast xlsx-filer kan laddas upp",
+    "successMessage": "{count} användare importerades | {count} användare importerades",
+    "skippedMessage": "{count} användare hoppades över | {count} användare hoppades över",
+    "conflictMessage": "Konflikt för {type}"
+  },
+  "delete": {
+    "title": "Ta bort användare: {name}?",
+    "batchTitle": "Ta bort {count} vald användare? | Ta bort {count} valda användare?",
+    "description": "När användaren tas bort behålls resurserna den skapat (agenter, kunskap och modeller). Var försiktig."
+  }
+}

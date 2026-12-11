@@ -1,0 +1,58 @@
+{
+  "variableAssign": {
+    "label": "Variabeltilldelning",
+    "description": "Uppdatera värden för globala variabler",
+    "value": {
+      "label": "Värde"
+    }
+  },
+  "variableAggregation": {
+    "label": "Variabelsammanslagning",
+    "description": "Slå samman variabelgrupper till en utdata",
+    "strategy": {
+      "label": "Sammanslagningsstrategi",
+      "requiredMessage": "Sammanslagningsstrategi krävs",
+      "firstNonNull": "Returnera första icke-tomma värdet i varje grupp",
+      "firstNonNullDescription": "Returnera första icke-tomma värdet från varje variabelgrupp",
+      "array": "Returnera varje grupps variabler som en array",
+      "dict": "Returnera varje grupps variabler som en dictionary (Dict)"
+    },
+    "group": {
+      "add": "Lägg till grupp",
+      "edit": "Redigera grupp"
+    },
+    "key": {
+      "placeholder": "Ange ett nyckelnamn",
+      "requiredMessage": "Nyckelnamn krävs"
+    }
+  },
+  "variableSplitting": {
+    "label": "Variabeldelning",
+    "description": "Dela JSON-variabler med JSON Path",
+    "variables": {
+      "label": "Dela variabler",
+      "requiredMessage": "Minst en variabel att dela krävs"
+    },
+    "expression": {
+      "label": "Uttryck",
+      "placeholder": "Ange ett uttryck",
+      "description": "Dela variabler med ett JSON Path-uttryck, till exempel: {example}",
+      "requiredMessage": "Uttryck krävs",
+      "viewDetails": "Visa detaljer"
+    }
+  },
+  "parameterExtraction": {
+    "label": "Parameterextrahering",
+    "description": "Extrahera strukturerade parametrar med en modell",
+    "parameters": {
+      "label": "Parametrar att extrahera",
+      "requiredMessage": "Minst en parameter att extrahera krävs",
+      "invalidMessage": "Parametrar får innehålla bokstäver, siffror och understreck"
+    },
+    "type": {
+      "label": "Typ",
+      "placeholder": "Välj en parametertyp",
+      "requiredMessage": "Parametertyp krävs"
+    }
+  }
+}

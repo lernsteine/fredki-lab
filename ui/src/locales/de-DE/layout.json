@@ -1,0 +1,35 @@
+{
+  "licenseMissingOrExpired": "Es wurde keine Lizenz hochgeladen oder die Lizenz ist abgelaufen.",
+  "upgrade": "Upgrade",
+  "returnWorkspace": "Zum Arbeitsbereich",
+  "project": "Projekt-URL",
+  "userManual": "Benutzerhandbuch",
+  "forum": "Forum-Support",
+  "about": {
+    "title": "Über",
+    "editions": {
+      "professional": "Professional Edition",
+      "enterprise": "Enterprise Edition",
+      "community": "Community Edition"
+    },
+    "fields": {
+      "corporation": "Autorisiert",
+      "expiresAt": "Ablaufzeitpunkt",
+      "edition": "Edition",
+      "version": "Version",
+      "serialNo": "Seriennummer"
+    },
+    "expiration": {
+      "expired": "Abgelaufen",
+      "soon": "Läuft bald ab",
+      "minutes": "Läuft in {count} Minute ab | Läuft in {count} Minuten ab",
+      "hours": "Läuft in {count} Stunde ab | Läuft in {count} Stunden ab",
+      "days": "Läuft in {count} Tag ab | Läuft in {count} Tagen ab"
+    },
+    "updateLicense": "Lizenz aktualisieren",
+    "copyright": "Alle Rechte vorbehalten",
+    "company": "FIT2CLOUD"
+  },
+  "slogan": "Die KI-Agentenplattform für Lernplattformen wie Moodle",
+  "collapseNavigation": "Navigation einklappen"
+}

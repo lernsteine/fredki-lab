@@ -1,0 +1,13 @@
+{
+  "title": "Åtgärdsloggar",
+  "menu": "Åtgärdsmeny",
+  "operationDetails": "Åtgärdsdetaljer",
+  "operator": "Utförd av",
+  "operationTime": "Tidpunkt för åtgärd",
+  "apiDetails": "API-detaljer",
+  "cleanStrategy": {
+    "title": "Rensningspolicy",
+    "recordsPrefix": "Ta bort chattposter äldre än",
+    "recordsSuffix": "dag | dagar"
+  }
+}

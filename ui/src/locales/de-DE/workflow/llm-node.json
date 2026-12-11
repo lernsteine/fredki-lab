@@ -1,0 +1,63 @@
+{
+  "llm": {
+    "description": "Inhalt oder Werkzeugaufrufe in einem einzigen Modellaufruf erzeugen",
+    "context": {
+      "label": "Kontext",
+      "description": "Wenn aktiviert, wird die ausgewählte Variable als Kontext mitgegeben. Wenn deaktiviert, antwortet das Modell nur auf die aktuelle Eingabe.",
+      "placeholder": "Kontextvariable auswählen",
+      "requiredMessage": "Kontextvariable ist erforderlich"
+    },
+    "tools": {
+      "label": "Werkzeugdefinitionen",
+      "description": "Werkzeuge im Format „OpenAI Function Calling“ definieren. Das Modell entscheidet anhand dieser Definitionen, welche Werkzeuge es aufruft; die Werkzeuge werden hier nicht ausgeführt. Die Anfragen (Werkzeugnamen und Argumente) werden in tool_calls zurückgegeben.",
+      "placeholder": "Werkzeugvariable auswählen",
+      "addTitle": "Werkzeug hinzufügen",
+      "editTitle": "Werkzeug bearbeiten"
+    },
+    "toolName": {
+      "label": "Werkzeugname",
+      "placeholder": "Werkzeugnamen eingeben",
+      "requiredMessage": "Werkzeugname ist erforderlich",
+      "duplicateMessage": "Werkzeugname existiert bereits",
+      "missingMessage": "Kein Werkzeugname gefunden"
+    },
+    "toolDescription": {
+      "label": "Werkzeugbeschreibung",
+      "placeholder": "Werkzeugbeschreibung eingeben",
+      "requiredMessage": "Werkzeugbeschreibung ist erforderlich"
+    },
+    "toolParameters": {
+      "label": "Werkzeugparameter",
+      "addTitle": "Werkzeugparameter hinzufügen",
+      "editTitle": "Werkzeugparameter bearbeiten",
+      "empty": "Keine Parameter",
+      "nameRequiredMessage": "Parametername ist erforderlich",
+      "nameLengthMessage": "Parameternamen dürfen höchstens {max} Zeichen lang sein",
+      "typeMessage": "Der Datentyp des Parameters {name} wird nicht unterstützt",
+      "descriptionMessage": "Die Beschreibung des Parameters {name} muss Text mit höchstens {max} Zeichen sein"
+    },
+    "dataType": {
+      "placeholder": "Datentyp auswählen",
+      "requiredMessage": "Datentyp ist erforderlich"
+    },
+    "jsonParse": {
+      "label": "JSON auslesen",
+      "placeholder": "Auszulesenden JSON-Text eingeben",
+      "invalidMessage": "JSON konnte nicht ausgelesen werden. Bitte Format prüfen",
+      "action": "Auslesen"
+    },
+    "toolImport": {
+      "title": "Werkzeuge importieren",
+      "placeholder": "JSON im OpenAI-Tools-Format einfügen, z. B.:",
+      "invalidMessage": "Keine gültigen Werkzeugdefinitionen gefunden",
+      "weatherDescription": "Wetter abrufen",
+      "cityDescription": "Stadt"
+    },
+    "reasoningKey": "Schlüssel für Denkprozess",
+    "refusal": "Ablehnungsinhalt",
+    "isRefusal": "Abgelehnt",
+    "usage": "Token-Verbrauch",
+    "toolCalls": "Werkzeugaufrufe",
+    "finishReason": "Beendigungsgrund"
+  }
+}

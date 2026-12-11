@@ -1,0 +1,49 @@
+{
+  "tags": {
+    "title": "Etiketthantering",
+    "label": "Etiketter",
+    "untagged": "Inga etiketter",
+    "settings": "Etikettinställningar",
+    "key": {
+      "label": "Etikettnamn",
+      "placeholder": "Ange ett etikettnamn",
+      "selectPlaceholder": "Välj en etikett",
+      "requiredMessage": "Etikettnamn krävs",
+      "selectRequiredMessage": "Etikett krävs"
+    },
+    "value": {
+      "label": "Etikettvärde",
+      "placeholder": "Ange ett etikettvärde",
+      "selectPlaceholder": "Välj ett etikettvärde",
+      "requiredMessage": "Etikettvärde krävs",
+      "selectRequiredMessage": "Etikettvärde krävs",
+      "unavailableMessage": "Etikettvärdet är inte längre tillgängligt. Välj ett annat värde."
+    },
+    "actions": {
+      "add": "Lägg till etiketter",
+      "create": "Skapa etikett",
+      "createValue": "Skapa etikettvärde",
+      "addValue": "Lägg till etikettvärde",
+      "edit": "Redigera etikett",
+      "editValue": "Redigera etikettvärde"
+    },
+    "documents": {
+      "title": "Koppla dokument",
+      "related": "Kopplade dokument",
+      "unrelated": "Ej kopplade dokument"
+    },
+    "import": {
+      "title": "Importera etiketter",
+      "downloadTemplate": "Ladda ner mall",
+      "unsupportedFormatMessage": "Endast XLS- och XLSX-filer stöds."
+    },
+    "delete": {
+      "title": "Ta bort etikett: {name}?",
+      "batchTitle": "Ta bort {count} vald etikett? | Ta bort {count} valda etiketter?",
+      "description": "När en etikett tas bort tas den även bort från resurser som använder den. Var försiktig."
+    },
+    "messages": {
+      "duplicateTag": "Etikettnamnet och värdet finns redan i listan."
+    }
+  }
+}

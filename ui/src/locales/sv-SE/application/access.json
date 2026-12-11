@@ -1,0 +1,60 @@
+{
+  "access": {
+    "title": "Publiceringskanaler",
+    "connection": {
+      "label": "Anslutningsmetod",
+      "longConnection": "Använd en beständig anslutning",
+      "callback": "Använd en callback-URL",
+      "callbackHint": "Ta emot meddelanden och returnera resultat via en konfigurerad callback-URL"
+    },
+    "callback": {
+      "label": "Callback-URL",
+      "pasteHint": "Kopiera URL:en till"
+    },
+    "consoles": {
+      "wecom": "WeCom-administratörskonsolen",
+      "dingtalk": "DingTalk Open Platform",
+      "wechat": "WeChat Official Accounts Platform",
+      "lark": "Lark Developer Console"
+    },
+    "wecomBot": {
+      "label": "WeCom AI-bot",
+      "description": "Bygg en WeCom AI-bot",
+      "longConnectionHint": "Ta emot meddelanden och returnera resultat utan domännamn eller IP-adress",
+      "callbackTip": "- Smart Zone - AI bots - Create bot - API mode - ”URL”"
+    },
+    "wecom": {
+      "label": "WeCom-app",
+      "description": "Bygg en WeCom-agent",
+      "corporationId": "Corp ID",
+      "callbackTip": "- App management - Custom apps - Din app - Receive messages - API settings - ”URL”"
+    },
+    "dingtalk": {
+      "label": "DingTalk-app",
+      "description": "Bygg en DingTalk-agent",
+      "longConnectionHint": "Använd en beständig DingTalk Stream-anslutning för att ta emot meddelanden och returnera resultat utan domännamn eller IP-adress",
+      "callbackTip": "- På bot-sidan, ställ ”Message receiving mode” på HTTP mode och klistra in URL:en ovan i ”Message receiving URL”"
+    },
+    "wechat": {
+      "label": "WeChat Official Account",
+      "description": "Bygg en WeChat Official Account-agent",
+      "developerId": "Utvecklar-ID (APP ID)",
+      "developerSecret": "Utvecklarhemlighet (APP SECRET)",
+      "token": "Token (TOKEN)",
+      "encodingAesKey": "Nyckel för meddelandekryptering",
+      "certified": "Verifierad",
+      "callbackTip": "- Settings and development - Basic configuration - Server configuration - ”Server URL”"
+    },
+    "lark": {
+      "label": "Lark-app",
+      "description": "Bygg en Lark-agent",
+      "longConnectionHint": "Använd en beständig Lark WebSocket-anslutning för att ta emot meddelanden och returnera resultat utan prenumerations-URL",
+      "callbackHint": "Ta emot meddelanden och returnera resultat via en konfigurerad callback-URL för händelseprenumeration",
+      "callbackTip": "- Events and callbacks - Event configuration - Subscription method - ”Request URL”"
+    },
+    "slack": {
+      "label": "Slack",
+      "description": "Bygg en Slack-agent"
+    }
+  }
+}

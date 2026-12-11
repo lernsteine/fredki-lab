@@ -7,7 +7,7 @@
 >
 > This is **FredKI® Lab**, the development and testing version of FredKI®. Features may be unfinished or change at any time. **Not for production use.** The stable version is [lernsteine/FredKI](https://github.com/lernsteine/FredKI).
 >
-> **Branch `v3` – Basis MaxKB v3 (Testphase).** Image: `ghcr.io/lernsteine/fredki-lab:v3`. Der Branch `v2` (Image `:latest`) bleibt bis zum Abschluss der Tests die laufende Lab-Version. Deutsch und Schwedisch kommen in v3 als Sprachpakete aus [`fredki-locales/`](fredki-locales/).
+> **Branch `v3` – Basis MaxKB v3 (Testphase).** Image: `ghcr.io/lernsteine/fredki-lab:v3`. Der Branch `v2` (Image `:latest`) bleibt bis zum Abschluss der Tests die laufende Lab-Version. Deutsch (Standard) und Schwedisch sind fest eingebaut.
 >
 > Komplettpaket mit Bilderkennung und Websuche: [`deploy/fredki-komplett`](deploy/fredki-komplett/ANLEITUNG.md)
 

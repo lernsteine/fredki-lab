@@ -1,0 +1,216 @@
+{
+  "types": {
+    "textInput": "Texteingabe",
+    "textareaInput": "Mehrzeilige Texteingabe",
+    "jsonInput": "JSON-Eingabe",
+    "passwordInput": "Passworteingabe",
+    "singleSelect": "Einfachauswahl",
+    "multiSelect": "Mehrfachauswahl",
+    "radioCard": "Auswahlkarten",
+    "radioRow": "Auswahlkarten in einer Zeile",
+    "multiRow": "Mehrfach-Auswahlkarten in einer Zeile",
+    "slider": "Schieberegler",
+    "switchInput": "Schalter",
+    "datePicker": "Datum",
+    "uploadInput": "Datei-Upload",
+    "model": "Modell",
+    "knowledge": "Wissensdatenbank",
+    "treeSelect": "Baumauswahl"
+  },
+  "tabs": {
+    "visibility": "Sichtbarkeit",
+    "label": "Reiter"
+  },
+  "fields": {
+    "parameter": {
+      "label": "Parameter",
+      "placeholder": "Parameter eingeben",
+      "selectPlaceholder": "Parameter auswählen",
+      "requiredMessage": "Parameter ist erforderlich",
+      "selectRequiredMessage": "Parameter ist erforderlich"
+    },
+    "displayName": {
+      "label": "Name",
+      "placeholder": "Namen eingeben",
+      "requiredMessage": "Anzeigename ist erforderlich"
+    },
+    "tooltip": {
+      "label": "Parameterbeschreibung",
+      "placeholder": "Parameterbeschreibung eingeben"
+    },
+    "required": {
+      "label": "Erforderlich",
+      "columnLabel": "Erforderlich"
+    },
+    "inputType": {
+      "label": "Typ",
+      "placeholder": "Typ auswählen",
+      "requiredMessage": "Typ ist erforderlich"
+    },
+    "defaultValue": {
+      "label": "Standard",
+      "placeholder": "Standardwert eingeben",
+      "requiredMessage": "Standardwert ist erforderlich",
+      "selectRequiredMessage": "Standardwert ist erforderlich",
+      "datePlaceholder": "Datum auswählen"
+    },
+    "optionLabel": {
+      "label": "Bezeichnung",
+      "placeholder": "Bezeichnung eingeben",
+      "requiredMessage": "Bezeichnung ist erforderlich",
+      "treePlaceholder": "Bezeichnung der Option eingeben"
+    },
+    "optionValue": {
+      "label": "Optionswert",
+      "placeholder": "Optionswert eingeben",
+      "requiredMessage": "Optionswert ist erforderlich"
+    },
+    "minLength": {
+      "requiredMessage": "Mindestlänge erforderlich"
+    },
+    "maxLength": {
+      "requiredMessage": "Maximallänge erforderlich"
+    },
+    "min": {
+      "requiredMessage": "Mindestwert erforderlich"
+    },
+    "max": {
+      "requiredMessage": "Höchstwert erforderlich"
+    },
+    "step": {
+      "label": "Schrittweite",
+      "requiredMessage": "Schrittweite erforderlich",
+      "invalidMessage": "Schrittweite darf nicht null sein"
+    },
+    "dateType": {
+      "label": "Datumstyp",
+      "placeholder": "Datumstyp auswählen"
+    },
+    "format": {
+      "label": "Format",
+      "placeholder": "Format auswählen"
+    },
+    "reference": {
+      "selectRequiredMessage": "Variablenverweis ist erforderlich",
+      "invalidMessage": "Ungültiges Format des Variablenverweises",
+      "notFoundMessage": "Variablenverweis nicht gefunden"
+    },
+    "model": {
+      "requiredMessage": "Modell ist erforderlich"
+    },
+    "knowledge": {
+      "requiredMessage": "Wissensdatenbank ist erforderlich",
+      "placeholder": "Wissensdatenbank auswählen"
+    },
+    "availableKnowledge": {
+      "requiredMessage": "Verfügbare Wissensdatenbank ist erforderlich",
+      "label": "Verfügbare Wissensdatenbanken",
+      "placeholder": "Verfügbare Wissensdatenbanken auswählen"
+    },
+    "variable": {
+      "requiredMessage": "Variable ist erforderlich",
+      "placeholder": "Variable auswählen"
+    },
+    "comparisonValue": {
+      "placeholder": "Vergleichswert eingeben",
+      "selectPlaceholder": "Vergleichswert auswählen",
+      "requiredMessage": "Vergleichswert ist erforderlich",
+      "selectRequiredMessage": "Vergleichswert ist erforderlich"
+    },
+    "fileTypes": {
+      "requiredMessage": "Auswahl des Dateityps ist erforderlich",
+      "label": "Dateitypen"
+    },
+    "options": {
+      "requiredMessage": "Mindestens eine Option ist erforderlich",
+      "label": "Optionen"
+    },
+    "defaultKnowledge": {
+      "label": "Standard-Wissensdatenbank"
+    },
+    "availableModels": {
+      "label": "Verfügbare Modelle"
+    },
+    "defaultModel": {
+      "label": "Standardmodell"
+    },
+    "fileCount": {
+      "label": "Max. Dateien pro Upload"
+    },
+    "fileSize": {
+      "label": "Maximale Größe pro Datei (MB)"
+    },
+    "assignment": {
+      "label": "Zuweisungsart"
+    },
+    "showInput": {
+      "label": "Eingabe anzeigen"
+    }
+  },
+  "options": {
+    "showDefault": "Standardwert anzeigen",
+    "unselected": "Nicht ausgewählt",
+    "multiple": "Mehrfachauswahl erlauben",
+    "year": "Jahr",
+    "month": "Monat",
+    "date": "Datum",
+    "datetime": "Datum und Uhrzeit",
+    "all": "alle",
+    "any": "beliebige"
+  },
+  "labels": {
+    "textLength": "Textlänge",
+    "range": "Wertebereich",
+    "allDocuments": "Alle Dokumente"
+  },
+  "messages": {
+    "completeOption": "Mindestens ein vollständiger Eintrag ist erforderlich",
+    "parentNotFound": "Übergeordneter Knoten nicht gefunden",
+    "emptyOption": "Ein vollständiges Paar aus Bezeichnung und Optionswert ist erforderlich"
+  },
+  "tree": {
+    "addRoot": "Hauptoption hinzufügen",
+    "addChild": "Unteroption hinzufügen",
+    "delete": {
+      "title": "Option löschen: {name}?"
+    }
+  },
+  "visibility": {
+    "show": "Bedingungen anzeigen",
+    "hide": "Bedingungen ausblenden",
+    "match": "{condition} Bedingungen erfüllen"
+  },
+  "help": {
+    "jsonFormat": "Der Variablenwert muss gültiges JSON sein",
+    "referenceOptions": "Der Variablenwert muss folgendem Format entsprechen:\n[\n  {'{'}\n    \"label\": \"xx\",\n    \"value\": \"xx\",\n    \"default\": false\n  {'}'}\n]\nlabel: erforderliche Bezeichnung\nvalue: erforderlicher Wert\ndefault: ob dies die Standardoption ist"
+  },
+  "upload": {
+    "segmentation": "Vereinheitlichen Sie die Abschnitts-Trennzeichen, bevor Sie Dateien hochladen.",
+    "duplicateName": "Dateiname existiert bereits",
+    "sizeLimit": "Die Datei darf höchstens {size} MB groß sein",
+    "countLimit": "Sie können höchstens {count} Datei hochladen | Sie können höchstens {count} Dateien hochladen"
+  },
+  "operators": {
+    "is_null": "Ist leer",
+    "is_not_null": "Ist nicht leer",
+    "contain": "Enthält",
+    "not_contain": "Enthält nicht",
+    "eq": "Ist gleich",
+    "not_eq": "Ist ungleich",
+    "ge": "Größer oder gleich",
+    "gt": "Größer als",
+    "le": "Kleiner oder gleich",
+    "lt": "Kleiner als",
+    "len_eq": "Länge ist gleich",
+    "len_ge": "Länge größer oder gleich",
+    "len_gt": "Länge größer als",
+    "len_le": "Länge kleiner oder gleich",
+    "len_lt": "Länge kleiner als",
+    "is_true": "Ist wahr",
+    "is_not_true": "Ist nicht wahr",
+    "start_with": "Beginnt mit",
+    "end_with": "Endet mit",
+    "regex": "Entspricht regulärem Ausdruck",
+    "wildcard": "Entspricht Platzhalter"
+  }
+}

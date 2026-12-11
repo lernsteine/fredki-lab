@@ -1,0 +1,28 @@
+{
+  "systemPrompt": {
+    "label": "Systemprompt",
+    "placeholder": "Systemprompt. Du kan referera till systemvariabler, till exempel {reference}",
+    "description": "Ange vilken roll modellen har eller vilka instruktioner den följer"
+  },
+  "userPrompt": {
+    "label": "Användarprompt",
+    "placeholder": "Användarprompt. Du kan referera till systemvariabler, till exempel {reference}",
+    "description": "Frågan eller instruktionen som användaren skickar till modellen",
+    "requiredMessage": "Användarprompt krävs"
+  },
+  "positivePrompt": {
+    "label": "Prompt (positiv)",
+    "requiredMessage": "Positiv prompt krävs"
+  },
+  "negativePrompt": {
+    "label": "Prompt (negativ)",
+    "detailLabel": "Negativ prompt",
+    "videoPlaceholder": "Beskriv vad videon inte ska innehålla, till exempel färger eller visst innehåll",
+    "description": "Beskriv element som inte ska finnas i den skapade bilden eller videon"
+  },
+  "promptGeneration": {
+    "title": "Generera prompt",
+    "placeholder": "Ange ett ämne för prompten",
+    "empty": "Den genererade prompten visas här"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Benutzerverwaltung",
+  "createTitle": "Benutzer erstellen",
+  "editTitle": "Benutzer bearbeiten",
+  "placeholder": "Benutzernamen oder Namen auswählen",
+  "username": {
+    "label": "Benutzername",
+    "placeholder": "Benutzernamen eingeben",
+    "requiredMessage": "Benutzername ist erforderlich",
+    "existsMessage": "Benutzername existiert bereits"
+  },
+  "name": {
+    "label": "Name",
+    "placeholder": "Namen eingeben",
+    "requiredMessage": "Name ist erforderlich",
+    "existsMessage": "Name existiert bereits"
+  },
+  "email": {
+    "label": "E-Mail",
+    "placeholder": "E-Mail eingeben",
+    "requiredMessage": "E-Mail ist erforderlich",
+    "invalidMessage": "Gültige E-Mail-Adresse eingeben",
+    "existsMessage": "E-Mail existiert bereits"
+  },
+  "phone": {
+    "label": "Telefon",
+    "placeholder": "Telefonnummer eingeben",
+    "invalidMessage": "Gültige Telefonnummer eingeben"
+  },
+  "password": {
+    "defaultLabel": "Standardpasswort",
+    "changeTitle": "Passwort des Benutzers ändern",
+    "changeSuccess": "Passwort erfolgreich geändert"
+  },
+  "role": {
+    "label": "Rolle",
+    "placeholder": "Rolle auswählen",
+    "requiredMessage": "Rolle ist erforderlich",
+    "settingsTitle": "Rolleneinstellungen",
+    "add": "Rolle hinzufügen",
+    "set": "Rollen festlegen"
+  },
+  "workspace": {
+    "placeholder": "Arbeitsbereich auswählen",
+    "requiredMessage": "Arbeitsbereich ist erforderlich"
+  },
+  "assignment": {
+    "label": "Zuweisungsart",
+    "append": "Anhängen",
+    "replace": "Ersetzen"
+  },
+  "source": {
+    "label": "Benutzerquelle",
+    "placeholder": "Benutzerquelle auswählen",
+    "requiredMessage": "Benutzerquelle ist erforderlich",
+    "local": "Systembenutzer",
+    "localFile": "Lokale Datei"
+  },
+  "import": {
+    "title": "Benutzer importieren",
+    "onlyNewHint": "Es werden nur neue Benutzer importiert",
+    "downloadTemplate": "Vorlage herunterladen",
+    "formatMessage": "Es können nur xlsx-Dateien hochgeladen werden",
+    "successMessage": "{count} Benutzer erfolgreich importiert | {count} Benutzer erfolgreich importiert",
+    "skippedMessage": "{count} Benutzer übersprungen | {count} Benutzer übersprungen",
+    "conflictMessage": "Konflikt bei {type}"
+  },
+  "delete": {
+    "title": "Benutzer löschen: {name}?",
+    "batchTitle": "{count} ausgewählten Benutzer löschen? | {count} ausgewählte Benutzer löschen?",
+    "description": "Beim Löschen dieses Benutzers bleiben die von ihm erstellten Ressourcen (Agenten, Wissensdatenbanken und Modelle) erhalten. Bitte vorsichtig vorgehen."
+  }
+}

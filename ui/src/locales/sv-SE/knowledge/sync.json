@@ -1,0 +1,63 @@
+{
+  "sync": {
+    "title": "Synkronisera kunskap",
+    "label": "Synkronisera",
+    "method": "Synkroniseringsmetod",
+    "incremental": {
+      "label": "Inkrementell synkronisering",
+      "description": "Hoppa över oförändrade dokument, uppdatera ändrade och ta bort dokument som inte längre finns i källan."
+    },
+    "replace": {
+      "label": "Ersätt matchande dokument",
+      "description": "Hämta dokument från källan igen och ersätt matchande dokument. Befintliga dokument utan matchning behålls."
+    },
+    "complete": {
+      "label": "Fullständig synkronisering",
+      "description": "Hämta och bygg om alla dokument från den här källan. Dokument från andra källor behålls."
+    },
+    "incrementalWarning": "Inkrementell synkronisering uppdaterar segmenten i ändrade dokument och hoppar över oförändrade.",
+    "rebuildWarning": "Synkroniseringen tar bort befintliga data innan nya hämtas. Var försiktig.",
+    "taskSubmitted": "Synkroniseringsuppgiften skickades"
+  },
+  "scheduledSync": {
+    "title": "Schemalagd synkronisering",
+    "settings": "Synkroniseringsinställningar",
+    "enabled": {
+      "label": "Aktivera schemalagd synkronisering",
+      "description": "(Synkronisera dokument i kunskapen automatiskt enligt schemat)"
+    },
+    "period": {
+      "label": "Synkroniseringsschema",
+      "placeholder": "Välj ett synkroniseringsschema",
+      "requiredMessage": "Synkroniseringsschema krävs"
+    },
+    "time": {
+      "requiredMessage": "Tid för synkronisering krävs"
+    },
+    "date": {
+      "requiredMessage": "Datum för synkronisering krävs"
+    },
+    "interval": {
+      "minHoursMessage": "Synkroniseringsintervallet måste vara minst {count} timme. | Synkroniseringsintervallet måste vara minst {count} timmar.",
+      "minMinutesMessage": "Synkroniseringsintervallet måste vara minst {count} minut. | Synkroniseringsintervallet måste vara minst {count} minuter."
+    }
+  },
+  "syncLog": {
+    "title": "Synkroniseringsloggar",
+    "time": "Synkroniseringstid",
+    "content": "Synkroniseringsdetaljer",
+    "status": {
+      "label": "Synkroniseringsstatus",
+      "running": "Synkroniserar",
+      "synced": "Synkroniserad",
+      "skipped": "Överhoppad",
+      "deleted": "Borttagen"
+    },
+    "messages": {
+      "running": "Synkronisering pågår",
+      "taskInProgress": "Hoppades över eftersom en annan synkronisering körs eller väntar.",
+      "syncDisabled": "Hoppades över eftersom schemalagd synkronisering är inaktiverad.",
+      "skipped": "Synkroniseringen hoppades över."
+    }
+  }
+}

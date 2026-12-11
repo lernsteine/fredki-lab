@@ -1,0 +1,44 @@
+{
+  "chatUserTitle": "Berechtigung für Chat-Benutzer",
+  "byGroup": "Nach Benutzergruppe",
+  "byUser": "Nach Benutzer",
+  "autoAuthorization": "Automatische Berechtigung",
+  "authorized": "Autorisiert",
+  "authorize": "Berechtigen",
+  "resource": {
+    "title": "Ressourcenberechtigung",
+    "permissionTitle": "Ressourcenberechtigungen konfigurieren",
+    "scope": {
+      "label": "Ressourcenumfang",
+      "current": "Nur aktuelle Ressource",
+      "includeChildren": "Alle Unterressourcen einbeziehen"
+    }
+  },
+  "permission": {
+    "label": "Berechtigungen",
+    "operationLabel": "Bedienrechte",
+    "configure": "Berechtigungen konfigurieren",
+    "notAuthorized": {
+      "label": "Kein Zugriff"
+    },
+    "view": {
+      "label": "Ansehen",
+      "description": "Diese Ressource nur ansehen und nutzen"
+    },
+    "manage": {
+      "label": "Verwalten",
+      "description": "Diese Ressource bearbeiten und löschen"
+    },
+    "role": {
+      "label": "Nach Benutzerrolle",
+      "description": "Zugriff auf diese Ressource anhand der Rollenrechte des Benutzers gewähren"
+    }
+  },
+  "workspace": {
+    "title": "Arbeitsbereiche berechtigen",
+    "description": "Berechtigte Arbeitsbereiche können diese Ressource nutzen.",
+    "select": "Arbeitsbereiche auswählen",
+    "whiteList": "Positivliste",
+    "blackList": "Sperrliste"
+  }
+}

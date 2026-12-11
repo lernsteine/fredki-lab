@@ -1,0 +1,30 @@
+{
+  "title": "Rollenverwaltung",
+  "createTitle": "Rolle erstellen",
+  "renameTitle": "Rolle umbenennen",
+  "internalLabel": "System",
+  "name": {
+    "label": "Rollenname",
+    "placeholder": "Rollennamen eingeben",
+    "requiredMessage": "Rollenname ist erforderlich"
+  },
+  "inheritedRole": {
+    "label": "Geerbte Rolle",
+    "requiredMessage": "Geerbte Rolle ist erforderlich"
+  },
+  "types": {
+    "admin": "Systemadministrator",
+    "workspaceAdmin": "Administrator des Arbeitsbereichs",
+    "user": "Standardbenutzer"
+  },
+  "permission": {
+    "title": "Berechtigungskonfiguration",
+    "category": "Kategorie",
+    "module": "Modul",
+    "target": "Ziel"
+  },
+  "delete": {
+    "title": "Rolle löschen: {name}?",
+    "description": "Nach dem Löschen werden alle Mitglieder aus dieser Rolle entfernt. Bitte vorsichtig vorgehen."
+  }
+}

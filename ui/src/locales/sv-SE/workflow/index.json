@@ -1,0 +1,90 @@
+{
+  "title": "Arbetsflöde",
+  "userInput": {
+    "title": "Användarinmatning",
+    "currentForm": "Aktuellt formulär",
+    "exposedFields": {
+      "label": "Exponerade parametrar",
+      "description": "Endast kontroller för modell, kunskap, växel, datum, trädval, enkelval och flerval stöds"
+    },
+    "menuTitle": {
+      "label": "Menyrubrik för övriga parametrar"
+    },
+    "invalidParameterMessage": "Parametrar får endast innehålla bokstäver, siffror och understreck"
+  },
+  "parameters": {
+    "duplicateMessage": "Parametern finns redan",
+    "invalidMessage": "Endast bokstäver, siffror och understreck är tillåtna"
+  },
+  "variable": {
+    "label": "Variabel",
+    "placeholder": "Ange en variabel",
+    "selectPlaceholder": "Välj en variabel",
+    "requiredMessage": "Variabel krävs",
+    "selectRequiredMessage": "Variabel krävs",
+    "duplicateMessage": "Variabeln finns redan",
+    "invalidMessage": "Variabler får innehålla bokstäver, siffror och understreck",
+    "add": "Lägg till variabel",
+    "edit": "Redigera variabel",
+    "input": {
+      "label": "Indatavariabel",
+      "requiredMessage": "Indatavariabel krävs"
+    }
+  },
+  "globalVariables": {
+    "title": "Globala variabler"
+  },
+  "conversationVariables": {
+    "title": "Konversationsvariabler"
+  },
+  "referenceVariable": {
+    "placeholder": "Välj en variabelreferens",
+    "requiredMessage": "Variabelreferens krävs",
+    "invalidMessage": "Ogiltig variabelreferens",
+    "missingMessage": "Den refererade variabeln finns inte"
+  },
+  "inputContent": {
+    "label": "Ange innehåll",
+    "placeholder": "Välj indatainnehåll",
+    "requiredMessage": "Indatainnehåll krävs"
+  },
+  "document": {
+    "label": "Dokument",
+    "list": "Dokumentlista",
+    "placeholder": "Välj ett dokument",
+    "requiredMessage": "Dokument krävs",
+    "paragraphPreviewHint": "Endast de första {count} segmenten i varje dokument visas",
+    "characterPreviewHint": "Förhandsvisningen är begränsad till {count} tecken per dokument"
+  },
+  "searchQuestion": {
+    "label": "Sökfråga",
+    "placeholder": "Välj en sökfråga",
+    "requiredMessage": "Sökfråga krävs"
+  },
+  "searchScope": {
+    "label": "Sökomfång",
+    "placeholder": "Välj kunskap att koppla"
+  },
+  "showInSources": "Visa resultat i kunskapskällor",
+  "audioFile": {
+    "label": "Ljudfiler"
+  },
+  "history": {
+    "label": "Chatthistorik"
+  },
+  "thinking": {
+    "label": "Visa resonemang",
+    "description": "Ange resonemangstaggarna som modellen returnerar. Innehåll mellan dessa taggar behandlas som resonemang.",
+    "process": "Resonemangsprocess",
+    "start": "Start",
+    "end": "Slut"
+  },
+  "answer": {
+    "label": "Svarsinnehåll",
+    "aiLabel": "AI-svarets innehåll"
+  },
+  "returnContent": {
+    "label": "Returinnehåll",
+    "description": "När inaktiverat visas inte nodens innehåll för användaren. Aktivera för att visa nodens utdata."
+  }
+}

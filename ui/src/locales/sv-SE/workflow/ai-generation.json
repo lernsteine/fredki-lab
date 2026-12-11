@@ -1,0 +1,57 @@
+{
+  "aiGeneration": {
+    "modelListFailedMessage": "Det gick inte att ladda modeller",
+    "generatedMessage": "Arbetsflödet har skapats. Granska det innan du sparar",
+    "requirementHint": "Beskriv dina krav, till exempel",
+    "placeholder": "Beskriv dina krav",
+    "stopped": "Genereringen stoppades",
+    "thinking": "Tänker",
+    "knowledgeExamples": {
+      "documentParsing": "Tolka komplexa dokument som PDF och PPT ingående och bevara tabeller och layout i segment",
+      "segmentQuestions": "Skapa en relaterad fråga för varje segment för att stödja frågebaserad sökning",
+      "documentTags": "Klassificera dokument i angivna etiketter utifrån innehållet för etikettbaserad sökning"
+    },
+    "toolExamples": {
+      "publicApi": "Anropa ett offentligt API (t.ex. väder, valutakurser) och returnera strukturerade resultat",
+      "fileStatistics": "Tolka en uppladdad Excel- eller CSV-fil och returnera sammanställd statistik",
+      "textFormatting": "Bearbeta textformat, t.ex. extrahera telefonnummer, maskera ID-nummer, konvertera datumformat"
+    },
+    "applicationExamples": {
+      "productSupport": "Bygg en produktsupportagent som först söker i produktkunskapen och svarar artigt när inget svar hittas.",
+      "pricing": "Bygg en agent som kan slå upp produktpriser.",
+      "humanSupport": "Bygg en kundtjänstagent som kan lämna över till en människa vid behov."
+    },
+    "tools": {
+      "plan": "Planera arbetsflöde",
+      "getCanvasDetail": "Visa arbetsyta",
+      "getNodeDetail": "Visa nodkonfiguration",
+      "getLastRun": "Visa senaste körning",
+      "listDatasource": "Fråga datakällor",
+      "getNodeAnchors": "Visa nodens utgångar",
+      "getTools": "Fråga verktyg",
+      "addNode": "Lägg till nod",
+      "addEdge": "Lägg till koppling",
+      "deleteNode": "Ta bort nod",
+      "deleteEdge": "Ta bort koppling",
+      "configureNode": "Konfigurera nod",
+      "validate": "Validera arbetsflöde",
+      "layout": "Ordna layout",
+      "getFieldOptions": "Visa variabler som kan refereras",
+      "getModels": "Fråga modeller",
+      "getKnowledgeList": "Fråga kunskap",
+      "getSkillResources": "Fråga färdighetsresurser",
+      "update": "Skriv konfiguration",
+      "getBranches": "Visa grenar",
+      "addBranch": "Lägg till gren",
+      "updateBranch": "Uppdatera gren",
+      "deleteBranch": "Ta bort gren"
+    },
+    "errors": {
+      "modelRequired": "Modell krävs",
+      "iterationLimit": "Max antal iterationer överskreds: {max}",
+      "incompleteTurn": "Rundan avslutades utan fullständigt resultat",
+      "modelCallFailed": "Modellanropet misslyckades",
+      "incompleteStream": "Strömningssvaret saknar ett fullständigt resultat"
+    }
+  }
+}

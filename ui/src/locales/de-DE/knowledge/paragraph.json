@@ -1,0 +1,26 @@
+{
+  "paragraph": {
+    "detailTitle": "Abschnittsdetails",
+    "relatedQuestions": {
+      "label": "Verwandte Fragen",
+      "requiredMessage": "Verwandte Frage ist erforderlich",
+      "lengthMessage": "Fragen dürfen höchstens {max} Zeichen lang sein"
+    },
+    "actions": {
+      "add": "Abschnitt hinzufügen",
+      "insertAbove": "Abschnitt oberhalb einfügen",
+      "movePosition": "Position verschieben"
+    },
+    "position": {
+      "top": "Nach oben verschieben",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "bottom": "Nach unten verschieben"
+    },
+    "delete": {
+      "title": "Abschnitt löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Abschnitt löschen? | {count} ausgewählte Abschnitte löschen?"
+    },
+    "empty": "Keine Abschnitte"
+  }
+}

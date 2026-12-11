@@ -1,0 +1,26 @@
+{
+  "paragraph": {
+    "detailTitle": "Segmentdetaljer",
+    "relatedQuestions": {
+      "label": "Relaterade frågor",
+      "requiredMessage": "Relaterad fråga krävs",
+      "lengthMessage": "Frågor får vara högst {max} tecken"
+    },
+    "actions": {
+      "add": "Lägg till segment",
+      "insertAbove": "Infoga segment ovanför",
+      "movePosition": "Flytta position"
+    },
+    "position": {
+      "top": "Flytta överst",
+      "up": "Flytta upp",
+      "down": "Flytta ned",
+      "bottom": "Flytta underst"
+    },
+    "delete": {
+      "title": "Ta bort segment: {name}?",
+      "batchTitle": "Ta bort {count} valt segment? | Ta bort {count} valda segment?"
+    },
+    "empty": "Inga segment"
+  }
+}

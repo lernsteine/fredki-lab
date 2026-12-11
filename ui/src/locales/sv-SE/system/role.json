@@ -1,0 +1,30 @@
+{
+  "title": "Rollhantering",
+  "createTitle": "Skapa roll",
+  "renameTitle": "Byt namn på roll",
+  "internalLabel": "System",
+  "name": {
+    "label": "Rollnamn",
+    "placeholder": "Ange ett rollnamn",
+    "requiredMessage": "Rollnamn krävs"
+  },
+  "inheritedRole": {
+    "label": "Ärvd roll",
+    "requiredMessage": "Ärvd roll krävs"
+  },
+  "types": {
+    "admin": "Systemadministratör",
+    "workspaceAdmin": "Administratör för arbetsyta",
+    "user": "Standardanvändare"
+  },
+  "permission": {
+    "title": "Behörighetskonfiguration",
+    "category": "Kategori",
+    "module": "Modul",
+    "target": "Mål"
+  },
+  "delete": {
+    "title": "Ta bort roll: {name}?",
+    "description": "Alla medlemmar tas bort från rollen när den tas bort. Var försiktig."
+  }
+}

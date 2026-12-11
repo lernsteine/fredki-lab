@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "model": "Modelleinstellungen",
+    "advanced": "Erweiterte Einstellungen",
+    "unsavedMessage": "Es gibt ungespeicherte Änderungen. Speichern Sie, damit sie beim Debuggen gelten."
+  },
+  "prompt": {
+    "systemPlaceholder": "System-Prompt. Sie können diese Systemvariablen nutzen: {data} enthält die aus der Wissensdatenbank gefundenen Abschnitte; {question} ist die Frage des Benutzers; {memory} enthält das Benutzergedächtnis, wenn das Langzeitgedächtnis aktiviert ist.",
+    "userPlaceholder": "Benutzer-Prompt. Sie können diese Systemvariablen nutzen: {data} enthält die aus der Wissensdatenbank gefundenen Abschnitte; {question} ist die Frage des Benutzers.",
+    "userDefaultValue": "Bekannte Informationen: {data}\nFrage des Benutzers: {question}\nAnforderungen an die Antwort:\n- Beantworte die Frage des Benutzers auf Deutsch",
+    "references": "Mit Wissensverweisen",
+    "noReferences": "Ohne Wissensverweise"
+  },
+  "knowledgeSetting": {
+    "empty": "Passendes Wissen erscheint hier",
+    "noReferences": {
+      "label": "Wenn keine Wissensabschnitte gefunden werden",
+      "askAI": "KI weiter fragen",
+      "designatedAnswer": "Festgelegte Antwort",
+      "defaultValue": "Hallo, ich bin der XXX-Assistent. Mein Wissen umfasst nur das Produkt XXX. Bitte formulieren Sie Ihre Frage neu.",
+      "requiredMessage": "Antwort ist erforderlich"
+    },
+    "problemOptimization": {
+      "label": "Frageoptimierung",
+      "defaultValue": "Der Text in () ist die Frage des Benutzers. Leite aus dem Gesprächskontext die eigentlich gemeinte Frage ab ({question}). Gib genau eine vollständige Frage in {dataTags}-Tags aus."
+    }
+  },
+  "skills": {
+    "label": "Skills",
+    "outputExecution": "Ausführungsablauf anzeigen"
+  },
+  "prologue": {
+    "label": "Begrüßungstext",
+    "defaultValue": "Hallo, ich bin der XXX-Assistent. Sie können mir Fragen zur Nutzung von XXX stellen.\n- Was sind die wichtigsten Funktionen von XXX?\n- Was kostet XXX?\n- Ich möchte mit einem Menschen sprechen"
+  },
+  "longTermMemory": {
+    "label": "Langzeitgedächtnis",
+    "title": "Einstellungen des Langzeitgedächtnisses",
+    "description": "Wenn aktiviert, werden neue Unterhaltungen ab diesem Zeitpunkt aufgezeichnet und regelmäßig zu einem Gedächtnis zusammengefasst. Nutzen Sie die Variable {memory} im System-Prompt, um darauf zuzugreifen. Beim Deaktivieren wird das Langzeitgedächtnis der Chat-Benutzer gelöscht. Beim erneuten Aktivieren werden Unterhaltungen ab dann wieder gesammelt.",
+    "model": {
+      "placeholder": "Modell für das Langzeitgedächtnis auswählen",
+      "requiredMessage": "Modell für das Langzeitgedächtnis ist erforderlich"
+    },
+    "trigger": {
+      "label": "Auslöseart",
+      "requiredMessage": "Auslöseart ist erforderlich",
+      "rounds": "Nach Gesprächsrunden",
+      "roundsDescription": "Nach N Runden werden diese N Gesprächsrunden automatisch zu einem Gedächtnis zusammengefasst.",
+      "scheduled": "Zeitgesteuerter Auslöser",
+      "scheduledDescription": "Zum geplanten Zeitpunkt werden alle Unterhaltungen des Zeitraums automatisch zu einem Gedächtnis zusammengefasst."
+    },
+    "rounds": {
+      "label": "Auslöseintervall",
+      "invalidMessage": "Ganze Zahl von Runden zwischen 5 und 100 eingeben"
+    },
+    "period": {
+      "label": "Zeitplan",
+      "placeholder": "Zeitplan auswählen",
+      "requiredMessage": "Zeitplan ist erforderlich"
+    }
+  },
+  "fileUpload": {
+    "label": "Datei-Upload",
+    "title": "Einstellungen für Datei-Upload",
+    "description": "Wenn aktiviert, erscheint auf der Chatseite eine Schaltfläche zum Hochladen von Dateien.",
+    "method": {
+      "label": "Upload-Art",
+      "local": "Lokal hochladen",
+      "url": "Upload per URL",
+      "requiredMessage": "Mindestens eine Upload-Art ist erforderlich"
+    },
+    "maxFiles": "Max. Dateien pro Upload",
+    "fileSize": "Maximale Größe pro Datei",
+    "allowedTypes": "Erlaubte Dateitypen"
+  },
+  "speechInput": {
+    "label": "Spracheingabe",
+    "autoSend": "Automatisch senden",
+    "model": {
+      "placeholder": "Modell für Spracherkennung auswählen",
+      "requiredMessage": "Modell für Spracherkennung ist erforderlich"
+    }
+  },
+  "speechPlayback": {
+    "label": "Sprachwiedergabe",
+    "autoPlay": "Automatisch abspielen",
+    "browser": "Wiedergabe im Browser (kostenlos)",
+    "model": {
+      "placeholder": "Modell für Sprachausgabe auswählen",
+      "requiredMessage": "Modell für Sprachausgabe ist erforderlich"
+    }
+  }
+}

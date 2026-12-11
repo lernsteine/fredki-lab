@@ -1,0 +1,46 @@
+{
+  "loop": {
+    "label": "Schleife",
+    "description": "Aufgaben mit festgelegter Anzahl und Logik wiederholen",
+    "type": {
+      "label": "Schleifentyp",
+      "requiredMessage": "Schleifentyp ist erforderlich",
+      "array": "Array-Schleife",
+      "number": "Zählschleife",
+      "infinite": "Endlosschleife"
+    },
+    "array": "Schleifen-Array",
+    "number": "Durchläufe",
+    "settings": "Schleifeneinstellungen",
+    "details": "Schleifendetails",
+    "validation": {
+      "breakRequired": "Die Schleife muss einen Abbruch-Knoten enthalten"
+    }
+  },
+  "loopStart": {
+    "label": "Schleifenstart",
+    "index": "Index",
+    "item": "Schleifenelement",
+    "currentItem": "Schleifenelement",
+    "currentIndex": "Schleifenindex",
+    "copyParameter": "Parameter kopieren",
+    "variables": {
+      "label": "Schleifenvariablen",
+      "reservedMessage": "Dieser Parameter ist für die Schleifen-Engine reserviert",
+      "invalidMessage": "Parameter dürfen nur englische Buchstaben, Ziffern und Unterstriche enthalten"
+    }
+  },
+  "loopBody": {
+    "label": "Schleifenrumpf"
+  },
+  "loopContinue": {
+    "label": "Fortfahren",
+    "description": "Aktuellen Durchlauf beenden und mit dem nächsten fortfahren",
+    "isContinue": "Schleife fortsetzen"
+  },
+  "loopBreak": {
+    "label": "Abbrechen",
+    "description": "Schleife stoppen und den Rumpf verlassen",
+    "isBreak": "Schleife verlassen"
+  }
+}

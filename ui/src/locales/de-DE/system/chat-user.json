@@ -1,0 +1,30 @@
+{
+  "title": "Chat-Benutzer",
+  "requiredMessage": "Chat-Benutzer ist erforderlich",
+  "source": {
+    "local": "Lokal erstellt"
+  },
+  "import": {
+    "description": "Chat-Benutzer aus den konfigurierten Benutzerquellen synchronisieren. Benutzer mit bereits vorhandenem Benutzernamen oder Namen werden nicht erneut importiert."
+  },
+  "quota": {
+    "title": "Kontingent-Einstellungen",
+    "saveSuccess": "Kontingent-Einstellungen erfolgreich gespeichert",
+    "usage": "Tokens verbraucht/gesamt",
+    "expiresAt": "Ablauf der Tokens",
+    "unlimited": "Unbegrenzt",
+    "method": {
+      "label": "Kontingentmodus",
+      "unlimited": "Unbegrenzt",
+      "periodic": "Nach Zeitraum begrenzen"
+    },
+    "period": {
+      "label": "Punkt",
+      "requiredMessage": "Zeitraum ist erforderlich"
+    },
+    "tokenLimit": {
+      "label": "Token-Limit (K)",
+      "requiredMessage": "Token-Limit ist erforderlich"
+    }
+  }
+}

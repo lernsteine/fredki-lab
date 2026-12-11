@@ -1,0 +1,20 @@
+{
+  "title": "Användargrupp",
+  "createTitle": "Skapa användargrupp",
+  "renameTitle": "Byt namn på användargrupp",
+  "placeholder": "Välj en användargrupp",
+  "requiredMessage": "Användargrupp krävs",
+  "name": {
+    "label": "Användargruppens namn",
+    "placeholder": "Ange ett namn på användargruppen",
+    "requiredMessage": "Användargruppens namn krävs"
+  },
+  "memberCount": "Antal medlemmar",
+  "set": "Ange användargrupper",
+  "delete": {
+    "title": "Ta bort användargrupp: {name}?",
+    "description": "När gruppen tas bort tas medlemmarna bort från den och resursbehörigheter som ärvts via gruppen återkallas. Var försiktig.",
+    "chatDescription": "När gruppen tas bort tas medlemmarna bort från den. Var försiktig.",
+    "removeDescription": "När medlemmar tas bort återkallas resursbehörigheter som ärvts via användargruppen. Var försiktig."
+  }
+}

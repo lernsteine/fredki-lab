@@ -2,8 +2,8 @@
 import { reactive } from 'vue'
 import { ADMIN_STORAGE_KEY } from '@/constants/storage-key'
 
-// FredKI: Englisch statt Chinesisch als Rückfall; Deutsch/Schwedisch kommen als Sprachpakete
-export const DEFAULT_LOCALE = 'en-US'
+// FredKI: Deutsch als Standard- und Rückfallsprache
+export const DEFAULT_LOCALE = 'de-DE'
 
 export interface LocaleOption {
   label: string
@@ -14,6 +14,9 @@ const BUILTIN_LOCALE_OPTIONS: LocaleOption[] = [
   { value: 'zh-CN', label: '简体中文' },
   { value: 'zh-Hant', label: '繁體中文' },
   { value: 'en-US', label: 'English' },
+  // FredKI
+  { value: 'de-DE', label: 'Deutsch' },
+  { value: 'sv-SE', label: 'Svenska' },
 ]
 
 export const LOCALE_OPTIONS = reactive<LocaleOption[]>(BUILTIN_LOCALE_OPTIONS.map((option) => ({ ...option })))
@@ -25,6 +28,9 @@ export const MARKDOWN_LOCALES: Record<string, string> = {
   'zh-CN': 'zh-CN',
   'zh-Hant': 'zh-TW',
   'en-US': 'en-US',
+  // FredKI: md-editor hat kein Deutsch/Schwedisch
+  'de-DE': 'en-US',
+  'sv-SE': 'en-US',
 }
 
 /** 注册运行时部署的外置语言，重复加载时只更新显示名称。 */

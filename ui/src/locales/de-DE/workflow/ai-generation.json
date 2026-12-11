@@ -1,0 +1,57 @@
+{
+  "aiGeneration": {
+    "modelListFailedMessage": "Modelle konnten nicht geladen werden",
+    "generatedMessage": "Workflow erzeugt. Bitte vor dem Speichern prüfen",
+    "requirementHint": "Beschreiben Sie Ihre Anforderungen, zum Beispiel",
+    "placeholder": "Beschreiben Sie Ihre Anforderungen",
+    "stopped": "Erzeugung gestoppt",
+    "thinking": "Denkt nach",
+    "knowledgeExamples": {
+      "documentParsing": "Komplexe Dokumente wie PDF und PPT gründlich auslesen und Tabellen sowie Layout in Abschnitten erhalten",
+      "segmentQuestions": "Für jeden Abschnitt eine verwandte Frage erzeugen, um die Suche über Fragen zu unterstützen",
+      "documentTags": "Dokumente anhand ihres Inhalts den festgelegten Tags zuordnen, für die Suche nach Tags"
+    },
+    "toolExamples": {
+      "publicApi": "Eine öffentliche API (z. B. Wetter, Wechselkurse) aufrufen und strukturierte Ergebnisse zurückgeben",
+      "fileStatistics": "Eine hochgeladene Excel- oder CSV-Datei auslesen und zusammengefasste Statistiken zurückgeben",
+      "textFormatting": "Textformate verarbeiten, z. B. Telefonnummern extrahieren, Ausweisnummern maskieren, Datumsformate umwandeln"
+    },
+    "applicationExamples": {
+      "productSupport": "Einen Produkt-Support-Agenten bauen, der zuerst das Produktwissen durchsucht und höflich antwortet, wenn er nichts findet.",
+      "pricing": "Einen Agenten bauen, der Produktpreise nachschlagen kann.",
+      "humanSupport": "Einen Kundenservice-Agenten bauen, der bei Bedarf an einen Menschen übergeben kann."
+    },
+    "tools": {
+      "plan": "Workflow planen",
+      "getCanvasDetail": "Canvas anzeigen",
+      "getNodeDetail": "Knotenkonfiguration anzeigen",
+      "getLastRun": "Letzte Ausführung anzeigen",
+      "listDatasource": "Datenquellen abfragen",
+      "getNodeAnchors": "Ausgänge des Knotens anzeigen",
+      "getTools": "Werkzeuge abfragen",
+      "addNode": "Knoten hinzufügen",
+      "addEdge": "Verbindung hinzufügen",
+      "deleteNode": "Knoten löschen",
+      "deleteEdge": "Verbindung löschen",
+      "configureNode": "Knoten konfigurieren",
+      "validate": "Workflow prüfen",
+      "layout": "Layout anordnen",
+      "getFieldOptions": "Verwendbare Variablen anzeigen",
+      "getModels": "Modelle abfragen",
+      "getKnowledgeList": "Wissensdatenbank abfragen",
+      "getSkillResources": "Skill-Ressourcen abfragen",
+      "update": "Konfiguration schreiben",
+      "getBranches": "Zweige anzeigen",
+      "addBranch": "Zweig hinzufügen",
+      "updateBranch": "Zweig aktualisieren",
+      "deleteBranch": "Zweig löschen"
+    },
+    "errors": {
+      "modelRequired": "Modell ist erforderlich",
+      "iterationLimit": "Maximale Anzahl Durchläufe überschritten: {max}",
+      "incompleteTurn": "Der Durchlauf endete ohne vollständiges Ergebnis",
+      "modelCallFailed": "Modellaufruf fehlgeschlagen",
+      "incompleteStream": "Der Streaming-Antwort fehlt ein vollständiges Ergebnis"
+    }
+  }
+}

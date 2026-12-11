@@ -1,5 +1,6 @@
 import { computed, reactive } from 'vue'
-import defaultThemeImage from '@/assets/login-theme/default.png'
+// FredKI: Fred-Foto als Standardbild der Anmeldeseite
+import defaultThemeImage from '@/assets/login-theme/fredki-default.jpg'
 import greenThemeImage from '@/assets/login-theme/green.png'
 import orangeThemeImage from '@/assets/login-theme/orange.png'
 import purpleThemeImage from '@/assets/login-theme/purple.png'

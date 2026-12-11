@@ -1,0 +1,216 @@
+{
+  "types": {
+    "textInput": "Textinmatning",
+    "textareaInput": "Textinmatning med flera rader",
+    "jsonInput": "JSON-inmatning",
+    "passwordInput": "Lösenordsinmatning",
+    "singleSelect": "Enkelval",
+    "multiSelect": "Flerval",
+    "radioCard": "Valkort",
+    "radioRow": "Valkort på en rad",
+    "multiRow": "Flervalskort på en rad",
+    "slider": "Skjutreglage",
+    "switchInput": "Brytare",
+    "datePicker": "Datum",
+    "uploadInput": "Filuppladdning",
+    "model": "Modell",
+    "knowledge": "Kunskap",
+    "treeSelect": "Trädval"
+  },
+  "tabs": {
+    "visibility": "Synlighetsinställningar",
+    "label": "Flik"
+  },
+  "fields": {
+    "parameter": {
+      "label": "Parameter",
+      "placeholder": "Ange en parameter",
+      "selectPlaceholder": "Välj en parameter",
+      "requiredMessage": "Parameter krävs",
+      "selectRequiredMessage": "Parameter krävs"
+    },
+    "displayName": {
+      "label": "Namn",
+      "placeholder": "Ange ett namn",
+      "requiredMessage": "Visningsnamn krävs"
+    },
+    "tooltip": {
+      "label": "Parameterbeskrivning",
+      "placeholder": "Ange en parameterbeskrivning"
+    },
+    "required": {
+      "label": "Obligatorisk",
+      "columnLabel": "Obligatorisk"
+    },
+    "inputType": {
+      "label": "Typ",
+      "placeholder": "Välj en typ",
+      "requiredMessage": "Typ krävs"
+    },
+    "defaultValue": {
+      "label": "Standard",
+      "placeholder": "Ange ett standardvärde",
+      "requiredMessage": "Standardvärde krävs",
+      "selectRequiredMessage": "Standardvärde krävs",
+      "datePlaceholder": "Välj ett datum"
+    },
+    "optionLabel": {
+      "label": "Etikett",
+      "placeholder": "Ange en etikett",
+      "requiredMessage": "Etikett krävs",
+      "treePlaceholder": "Ange en etikett för alternativet"
+    },
+    "optionValue": {
+      "label": "Alternativvärde",
+      "placeholder": "Ange ett alternativvärde",
+      "requiredMessage": "Alternativvärde krävs"
+    },
+    "minLength": {
+      "requiredMessage": "Minsta längd krävs"
+    },
+    "maxLength": {
+      "requiredMessage": "Största längd krävs"
+    },
+    "min": {
+      "requiredMessage": "Minimivärde krävs"
+    },
+    "max": {
+      "requiredMessage": "Maximivärde krävs"
+    },
+    "step": {
+      "label": "Steg",
+      "requiredMessage": "Stegvärde krävs",
+      "invalidMessage": "Steget får inte vara noll"
+    },
+    "dateType": {
+      "label": "Datumtyp",
+      "placeholder": "Välj en datumtyp"
+    },
+    "format": {
+      "label": "Format",
+      "placeholder": "Välj ett format"
+    },
+    "reference": {
+      "selectRequiredMessage": "Variabelreferens krävs",
+      "invalidMessage": "Ogiltigt format på variabelreferens",
+      "notFoundMessage": "Variabelreferensen hittades inte"
+    },
+    "model": {
+      "requiredMessage": "Modell krävs"
+    },
+    "knowledge": {
+      "requiredMessage": "Kunskap krävs",
+      "placeholder": "Välj kunskap"
+    },
+    "availableKnowledge": {
+      "requiredMessage": "Tillgänglig kunskap krävs",
+      "label": "Tillgänglig kunskap",
+      "placeholder": "Välj tillgänglig kunskap"
+    },
+    "variable": {
+      "requiredMessage": "Variabel krävs",
+      "placeholder": "Välj en variabel"
+    },
+    "comparisonValue": {
+      "placeholder": "Ange ett jämförelsevärde",
+      "selectPlaceholder": "Välj ett jämförelsevärde",
+      "requiredMessage": "Jämförelsevärde krävs",
+      "selectRequiredMessage": "Jämförelsevärde krävs"
+    },
+    "fileTypes": {
+      "requiredMessage": "Val av filtyp krävs",
+      "label": "Filtyper"
+    },
+    "options": {
+      "requiredMessage": "Minst ett alternativ krävs",
+      "label": "Alternativ"
+    },
+    "defaultKnowledge": {
+      "label": "Standardkunskap"
+    },
+    "availableModels": {
+      "label": "Tillgängliga modeller"
+    },
+    "defaultModel": {
+      "label": "Standardmodell"
+    },
+    "fileCount": {
+      "label": "Max antal filer per uppladdning"
+    },
+    "fileSize": {
+      "label": "Max storlek per fil (MB)"
+    },
+    "assignment": {
+      "label": "Tilldelningsmetod"
+    },
+    "showInput": {
+      "label": "Visa inmatning"
+    }
+  },
+  "options": {
+    "showDefault": "Visa standardvärde",
+    "unselected": "Ej vald",
+    "multiple": "Tillåt flera val",
+    "year": "År",
+    "month": "Månad",
+    "date": "Datum",
+    "datetime": "Datum och tid",
+    "all": "alla",
+    "any": "någon"
+  },
+  "labels": {
+    "textLength": "Textlängd",
+    "range": "Värdeintervall",
+    "allDocuments": "Alla dokument"
+  },
+  "messages": {
+    "completeOption": "Minst en fullständig post krävs",
+    "parentNotFound": "Överordnad nod hittades inte",
+    "emptyOption": "Ett fullständigt par av etikett och alternativvärde krävs"
+  },
+  "tree": {
+    "addRoot": "Lägg till huvudalternativ",
+    "addChild": "Lägg till underalternativ",
+    "delete": {
+      "title": "Ta bort alternativ: {name}?"
+    }
+  },
+  "visibility": {
+    "show": "Visa villkor",
+    "hide": "Dölj villkor",
+    "match": "Uppfyll {condition} villkor"
+  },
+  "help": {
+    "jsonFormat": "Variabelvärdet måste vara giltig JSON",
+    "referenceOptions": "Variabelvärdet måste följa formatet:\n[\n  {'{'}\n    \"label\": \"xx\",\n    \"value\": \"xx\",\n    \"default\": false\n  {'}'}\n]\nlabel: obligatorisk etikett\nvalue: obligatoriskt värde\ndefault: om detta är standardalternativet"
+  },
+  "upload": {
+    "segmentation": "Standardisera segmentavgränsarna innan du laddar upp filer.",
+    "duplicateName": "Filnamnet finns redan",
+    "sizeLimit": "Filen får vara högst {size} MB",
+    "countLimit": "Du kan ladda upp högst {count} fil | Du kan ladda upp högst {count} filer"
+  },
+  "operators": {
+    "is_null": "Är tom",
+    "is_not_null": "Är inte tom",
+    "contain": "Innehåller",
+    "not_contain": "Innehåller inte",
+    "eq": "Är lika med",
+    "not_eq": "Är inte lika med",
+    "ge": "Större än eller lika med",
+    "gt": "Större än",
+    "le": "Mindre än eller lika med",
+    "lt": "Mindre än",
+    "len_eq": "Längden är lika med",
+    "len_ge": "Längd större än eller lika med",
+    "len_gt": "Längd större än",
+    "len_le": "Längd mindre än eller lika med",
+    "len_lt": "Längd mindre än",
+    "is_true": "Är sant",
+    "is_not_true": "Är inte sant",
+    "start_with": "Börjar med",
+    "end_with": "Slutar med",
+    "regex": "Matchar reguljärt uttryck",
+    "wildcard": "Matchar jokertecken"
+  }
+}

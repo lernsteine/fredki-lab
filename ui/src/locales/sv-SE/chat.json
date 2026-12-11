@@ -1,0 +1,134 @@
+{
+  "newChat": "Ny chatt",
+  "defaultConversationTitle": "Ny chatt",
+  "defaultAssistantName": "AI-assistent",
+  "conversationTitle": "Konversationens titel",
+  "roles": {
+    "user": "Användare",
+    "assistant": "Assistent"
+  },
+  "actions": {
+    "expandSidebar": "Visa sidofält",
+    "collapseSidebar": "Dölj sidofält",
+    "expandSettings": "Visa inställningar",
+    "collapseSettings": "Dölj inställningar",
+    "moreSettings": "Fler inställningar",
+    "maximize": "Maximera",
+    "restore": "Återställ",
+    "closeDebug": "Stäng felsökning"
+  },
+  "history": {
+    "label": "Chatthistorik",
+    "empty": "Ingen historik ännu",
+    "noMatches": "Inga matchande chattar",
+    "viewMore": "Visa mer",
+    "clearTitle": "Rensa all chatthistorik?",
+    "clearDescription": "Detta kan inte ångras."
+  },
+  "delete": {
+    "title": "Ta bort konversation: {name}?",
+    "description": "Detta kan inte ångras."
+  },
+  "message": {
+    "inputPlaceholder": "Skriv ett meddelande …",
+    "missingApiParameters": "Ett värde krävs för varje URL-parameter: {fields}",
+    "replying": "Svarar …",
+    "executingNode": "Kör {name} …",
+    "thinking": "Tänker",
+    "thinkingCompleted": "Tänkt klart",
+    "toolsCalled": "Anropade {count} verktyg | Anropade {count} verktyg",
+    "failedToolCount": "{count} misslyckades",
+    "fileStatusOnly": "Endast filstatus ändrades; inget kodinnehåll ändrades.",
+    "lineCount": "{count} rad | {count} rader",
+    "formSubmitted": "Skickat",
+    "legacyFormSubmitUnsupported": "Äldre formulär kan inte skickas ännu",
+    "errorOccurred": "Ett fel inträffade",
+    "noConversationRecords": "Inga chattposter"
+  },
+  "upload": {
+    "dropHint": "Dra filer till inmatningsrutan för att ladda upp",
+    "limits": "Ladda upp högst {count} fil, max {size} MB per fil | Ladda upp högst {count} filer, max {size} MB per fil",
+    "formatsHint": "Filtyper: {formats}",
+    "countLimitMessage": "Ladda upp högst {count} fil åt gången | Ladda upp högst {count} filer åt gången",
+    "unsupportedTypeMessage": "Den här filtypen kan inte laddas upp",
+    "sizeLimitMessage": "Varje fil får vara högst {size} MB"
+  },
+  "urlUpload": {
+    "label": "URL-adress",
+    "placeholder": "Ange URL-adresser, en per rad",
+    "invalidAddressMessage": "Ange giltiga HTTP- eller HTTPS-adresser",
+    "invalidResponseMessage": "Ogiltig URL-adress",
+    "typeMismatchMessage": "Filtypen matchar inte den valda typen",
+    "readFailedMessage": "Det gick inte att läsa filen från URL:en",
+    "localUpload": "Lokal uppladdning"
+  },
+  "voice": {
+    "recordingUnavailableMessage": "Kan inte spela in ljud: {reason}",
+    "recordingFailedMessage": "Inspelningen misslyckades: {reason}",
+    "transcribing": "Transkriberar …",
+    "emptyTranscriptMessage": "Inget tal kändes igen",
+    "readContent": "Läs upp",
+    "pauseReading": "Pausa uppläsning",
+    "resumeReading": "Fortsätt uppläsning",
+    "synthesisFailedMessage": "Talsyntes misslyckades",
+    "playbackFailedMessage": "Ljuduppspelning misslyckades"
+  },
+  "feedback": {
+    "positive": "Gilla",
+    "cancelPositive": "Ta bort gilla",
+    "negative": "Ogilla",
+    "cancelNegative": "Ta bort ogilla",
+    "positiveTitle": "Vad gillade du?",
+    "negativeTitle": "Berätta varför du var missnöjd",
+    "reasons": {
+      "accurate": "Korrekt innehåll",
+      "complete": "Fullständigt innehåll",
+      "inaccurate": "Felaktigt innehåll",
+      "incomplete": "Ofullständigt innehåll"
+    },
+    "placeholder": "Berätta mer om din upplevelse",
+    "cancelledMessage": "Feedback återkallad",
+    "thanksMessage": "Tack för din feedback"
+  },
+  "knowledgeSource": {
+    "label": "Kunskapskällor",
+    "empty": "Inga kunskapskällor",
+    "documentMissingMessage": "Originaldokumentet finns inte",
+    "noDownloadPermissionMessage": "Ingen behörighet att ladda ned",
+    "loading": "Laddar PDF …",
+    "loadFailedMessage": "Det gick inte att ladda PDF",
+    "renderFailedMessage": "PDF-renderingen misslyckades"
+  },
+  "filePreview": {
+    "loading": "Laddar fil …",
+    "loadFailedMessage": "Det gick inte att ladda filen",
+    "truncatedMessage": "Endast de första {rows} raderna och {columns} kolumnerna visas. Ladda ner filen för att se allt innehåll."
+  },
+  "share": {
+    "label": "Dela",
+    "title": "Delad chatt",
+    "copy": "Kopiera länk",
+    "copiedMessage": "Delningslänken kopierades",
+    "loadFailedMessage": "Det gick inte att ladda delat innehåll",
+    "empty": "Inga konversationer att dela"
+  },
+  "export": {
+    "fileName": "Chatthistorik",
+    "attachment": "Bilaga",
+    "image": "Exportera bild",
+    "previewTitle": "Exportförhandsvisning",
+    "previewFailedMessage": "Exportförhandsvisningen misslyckades. Vänta tills innehållet har laddats och försök igen",
+    "failedMessage": "Exporten misslyckades. Försök igen senare"
+  },
+  "improve": {
+    "title": "Korrigera innehåll",
+    "markTitle": "Visa anteckningar",
+    "relatedQuestion": {
+      "label": "Relaterad fråga",
+      "placeholder": "Ange en relaterad fråga",
+      "requiredMessage": "Relaterad fråga krävs",
+      "lengthMessage": "Den relaterade frågan får vara högst {max} tecken"
+    },
+    "titlePlaceholder": "Ge innehållet en titel så att det blir lättare att hantera och hitta"
+  }
+}

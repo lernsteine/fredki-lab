@@ -1,0 +1,63 @@
+{
+  "title": "Utlösare",
+  "createTitle": "Skapa utlösare",
+  "editTitle": "Redigera utlösare",
+  "fields": {
+    "name": {
+      "label": "Utlösarens namn",
+      "placeholder": "Ange ett namn på utlösaren",
+      "requiredMessage": "Utlösarens namn krävs"
+    }
+  },
+  "scheduled": {
+    "label": "Schemalagd utlösare",
+    "description": "Kör uppgifter vid schemalagd tid",
+    "period": {
+      "label": "Schema",
+      "placeholder": "Välj ett schema",
+      "requiredMessage": "Schema krävs"
+    }
+  },
+  "event": {
+    "label": "Händelseutlösare",
+    "description": "Kör uppgifter när en händelse inträffar",
+    "url": {
+      "label": "Händelse-URL"
+    },
+    "token": {
+      "requiredMessage": "Bearer-token krävs"
+    }
+  },
+  "requestParameters": {
+    "title": "Begärandeparametrar",
+    "addTitle": "Lägg till begärandeparameter",
+    "editTitle": "Redigera begärandeparameter",
+    "name": {
+      "label": "Parameternamn",
+      "placeholder": "Ange ett parameternamn",
+      "requiredMessage": "Parameternamn krävs",
+      "duplicateMessage": "Parameternamnet finns redan"
+    },
+    "dataType": {
+      "placeholder": "Välj en datatyp",
+      "requiredMessage": "Parametertyp krävs"
+    }
+  },
+  "taskExecution": {
+    "label": "Uppgiftskörning",
+    "task": "Utlöst uppgift",
+    "triggerInput": "Utlösarens indata",
+    "requiredMessage": "Minst en uppgift krävs",
+    "invalidReferenceMessage": "Välj en giltig begärandeparameter för händelsen eller byt till Anpassad",
+    "triggerFailed": "Utlösningen misslyckades"
+  },
+  "labels": {
+    "task": "Uppgifter",
+    "nextRunTime": "Nästa körning"
+  },
+  "delete": {
+    "title": "Ta bort utlösare: {name}?",
+    "batchTitle": "Ta bort {count} vald utlösare? | Ta bort {count} valda utlösare?",
+    "description": "Om utlösaren tas bort stoppas dess uppgifter och tillhörande körningsposter tas bort."
+  }
+}

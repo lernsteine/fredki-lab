@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "model": "Modellinställningar",
+    "advanced": "Avancerade inställningar",
+    "unsavedMessage": "Det finns osparade ändringar. Spara dem för att de ska gälla vid felsökning."
+  },
+  "prompt": {
+    "systemPlaceholder": "Systemprompt. Du kan använda dessa systemvariabler: {data} innehåller segment som hämtats från kunskapen; {question} är användarens fråga; {memory} innehåller användarens minne när långtidsminne är aktiverat.",
+    "userPlaceholder": "Användarprompt. Du kan använda dessa systemvariabler: {data} innehåller segment som hämtats från kunskapen; {question} är användarens fråga.",
+    "userDefaultValue": "Känd information: {data}\nAnvändarens fråga: {question}\nKrav på svaret:\n- Besvara användarens fråga på svenska",
+    "references": "Med kunskapsreferenser",
+    "noReferences": "Utan kunskapsreferenser"
+  },
+  "knowledgeSetting": {
+    "empty": "Relevant kunskap visas här",
+    "noReferences": {
+      "label": "När inga kunskapssegment hittas",
+      "askAI": "Fortsätt fråga AI",
+      "designatedAnswer": "Angivet svar",
+      "defaultValue": "Hej, jag är XXX-assistenten. Min kunskap omfattar endast produkten XXX. Formulera om din fråga.",
+      "requiredMessage": "Svar krävs"
+    },
+    "problemOptimization": {
+      "label": "Frågeoptimering",
+      "defaultValue": "Texten i () är användarens fråga. Använd samtalets sammanhang för att härleda den avsedda frågan ({question}). Skriv ut en fullständig fråga inom {dataTags}-taggar."
+    }
+  },
+  "skills": {
+    "label": "Färdigheter",
+    "outputExecution": "Visa körningsförlopp"
+  },
+  "prologue": {
+    "label": "Inledning",
+    "defaultValue": "Hej, jag är XXX-assistenten. Du kan ställa frågor om hur XXX används.\n- Vilka är de viktigaste funktionerna i XXX?\n- Vad kostar XXX?\n- Jag vill prata med en människa"
+  },
+  "longTermMemory": {
+    "label": "Långtidsminne",
+    "title": "Inställningar för långtidsminne",
+    "description": "När aktiverat spelas nya konversationer in från och med då och sammanfattas regelbundet till minne. Använd variabeln {memory} i systemprompten för att komma åt det. Om det inaktiveras rensas chattanvändarnas långtidsminne. Vid ny aktivering samlas konversationer in igen från och med då.",
+    "model": {
+      "placeholder": "Välj en modell för långtidsminne",
+      "requiredMessage": "Modell för långtidsminne krävs"
+    },
+    "trigger": {
+      "label": "Utlösningsmetod",
+      "requiredMessage": "Utlösningsmetod krävs",
+      "rounds": "Utlösning efter rundor",
+      "roundsDescription": "Efter N rundor sammanfattas dessa N konversationsrundor automatiskt till minne.",
+      "scheduled": "Schemalagd utlösare",
+      "scheduledDescription": "Vid schemalagd tid sammanfattas alla konversationer under perioden automatiskt till minne."
+    },
+    "rounds": {
+      "label": "Utlösningsintervall",
+      "invalidMessage": "Ange ett heltal mellan 5 och 100 rundor"
+    },
+    "period": {
+      "label": "Schema",
+      "placeholder": "Välj ett schema",
+      "requiredMessage": "Schema krävs"
+    }
+  },
+  "fileUpload": {
+    "label": "Filuppladdning",
+    "title": "Inställningar för filuppladdning",
+    "description": "När aktiverat visas en uppladdningsknapp på chattsidan.",
+    "method": {
+      "label": "Uppladdningsmetod",
+      "local": "Lokal uppladdning",
+      "url": "Uppladdning via URL",
+      "requiredMessage": "Minst en uppladdningsmetod krävs"
+    },
+    "maxFiles": "Max antal filer per uppladdning",
+    "fileSize": "Maxstorlek per fil",
+    "allowedTypes": "Tillåtna filtyper"
+  },
+  "speechInput": {
+    "label": "Röstinmatning",
+    "autoSend": "Skicka automatiskt",
+    "model": {
+      "placeholder": "Välj en modell för tal till text",
+      "requiredMessage": "Modell för tal till text krävs"
+    }
+  },
+  "speechPlayback": {
+    "label": "Röstuppspelning",
+    "autoPlay": "Spela upp automatiskt",
+    "browser": "Uppspelning i webbläsaren (gratis)",
+    "model": {
+      "placeholder": "Välj en modell för text till tal",
+      "requiredMessage": "Modell för text till tal krävs"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Workflow",
+  "userInput": {
+    "title": "Benutzereingabe",
+    "currentForm": "Aktuelles Formular",
+    "exposedFields": {
+      "label": "Bereitgestellte Parameter",
+      "description": "Nur Modell-, Wissens-, Schalter-, Datums-, Baum-, Einfach- und Mehrfachauswahl-Steuerelemente werden unterstützt"
+    },
+    "menuTitle": {
+      "label": "Menütitel für weitere Parameter"
+    },
+    "invalidParameterMessage": "Parameter dürfen nur Buchstaben, Ziffern und Unterstriche enthalten"
+  },
+  "parameters": {
+    "duplicateMessage": "Parameter existiert bereits",
+    "invalidMessage": "Nur Buchstaben, Zahlen und Unterstriche erlaubt"
+  },
+  "variable": {
+    "label": "Variable",
+    "placeholder": "Variable eingeben",
+    "selectPlaceholder": "Variable auswählen",
+    "requiredMessage": "Variable ist erforderlich",
+    "selectRequiredMessage": "Variable ist erforderlich",
+    "duplicateMessage": "Variable existiert bereits",
+    "invalidMessage": "Variablen dürfen Buchstaben, Ziffern und Unterstriche enthalten",
+    "add": "Variable hinzufügen",
+    "edit": "Variable bearbeiten",
+    "input": {
+      "label": "Eingabevariable",
+      "requiredMessage": "Eingabevariable ist erforderlich"
+    }
+  },
+  "globalVariables": {
+    "title": "Globale Variablen"
+  },
+  "conversationVariables": {
+    "title": "Gesprächsvariablen"
+  },
+  "referenceVariable": {
+    "placeholder": "Variablenverweis auswählen",
+    "requiredMessage": "Variablenverweis ist erforderlich",
+    "invalidMessage": "Ungültiger Variablenverweis",
+    "missingMessage": "Die referenzierte Variable existiert nicht"
+  },
+  "inputContent": {
+    "label": "Eingabeinhalt",
+    "placeholder": "Eingabeinhalt auswählen",
+    "requiredMessage": "Eingabeinhalt ist erforderlich"
+  },
+  "document": {
+    "label": "Dokument",
+    "list": "Dokumentenliste",
+    "placeholder": "Dokument auswählen",
+    "requiredMessage": "Dokument ist erforderlich",
+    "paragraphPreviewHint": "Es werden nur die ersten {count} Abschnitte jedes Dokuments angezeigt",
+    "characterPreviewHint": "Die Vorschau ist auf {count} Zeichen pro Dokument begrenzt"
+  },
+  "searchQuestion": {
+    "label": "Suchfrage",
+    "placeholder": "Suchfrage auswählen",
+    "requiredMessage": "Suchfrage ist erforderlich"
+  },
+  "searchScope": {
+    "label": "Suchbereich",
+    "placeholder": "Zu verknüpfende Wissensdatenbank auswählen"
+  },
+  "showInSources": "Ergebnisse in den Wissensquellen anzeigen",
+  "audioFile": {
+    "label": "Audiodateien"
+  },
+  "history": {
+    "label": "Chat-Verlauf"
+  },
+  "thinking": {
+    "label": "Denkprozess anzeigen",
+    "description": "Legen Sie die Denk-Tags fest, die das Modell zurückgibt. Inhalt zwischen diesen Tags gilt als Denkprozess.",
+    "process": "Denkprozess",
+    "start": "Start",
+    "end": "Ende"
+  },
+  "answer": {
+    "label": "Antwortinhalt",
+    "aiLabel": "Inhalt der KI-Antwort"
+  },
+  "returnContent": {
+    "label": "Rückgabeinhalt",
+    "description": "Wenn deaktiviert, wird der Inhalt dieses Knotens dem Benutzer nicht angezeigt. Aktivieren, um die Ausgabe des Knotens anzuzeigen."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Chattanvändare",
+  "requiredMessage": "Chattanvändare krävs",
+  "source": {
+    "local": "Skapad lokalt"
+  },
+  "import": {
+    "description": "Synkronisera chattanvändare från konfigurerade användarkällor. Användare med ett befintligt användarnamn eller namn importeras inte igen."
+  },
+  "quota": {
+    "title": "Kvotinställningar",
+    "saveSuccess": "Kvotinställningarna sparades",
+    "usage": "Använda/totala tokens",
+    "expiresAt": "Tokens förfallotid",
+    "unlimited": "Obegränsad",
+    "method": {
+      "label": "Kvotläge",
+      "unlimited": "Obegränsad",
+      "periodic": "Begränsa per period"
+    },
+    "period": {
+      "label": "Punkt",
+      "requiredMessage": "Period krävs"
+    },
+    "tokenLimit": {
+      "label": "Tokengräns (K)",
+      "requiredMessage": "Tokengräns krävs"
+    }
+  }
+}

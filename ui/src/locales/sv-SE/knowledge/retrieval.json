@@ -1,0 +1,51 @@
+{
+  "retrieval": {
+    "parameters": "Sökparametrar",
+    "mode": "Sökläge",
+    "embedding": {
+      "label": "Vektorsökning",
+      "description": "Vektorsökning hittar resultat utifrån vektorlikhet och passar stora kunskapsmängder."
+    },
+    "keywords": {
+      "label": "Fulltextsökning",
+      "description": "Fulltextsökning hittar resultat utifrån textlikhet och passar små kunskapsmängder."
+    },
+    "blend": {
+      "label": "Hybridsökning",
+      "description": "Hybridsökning hittar resultat utifrån både vektor- och textlikhet och passar medelstora kunskapsmängder."
+    },
+    "similarity": {
+      "label": "Likhet högre än",
+      "description": "Ju högre likhet, desto starkare relevans."
+    },
+    "topNumber": "Toppsegment",
+    "maxReferenceCharacters": "Max antal refererade tecken",
+    "imageVector": "Bildvektor",
+    "textVector": "Textvektor"
+  },
+  "hitTest": {
+    "title": "Söktest",
+    "description": "Hitta kunskap som matchar användarnas frågor för att förbättra svarskvaliteten.",
+    "query": {
+      "title": "Denna fråga",
+      "placeholder": "Ange testinnehåll",
+      "imageDropHint": "Dra bilder till inmatningsrutan för att ladda upp dem"
+    },
+    "results": {
+      "title": "Frågeresultat",
+      "initialEmpty": "Hämtad kunskap visas här",
+      "empty": "Ingen relevant kunskap hittades. Justera sökparametrarna."
+    },
+    "test": "Testa"
+  },
+  "externalRetrieval": {
+    "title": "Extern söktjänst",
+    "description": "Tjänster från tredje part kan söka i kunskapen via API / MCP.",
+    "apiService": {
+      "label": "API-tjänst",
+      "description": "När aktiverat kan chattanvändare söka i kunskapen via API:et med en API-nyckel."
+    },
+    "apiExample": "Exempel på API-begäran",
+    "loadFailed": "Den externa söktjänsten kunde inte laddas"
+  }
+}

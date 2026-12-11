@@ -1,0 +1,134 @@
+{
+  "title": "Kunskap",
+  "list": "Kunskapslista",
+  "menu": {
+    "library": "Bibliotek",
+    "retrieval": "Sökoptimering",
+    "integration": "Åtkomst och integrationer"
+  },
+  "categories": {
+    "all": "All kunskap",
+    "shared": "Delad kunskap"
+  },
+  "help": {
+    "embeddingModelHint": "Vald kunskap måste använda samma inbäddning"
+  },
+  "base": {
+    "label": "Allmän kunskap",
+    "createTitle": "Skapa allmän kunskap",
+    "description": "Ladda upp filer eller ange innehåll manuellt."
+  },
+  "web": {
+    "label": "Webbkunskap",
+    "createTitle": "Skapa webbkunskap",
+    "description": "Importera innehåll från webbplatslänkar."
+  },
+  "lark": {
+    "label": "Lark-kunskap",
+    "createTitle": "Skapa Lark-kunskap",
+    "description": "Importera innehåll från Lark-dokument."
+  },
+  "workflow": {
+    "label": "Arbetsflödeskunskap",
+    "createTitle": "Skapa arbetsflödeskunskap",
+    "description": "Bygg kunskap med ett eget arbetsflöde.",
+    "publishDataSourceRequiredMessage": "Lägg till minst en datakällnod innan du publicerar kunskapsarbetsflödet.",
+    "documentImportUnavailableMessage": "Kunskapsarbetsflödet har inte publicerats. Publicera det innan du importerar dokument.",
+    "transform": {
+      "title": "Konvertera till arbetsflödeskunskap",
+      "description": "Du kan nu konvertera befintlig kunskap till arbetsflödeskunskap för ett öppnare och mer flexibelt arbetssätt. Dra och släpp noder för att styra hela flödet, från olika datakällor till skrivning i kunskapen, efter er verksamhets behov. Du kan använda datakällorna och verktygen i Verktyg.",
+      "futureDocumentsHint": "Den nya bearbetningen gäller alla dokument som importeras efter konverteringen.",
+      "irreversibleMessage": "Obs! Konverteringen kan inte ångras.",
+      "confirmMessage": "Konverteringen kan inte ångras. Var försiktig.",
+      "action": "Konvertera",
+      "successMessage": "Konverterades"
+    },
+    "template": {
+      "processingSettings": "Inställningar för dokumentbearbetning",
+      "webSplit": "Smart webbsegmentering",
+      "smartSplit": "Smart segmentering",
+      "qaSource": "Fråga-svar-par",
+      "qaSplit": "Segmentering i fråga-svar-par",
+      "documentSegments": "Lista över dokumentsegment",
+      "aggregateSegments": "Slå samman listor över dokumentsegment",
+      "webSource": "Webbplats"
+    }
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Ange ett namn på kunskapen",
+      "requiredMessage": "Kunskapens namn krävs"
+    },
+    "description": {
+      "placeholder": "Ange en beskrivning av kunskapen",
+      "requiredMessage": "Kunskapens beskrivning krävs"
+    },
+    "embeddingModel": {
+      "placeholder": "Välj en inbäddning",
+      "requiredMessage": "Inbäddning krävs"
+    },
+    "targetKnowledge": {
+      "label": "Målkunskap",
+      "placeholder": "Välj målkunskap",
+      "requiredMessage": "Målkunskap krävs"
+    },
+    "webRootUrl": {
+      "label": "Webbplatsens rot-URL",
+      "placeholder": "Ange webbplatsens rot-URL",
+      "requiredMessage": "Webbplatsens rot-URL krävs"
+    },
+    "selector": {
+      "label": "CSS-väljare",
+      "placeholder": "Standard är body. Använd .klassnamn, #idnamn eller taggnamn."
+    }
+  },
+  "stats": {
+    "documents": "dok. | dok.",
+    "paragraphs": "segment | segment",
+    "characters": "tecken | tecken",
+    "images": "bild | bilder",
+    "retrievalCount": "Antal hämtningar",
+    "lastRetrievedAt": "Senast hämtad"
+  },
+  "actions": {
+    "migrate": "Migrera",
+    "migrateTo": "Migrera till",
+    "generateEmbeddings": "Skapa inbäddningar",
+    "buildKeywordIndex": "Bygg nyckelordsindex",
+    "cancelEmbeddings": "Avbryt skapande av inbäddningar",
+    "cancelKeywordIndex": "Avbryt nyckelordsindexering"
+  },
+  "paragraphScope": {
+    "label": "Välj segment",
+    "unsuccessful": "Hoppa över segment som redan lyckats",
+    "all": "Alla segment"
+  },
+  "generateQuestions": {
+    "title": "Skapa frågor",
+    "cancel": "Avbryt skapande av frågor",
+    "prompt": {
+      "label": "Prompt",
+      "description": "Systemet ersätter {data} i prompten med segmenttexten och skickar den till AI-modellen.\nBe modellen omsluta varje skapad fråga med {questionTags} så att systemet kan koppla den till segmentet.\nDu kan justera prompten eller välja en annan modell för bättre resultat.",
+      "requiredMessage": "Prompt krävs",
+      "defaultValue": "Innehåll: {data}\n\nSammanfatta innehållet ovan och använd sammanfattningen för att skapa 5 frågor.\nKrav på utdata:\n- Skriv endast ut frågorna.\n- Omslut varje fråga med {questionTags}."
+    }
+  },
+  "import": {
+    "embeddingNotice": "Kunskapen importerades. Dokumenten saknar ännu inbäddningar. Välj en inbäddning i inställningarna och skapa sedan inbäddningar för dokumenten."
+  },
+  "export": {
+    "title": "Exportera kunskap",
+    "documentsExcel": "Exportera dokument som Excel",
+    "documentsZip": "Exportera dokument som ZIP",
+    "includeSourceFiles": "Inkludera källfiler",
+    "sourceFilesDescription": "Inkludera originalfilerna i ZIP-filen så att filkopplingarna återställs automatiskt vid import. Lämna omarkerat för att endast exportera texten."
+  },
+  "delete": {
+    "title": "Ta bort kunskap: {name}?",
+    "batchTitle": "Ta bort {count} vald(a) kunskap(er)?"
+  },
+  "messages": {
+    "missingWorkspace": "Information om arbetsyta saknas för kunskapen.",
+    "migrateSuccess": "Migrerades"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "systemPrompt": {
+    "label": "System-Prompt",
+    "placeholder": "System-Prompt. Sie können Systemvariablen verwenden, z. B. {reference}",
+    "description": "Rolle des Modells oder Anweisungen, denen es folgt, festlegen"
+  },
+  "userPrompt": {
+    "label": "Benutzer-Prompt",
+    "placeholder": "Benutzer-Prompt. Sie können Systemvariablen verwenden, z. B. {reference}",
+    "description": "Die Frage oder Anweisung, die der Benutzer an das Modell sendet",
+    "requiredMessage": "Benutzer-Prompt ist erforderlich"
+  },
+  "positivePrompt": {
+    "label": "Prompt (positiv)",
+    "requiredMessage": "Positiver Prompt ist erforderlich"
+  },
+  "negativePrompt": {
+    "label": "Prompt (negativ)",
+    "detailLabel": "Negativer Prompt",
+    "videoPlaceholder": "Beschreiben Sie, was das Video nicht enthalten soll, z. B. Farben oder bestimmte Inhalte",
+    "description": "Elemente beschreiben, die im erzeugten Bild oder Video nicht vorkommen sollen"
+  },
+  "promptGeneration": {
+    "title": "Prompt erzeugen",
+    "placeholder": "Thema des Prompts eingeben",
+    "empty": "Der erzeugte Prompt erscheint hier"
+  }
+}

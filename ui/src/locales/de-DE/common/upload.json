@@ -1,0 +1,47 @@
+{
+  "dropHint": "Hierher ziehen und ablegen.",
+  "selectFile": "Datei zum Hochladen auswählen",
+  "selectFiles": "Dateien auswählen",
+  "selectFolder": "Ordner auswählen",
+  "replaceFile": "Datei ersetzen",
+  "retryUpload": "Hochladen wiederholen",
+  "limits": "Bis zu {count} Datei gleichzeitig hochladen, max. {size} MB. | Bis zu {count} Dateien gleichzeitig hochladen, je max. {size} MB.",
+  "formats": "Unterstützte Formate",
+  "types": {
+    "document": "Dokumente",
+    "image": "Bilder",
+    "audio": "Audio",
+    "video": "Video",
+    "other": "Andere Dateien"
+  },
+  "extension": {
+    "add": "Dateiendung hinzufügen",
+    "duplicateMessage": "Dateiendung existiert bereits"
+  },
+  "requiredMessage": "Datei ist erforderlich",
+  "reselectFileMessage": "Datei zum erneuten Hochladen auswählen",
+  "emptyFileMessage": "Eine leere Datei kann nicht hochgeladen werden.",
+  "emptyContentMessage": "Die Datei darf nicht leer sein",
+  "sizeLimitMessage": "Datei zu groß",
+  "unsupportedFormatMessage": "Dateiformat wird nicht unterstützt",
+  "countLimitMessage": "Sie können bis zu {count} Datei gleichzeitig hochladen. | Sie können bis zu {count} Dateien gleichzeitig hochladen.",
+  "networkErrorMessage": "Netzwerkfehler",
+  "uploadInProgressMessage": "Bitte warten, bis das Hochladen abgeschlossen ist.",
+  "noSuccessfulFilesMessage": "Es wurden keine Dateien erfolgreich hochgeladen. Bitte erneut versuchen.",
+  "status": {
+    "completed": "Abgeschlossen",
+    "uploading": "Wird hochgeladen",
+    "failed": "Fehlgeschlagen",
+    "uploadFailed": "Hochladen fehlgeschlagen",
+    "allSucceeded": "Alle Dateien hochgeladen"
+  },
+  "avatar": {
+    "title": "Avatar-Einstellungen",
+    "default": "Standard-Avatar",
+    "customUpload": "Eigenen Avatar hochladen",
+    "uploadHint": "Unterstützt JPG-, PNG- und GIF-Dateien bis {size} MB.",
+    "formatMessage": "Es werden nur JPG-, PNG- und GIF-Bilder unterstützt.",
+    "sizeLimitMessage": "Die Datei darf höchstens {size} MB groß sein."
+  },
+  "imageSizeMessage": "Das Bild darf höchstens {size} MB groß sein"
+}

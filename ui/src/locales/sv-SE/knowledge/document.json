@@ -1,0 +1,113 @@
+{
+  "document": {
+    "title": "Dokument",
+    "name": {
+      "label": "Dokumentnamn",
+      "placeholder": "Ange ett dokumentnamn",
+      "invalidCharactersMessage": "Filnamn får inte innehålla dessa tecken"
+    },
+    "sourceUrl": {
+      "label": "Dokument-URL",
+      "placeholder": "Ange en dokument-URL per rad. Dokument med ogiltig URL kan inte importeras.",
+      "requiredMessage": "Dokument-URL krävs"
+    },
+    "targetDocument": {
+      "label": "Måldokument",
+      "placeholder": "Välj måldokument",
+      "requiredMessage": "Måldokument krävs"
+    },
+    "labels": {
+      "characters": "Tecken",
+      "paragraphs": "Segment"
+    },
+    "hitHandling": {
+      "label": "Hantering av sökresultat",
+      "description": "När en användare ställer en fråga bearbetas hämtade segment enligt dessa inställningar.",
+      "optimization": "Modelloptimering",
+      "directlyReturn": "Direkt svar",
+      "similarityAbove": "När likheten överstiger",
+      "returnParagraphContent": "returnera segmentinnehållet direkt"
+    },
+    "settings": {
+      "title": "Dokumentinställningar",
+      "allowPreview": "Tillåt förhandsvisning i kunskapskällor",
+      "allowDownload": "Tillåt nedladdning från kunskapskällor"
+    },
+    "status": {
+      "label": "Filstatus",
+      "embedding": "Indexerar",
+      "generate": "Skapar frågor",
+      "sync": "Synkroniserar",
+      "tokenize": "Bygger nyckelordsindex",
+      "progress": "Klar"
+    },
+    "actions": {
+      "quickCreate": "Skapa ett tomt dokument",
+      "generatePreview": "Skapa förhandsvisning",
+      "downloadOriginal": "Ladda ner originaldokument",
+      "replaceOriginal": "Ersätt originaldokument"
+    },
+    "delete": {
+      "title": "Ta bort dokument: {name}?",
+      "description": "Detta tar även bort {count} segment i dokumentet. | Detta tar även bort {count} segment i dokumentet.",
+      "batchTitle": "Ta bort {count} valt dokument? | Ta bort {count} valda dokument?",
+      "batchDescription": "Alla segment i de valda dokumenten tas också bort."
+    },
+    "sync": {
+      "title": "Synkronisera dokument: {name}?",
+      "batchTitle": "Synkronisera {count} valt dokument? | Synkronisera {count} valda dokument?",
+      "description": "Synkroniseringen hoppar över oförändrade dokument och uppdaterar befintliga segment i ändrade dokument.",
+      "workflowDescription": "Endast detta webbdokument synkroniseras, med arbetsflödets inställningar för extrahering och delning.",
+      "missingUrlMessage": "Ange dokumentets URL innan du synkroniserar."
+    },
+    "upload": {
+      "title": "Ladda upp dokument",
+      "textLabel": "Textfiler",
+      "textTitle": "Ladda upp textfiler",
+      "tableLabel": "Kalkylblad",
+      "tableTitle": "Ladda upp kalkylblad",
+      "qaLabel": "Fråga-svar-par",
+      "qaTitle": "Ladda upp fråga-svar-par",
+      "delimiterHint": "Använd enhetliga segmentavgränsare innan du laddar upp filerna.",
+      "templateHint": "Ladda ner en mall och fyll i den",
+      "downloadTemplate": "Ladda ner {format}-mall",
+      "columnHeaderHint": "Använd tydliga kolumnrubriker på första raden. Varje följande rad blir ett segment.",
+      "sheetHint": "Varje kalkylblad blir ett eget dokument med samma namn som bladet."
+    },
+    "import": {
+      "title": "Importera dokument",
+      "start": "Starta import",
+      "continue": "Importera fler",
+      "goToDocuments": "Gå till dokument",
+      "allDocuments": "Alla dokument",
+      "selectionRequiredMessage": "Minst ett dokument krävs",
+      "larkFormatsHint": "Dokument- och kalkylbladsformat som stöds: {formats}.",
+      "delimiterHint": "Använd enhetliga segmentavgränsare innan du importerar dokument."
+    },
+    "preview": {
+      "title": "Förhandsvisning",
+      "emptyDocuments": "Inga dokument att förhandsvisa",
+      "finishEditingMessage": "Spara eller avbryt dina segmentändringar först."
+    }
+  },
+  "image": {
+    "title": "Bilder",
+    "detailTitle": "Bilddetaljer",
+    "name": {
+      "label": "Bildnamn"
+    },
+    "upload": {
+      "title": "Ladda upp bilder"
+    },
+    "preview": {
+      "emptyMessage": "Bildförhandsvisningen saknar segment. Gå tillbaka och skapa förhandsvisningen igen."
+    },
+    "unsupportedFormatMessage": "Bildformat som stöds: {formats}.",
+    "delete": {
+      "title": "Ta bort bild: {name}?",
+      "batchTitle": "Ta bort {count} vald bild? | Ta bort {count} valda bilder?",
+      "description": "Detta tar även bort {count} segment i bilden. | Detta tar även bort {count} segment i bilden.",
+      "batchDescription": "Alla segment i de valda bilderna tas också bort."
+    }
+  }
+}

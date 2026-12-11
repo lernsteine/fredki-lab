@@ -1,0 +1,134 @@
+{
+  "title": "Wissensdatenbank",
+  "list": "Liste der Wissensdatenbanken",
+  "menu": {
+    "library": "Bibliothek",
+    "retrieval": "Suchoptimierung",
+    "integration": "Zugriff & Integrationen"
+  },
+  "categories": {
+    "all": "Alle Wissensdatenbanken",
+    "shared": "Geteilte Wissensdatenbanken"
+  },
+  "help": {
+    "embeddingModelHint": "Ausgewählte Wissensdatenbanken müssen dasselbe Embedding verwenden"
+  },
+  "base": {
+    "label": "Allgemeine Wissensdatenbank",
+    "createTitle": "Allgemeine Wissensdatenbank erstellen",
+    "description": "Dateien hochladen oder Inhalte manuell eingeben."
+  },
+  "web": {
+    "label": "Web-Wissensdatenbank",
+    "createTitle": "Web-Wissensdatenbank erstellen",
+    "description": "Inhalte über Website-Links importieren."
+  },
+  "lark": {
+    "label": "Lark-Wissensdatenbank",
+    "createTitle": "Lark-Wissensdatenbank erstellen",
+    "description": "Inhalte aus Lark-Dokumenten importieren."
+  },
+  "workflow": {
+    "label": "Workflow-Wissensdatenbank",
+    "createTitle": "Workflow-Wissensdatenbank erstellen",
+    "description": "Wissensdatenbank mit einem eigenen Workflow aufbauen.",
+    "publishDataSourceRequiredMessage": "Fügen Sie mindestens einen Datenquellen-Knoten hinzu, bevor Sie den Wissens-Workflow veröffentlichen.",
+    "documentImportUnavailableMessage": "Dieser Wissens-Workflow wurde noch nicht veröffentlicht. Veröffentlichen Sie ihn, bevor Sie Dokumente importieren.",
+    "transform": {
+      "title": "In Workflow-Wissensdatenbank umwandeln",
+      "description": "Bestehende Wissensdatenbanken lassen sich jetzt in Workflow-Wissensdatenbanken umwandeln – offener und flexibler. Ordnen Sie per Drag-and-drop den gesamten Ablauf an, von verschiedenen Datenquellen bis zum Schreiben in die Wissensdatenbank, passend zu Ihren Anforderungen. Sie können die Datenquellen und Werkzeuge aus „Werkzeuge“ nutzen.",
+      "futureDocumentsHint": "Die neue Verarbeitung gilt für alle Dokumente, die nach der Umwandlung importiert werden.",
+      "irreversibleMessage": "Hinweis: Die Umwandlung kann nicht rückgängig gemacht werden.",
+      "confirmMessage": "Die Umwandlung kann nicht rückgängig gemacht werden. Bitte vorsichtig vorgehen.",
+      "action": "Konvertieren",
+      "successMessage": "Erfolgreich umgewandelt"
+    },
+    "template": {
+      "processingSettings": "Einstellungen der Dokumentverarbeitung",
+      "webSplit": "Intelligente Aufteilung für Web",
+      "smartSplit": "Intelligente Aufteilung",
+      "qaSource": "Frage-Antwort-Paare",
+      "qaSplit": "Aufteilung in Frage-Antwort-Paare",
+      "documentSegments": "Liste der Dokumentabschnitte",
+      "aggregateSegments": "Listen der Dokumentabschnitte zusammenführen",
+      "webSource": "Website"
+    }
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Namen für diese Wissensdatenbank eingeben",
+      "requiredMessage": "Name der Wissensdatenbank ist erforderlich"
+    },
+    "description": {
+      "placeholder": "Beschreibung für diese Wissensdatenbank eingeben",
+      "requiredMessage": "Beschreibung der Wissensdatenbank ist erforderlich"
+    },
+    "embeddingModel": {
+      "placeholder": "Embedding auswählen",
+      "requiredMessage": "Embedding ist erforderlich"
+    },
+    "targetKnowledge": {
+      "label": "Ziel-Wissensdatenbank",
+      "placeholder": "Ziel-Wissensdatenbank auswählen",
+      "requiredMessage": "Ziel-Wissensdatenbank ist erforderlich"
+    },
+    "webRootUrl": {
+      "label": "Start-URL der Website",
+      "placeholder": "Start-URL der Website eingeben",
+      "requiredMessage": "Start-URL der Website ist erforderlich"
+    },
+    "selector": {
+      "label": "CSS-Selektor",
+      "placeholder": "Standard ist body. Verwenden Sie .klassenname, #idname oder tagname."
+    }
+  },
+  "stats": {
+    "documents": "Dok. | Dok.",
+    "paragraphs": "Abschnitt | Abschnitte",
+    "characters": "Zeichen | Zeichen",
+    "images": "Bild | Bilder",
+    "retrievalCount": "Anzahl Abrufe",
+    "lastRetrievedAt": "Zuletzt abgerufen"
+  },
+  "actions": {
+    "migrate": "Migrieren",
+    "migrateTo": "Migrieren nach",
+    "generateEmbeddings": "Embeddings erzeugen",
+    "buildKeywordIndex": "Stichwortindex erstellen",
+    "cancelEmbeddings": "Erzeugen der Embeddings abbrechen",
+    "cancelKeywordIndex": "Erstellen des Stichwortindex abbrechen"
+  },
+  "paragraphScope": {
+    "label": "Abschnitte auswählen",
+    "unsuccessful": "Bereits erfolgreiche Abschnitte überspringen",
+    "all": "Alle Abschnitte"
+  },
+  "generateQuestions": {
+    "title": "Fragen erzeugen",
+    "cancel": "Erzeugen der Fragen abbrechen",
+    "prompt": {
+      "label": "Prompt",
+      "description": "Das System ersetzt {data} im Prompt durch den Abschnittstext und sendet ihn an das KI-Modell.\nBitten Sie das Modell, jede erzeugte Frage in {questionTags} einzuschließen, damit das System sie dem Abschnitt zuordnen kann.\nSie können den Prompt anpassen oder ein anderes Modell wählen, um die Ergebnisse zu verbessern.",
+      "requiredMessage": "Prompt ist erforderlich",
+      "defaultValue": "Inhalt: {data}\n\nFasse den obigen Inhalt zusammen und erzeuge daraus 5 Fragen.\nAnforderungen an die Ausgabe:\n- Gib nur die Fragen aus.\n- Schließe jede Frage in {questionTags} ein."
+    }
+  },
+  "import": {
+    "embeddingNotice": "Wissensdatenbank erfolgreich importiert. Die Dokumente haben noch keine Embeddings. Wählen Sie in den Einstellungen ein Embedding und erzeugen Sie dann die Embeddings."
+  },
+  "export": {
+    "title": "Wissensdatenbank exportieren",
+    "documentsExcel": "Dokumente als Excel exportieren",
+    "documentsZip": "Dokumente als ZIP exportieren",
+    "includeSourceFiles": "Quelldateien einschließen",
+    "sourceFilesDescription": "Originaldateien in die ZIP-Datei aufnehmen, damit die Dateizuordnungen beim Import automatisch wiederhergestellt werden. Nicht ankreuzen, um nur den Text zu exportieren."
+  },
+  "delete": {
+    "title": "Wissensdatenbank löschen: {name}?",
+    "batchTitle": "{count} ausgewählte Wissensdatenbank(en) löschen?"
+  },
+  "messages": {
+    "missingWorkspace": "Dieser Wissensdatenbank fehlen Informationen zum Arbeitsbereich.",
+    "migrateSuccess": "Erfolgreich migriert"
+  }
+}

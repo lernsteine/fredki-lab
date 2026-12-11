@@ -1,0 +1,47 @@
+{
+  "dropHint": "Dra och släpp här.",
+  "selectFile": "Välj en fil att ladda upp",
+  "selectFiles": "Välj filer",
+  "selectFolder": "Välj mapp",
+  "replaceFile": "Ersätt fil",
+  "retryUpload": "Försök ladda upp igen",
+  "limits": "Ladda upp högst {count} fil åt gången, max {size} MB. | Ladda upp högst {count} filer åt gången, max {size} MB per fil.",
+  "formats": "Format som stöds",
+  "types": {
+    "document": "Dokument",
+    "image": "Bilder",
+    "audio": "Ljud",
+    "video": "Video",
+    "other": "Andra filer"
+  },
+  "extension": {
+    "add": "Lägg till filändelse",
+    "duplicateMessage": "Filändelsen finns redan"
+  },
+  "requiredMessage": "Fil krävs",
+  "reselectFileMessage": "Välj filen för att ladda upp igen",
+  "emptyFileMessage": "En tom fil kan inte laddas upp.",
+  "emptyContentMessage": "Filen får inte vara tom",
+  "sizeLimitMessage": "Filen är för stor",
+  "unsupportedFormatMessage": "Filformatet stöds inte",
+  "countLimitMessage": "Du kan ladda upp högst {count} fil åt gången. | Du kan ladda upp högst {count} filer åt gången.",
+  "networkErrorMessage": "Nätverksfel",
+  "uploadInProgressMessage": "Vänta tills uppladdningen är klar.",
+  "noSuccessfulFilesMessage": "Inga filer laddades upp. Försök igen.",
+  "status": {
+    "completed": "Klar",
+    "uploading": "Laddar upp",
+    "failed": "Misslyckades",
+    "uploadFailed": "Uppladdningen misslyckades",
+    "allSucceeded": "Alla filer har laddats upp"
+  },
+  "avatar": {
+    "title": "Avatarinställningar",
+    "default": "Standardavatar",
+    "customUpload": "Ladda upp egen avatar",
+    "uploadHint": "Stöder JPG-, PNG- och GIF-filer upp till {size} MB.",
+    "formatMessage": "Endast JPG-, PNG- och GIF-bilder stöds.",
+    "sizeLimitMessage": "Filen får vara högst {size} MB."
+  },
+  "imageSizeMessage": "Bilden får vara högst {size} MB"
+}

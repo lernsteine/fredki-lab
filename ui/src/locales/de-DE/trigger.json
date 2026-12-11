@@ -1,0 +1,63 @@
+{
+  "title": "Auslöser",
+  "createTitle": "Auslöser erstellen",
+  "editTitle": "Auslöser bearbeiten",
+  "fields": {
+    "name": {
+      "label": "Name des Auslösers",
+      "placeholder": "Namen des Auslösers eingeben",
+      "requiredMessage": "Name des Auslösers ist erforderlich"
+    }
+  },
+  "scheduled": {
+    "label": "Zeitgesteuerter Auslöser",
+    "description": "Aufgaben zum geplanten Zeitpunkt ausführen",
+    "period": {
+      "label": "Zeitplan",
+      "placeholder": "Zeitplan auswählen",
+      "requiredMessage": "Zeitplan ist erforderlich"
+    }
+  },
+  "event": {
+    "label": "Ereignis-Auslöser",
+    "description": "Aufgaben bei einem Ereignis ausführen",
+    "url": {
+      "label": "Ereignis-URL"
+    },
+    "token": {
+      "requiredMessage": "Bearer-Token ist erforderlich"
+    }
+  },
+  "requestParameters": {
+    "title": "Anfrageparameter",
+    "addTitle": "Anfrageparameter hinzufügen",
+    "editTitle": "Anfrageparameter bearbeiten",
+    "name": {
+      "label": "Parametername",
+      "placeholder": "Parameternamen eingeben",
+      "requiredMessage": "Parametername ist erforderlich",
+      "duplicateMessage": "Parametername existiert bereits"
+    },
+    "dataType": {
+      "placeholder": "Datentyp auswählen",
+      "requiredMessage": "Parametertyp ist erforderlich"
+    }
+  },
+  "taskExecution": {
+    "label": "Aufgabenausführung",
+    "task": "Ausgelöste Aufgabe",
+    "triggerInput": "Eingabe des Auslösers",
+    "requiredMessage": "Mindestens eine Aufgabe ist erforderlich",
+    "invalidReferenceMessage": "Gültigen Anfrageparameter des Ereignisses auswählen oder auf „Eigene“ wechseln",
+    "triggerFailed": "Auslösen fehlgeschlagen"
+  },
+  "labels": {
+    "task": "Aufgaben",
+    "nextRunTime": "Nächste Ausführung"
+  },
+  "delete": {
+    "title": "Auslöser löschen: {name}?",
+    "batchTitle": "{count} ausgewählten Auslöser löschen? | {count} ausgewählte Auslöser löschen?",
+    "description": "Beim Löschen werden die Aufgaben des Auslösers gestoppt und die zugehörigen Ausführungsprotokolle gelöscht."
+  }
+}

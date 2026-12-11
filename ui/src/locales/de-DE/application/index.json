@@ -1,0 +1,73 @@
+{
+  "title": "Agenten",
+  "categories": {
+    "all": "Alle Agenten",
+    "shared": "Geteilte Agenten"
+  },
+  "simple": {
+    "label": "Einfacher Agent",
+    "shortLabel": "Einfach",
+    "createTitle": "Einfachen Agenten erstellen",
+    "description": "Schnell einen Agenten mit Grundfunktionen über Formulareinstellungen erstellen."
+  },
+  "advanced": {
+    "label": "Erweiterter Agent",
+    "shortLabel": "Erweitert",
+    "createTitle": "Erweiterten Agenten erstellen",
+    "description": "Funktionsreiche Agenten mit komplexer Logik im Low-Code-Editor per Drag-and-drop erstellen."
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Agentennamen eingeben",
+      "requiredMessage": "Agent-Name ist erforderlich"
+    },
+    "description": {
+      "placeholder": "Beschreiben Sie Einsatzzweck und Ziel des Agenten, z. B. ein XXX-Assistent, der Fragen zur Nutzung von XXX beantwortet"
+    }
+  },
+  "template": {
+    "label": "Vorlage",
+    "blank": "Leer beginnen",
+    "assistant": {
+      "label": "Assistent für Wissensfragen",
+      "description": "Beantwortet Benutzerfragen mit Informationen aus der Wissensdatenbank.",
+      "emptyReply": "Leider wurde in der Wissensdatenbank nichts Passendes gefunden. Bitte geben Sie mehr Details an.",
+      "workflowDescription": "Passende Inhalte zur Benutzerfrage aus der Wissensdatenbank abrufen und dem KI-Modell als Referenz geben",
+      "userPrompt": "Bekannte Informationen:\n{knowledgeReference}\nFrage:\n{questionReference}"
+    }
+  },
+  "copy": {
+    "title": "Agent kopieren"
+  },
+  "status": {
+    "unpublished": "Nicht veröffentlicht",
+    "published": "Veröffentlicht",
+    "onPortal": "Gelistet"
+  },
+  "publishTime": "Veröffentlicht am",
+  "actions": {
+    "chat": "Chat"
+  },
+  "portal": {
+    "add": "Zum Portal hinzufügen",
+    "remove": "Aus dem Portal entfernen",
+    "addSuccess": "Erfolgreich zum Portal hinzugefügt",
+    "removeSuccess": "Erfolgreich aus dem Portal entfernt"
+  },
+  "export": {
+    "skills": "Als Skills exportieren",
+    "agent": "Agent exportieren",
+    "baseUrl": {
+      "label": "Zugriffs-URL eingeben",
+      "description": "URL eingeben, über die der Agent FredKI erreicht, z. B. http://192.168.1.10:8080",
+      "invalidMessage": "URL mit http:// oder https:// eingeben"
+    }
+  },
+  "delete": {
+    "title": "Agent löschen: {name}?",
+    "batchTitle": "{count} ausgewählten Agenten löschen? | {count} ausgewählte Agenten löschen?"
+  },
+  "messages": {
+    "missingWorkspace": "Dem Agenten fehlen Informationen zum Arbeitsbereich"
+  }
+}

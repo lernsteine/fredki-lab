@@ -1,0 +1,94 @@
+{
+  "searchKnowledge": {
+    "label": "Wissenssuche",
+    "description": "Passende Abschnitte aus Wissensdatenbanken abrufen",
+    "image": {
+      "label": "Bilder durchsuchen",
+      "placeholder": "Bilder für die Suche auswählen"
+    },
+    "segmentList": "Liste der gefundenen Abschnitte",
+    "directAnswerSegments": "Abschnitte für direkte Antworten",
+    "result": "Suchergebnisse",
+    "directAnswerContent": "Abschnittsinhalt für direkte Antworten"
+  },
+  "searchDocument": {
+    "label": "Dokumentsuche nach Tags",
+    "description": "Dokumente nach Tags filtern",
+    "searchMode": {
+      "label": "Sucheinstellungen",
+      "auto": "Automatisch",
+      "autoDescription": "Dokument-Tags automatisch anhand der Suchfrage zuordnen",
+      "manual": "Manuell",
+      "manualDescription": "Tag-Filterbedingungen manuell festlegen"
+    },
+    "value": {
+      "placeholder": "Wert oder Variable"
+    }
+  },
+  "documentExtract": {
+    "label": "Inhalt aus Dokumenten extrahieren",
+    "description": "Dokumente in strukturierte Inhalte umwandeln",
+    "content": "Dokumentinhalt"
+  },
+  "reranker": {
+    "label": "Rerank aus mehreren Quellen",
+    "description": "Suchergebnisse aus mehreren Wissensdatenbanken neu sortieren",
+    "content": {
+      "label": "Neu zu sortierender Inhalt",
+      "placeholder": "Neu zu sortierenden Inhalt auswählen",
+      "requiredMessage": "Neu zu sortierender Inhalt ist erforderlich"
+    },
+    "score": {
+      "label": "Bewertung höher als",
+      "description": "Je höher die Bewertung, desto stärker die Relevanz."
+    },
+    "resultList": "Liste der neu sortierten Ergebnisse",
+    "result": "Neu sortierte Ergebnisse",
+    "directAnswerSegments": "Abschnitte für direkte Antworten",
+    "maxReferenceCharacters": "Maximale Zeichen für Verweise"
+  },
+  "documentSplit": {
+    "label": "Dokumente in Abschnitte teilen",
+    "description": "Eingegebenen Dokumentinhalt nach der Teilungsstrategie in eine Liste von Abschnitten aufteilen",
+    "strategy": {
+      "label": "Teilungsstrategie",
+      "placeholder": "Teilungsstrategie auswählen",
+      "requiredMessage": "Teilungsstrategie ist erforderlich"
+    },
+    "childChunkLength": {
+      "label": "Länge der Teilabschnitte",
+      "description": "Balance zwischen Suchgenauigkeit und Trefferquote",
+      "tooShortHint": "Zu kurze Abschnitte vermeiden: Unter 50 Zeichen kann der Sinn zerfallen und zu wenig Kontext für die Anfrage bleiben",
+      "tooLongHint": "Zu lange Abschnitte vermeiden: Über 500 Zeichen können überflüssige Informationen enthalten, die Suchgenauigkeit senken und mehr Speicher und Rechenleistung benötigen"
+    },
+    "titleAsQuestion": "Abschnittstitel als verwandte Frage des Abschnitts verwenden",
+    "documentNameAsQuestion": "Dokumentnamen als verwandte Frage des Abschnitts verwenden",
+    "segmentList": "Abschnittsliste"
+  },
+  "localFile": {
+    "label": "Lokale Dateien",
+    "description": "Lokale Dokumente hochladen und eine Dokumentliste ausgeben. Mit dem Knoten „Inhalt aus Dokumenten extrahieren“ deren Inhalt auslesen",
+    "format": {
+      "label": "Dateiformate",
+      "placeholder": "Dateiformate auswählen",
+      "requiredMessage": "Auswahl der Dateiformate ist erforderlich"
+    },
+    "fileCount": {
+      "label": "Max. Dateien pro Upload"
+    },
+    "fileSize": {
+      "label": "Maximale Größe pro Datei"
+    },
+    "fileList": "Dateiliste"
+  },
+  "webSource": {
+    "label": "Website",
+    "description": "Webdaten ab einer Start-URL einlesen und Dokumente mit Inhalt ausgeben, ein Dokument pro URL",
+    "noConfiguration": "Keine Konfigurationsoptionen"
+  },
+  "knowledgeWrite": {
+    "label": "In Wissensdatenbank schreiben",
+    "description": "Eingegebene Abschnitte in die aktuelle Wissensdatenbank schreiben und Embeddings erzeugen",
+    "content": "Geschriebener Inhalt"
+  }
+}

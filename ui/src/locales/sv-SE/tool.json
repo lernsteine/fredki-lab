@@ -1,0 +1,149 @@
+{
+  "title": "Verktyg",
+  "createTitle": "Skapa verktyg",
+  "editTitle": "Redigera verktyg",
+  "copyTitle": "Kopiera verktyg",
+  "categories": {
+    "all": "Alla verktyg",
+    "shared": "Delade verktyg"
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Ange ett verktygsnamn",
+      "requiredMessage": "Verktygsnamn krävs"
+    },
+    "code": {
+      "requiredMessage": "Python-kod krävs"
+    }
+  },
+  "skill": {
+    "label": "Färdigheter",
+    "createTitle": "Skapa färdighet",
+    "editTitle": "Redigera färdighet",
+    "copyTitle": "Kopiera färdighet",
+    "name": {
+      "placeholder": "Ange ett namn på färdigheten",
+      "requiredMessage": "Färdighetens namn krävs"
+    },
+    "file": {
+      "label": "Färdighetsfil",
+      "description": "Ladda upp en ZIP-fil mindre än {size} MB.",
+      "requiredMessage": "ZIP-fil för färdigheten krävs",
+      "sizeLimitMessage": "Filen måste vara mindre än {size} MB."
+    }
+  },
+  "workflow": {
+    "label": "Arbetsflöde",
+    "createTitle": "Skapa arbetsflöde",
+    "editTitle": "Redigera arbetsflöde",
+    "copyTitle": "Kopiera arbetsflöde",
+    "name": {
+      "placeholder": "Ange ett namn på arbetsflödet",
+      "requiredMessage": "Arbetsflödets namn krävs"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "createTitle": "Skapa MCP-verktyg",
+    "editTitle": "Redigera MCP-verktyg",
+    "copyTitle": "Kopiera MCP-verktyg",
+    "serviceTitle": "MCP-server",
+    "settingsTitle": "MCP-inställningar",
+    "customService": "Egen MCP-server",
+    "name": {
+      "placeholder": "Ange ett namn på MCP-verktyget",
+      "requiredMessage": "MCP-verktygets namn krävs"
+    },
+    "config": {
+      "description": "Endast SSE och Streamable HTTP stöds",
+      "requiredMessage": "MCP-serverkonfiguration krävs",
+      "invalidMessage": "Ange MCP-serverkonfigurationen som ett giltigt JSON-objekt.",
+      "invalidJsonMessage": "MCP-serverkonfigurationen måste vara giltig JSON."
+    },
+    "tools": {
+      "label": "MCP-verktyg",
+      "placeholder": "Välj MCP-verktyg",
+      "requiredMessage": "Minst ett MCP-verktyg krävs"
+    }
+  },
+  "dataSource": {
+    "createTitle": "Skapa datakälla",
+    "editTitle": "Redigera datakälla",
+    "copyTitle": "Kopiera datakälla",
+    "name": {
+      "placeholder": "Ange ett namn på datakällan",
+      "requiredMessage": "Datakällans namn krävs"
+    },
+    "code": {
+      "requiredMessage": "Python-kod krävs"
+    }
+  },
+  "store": {
+    "title": "Verktygsbutik",
+    "categories": {
+      "webSearch": "Webbsökning",
+      "databaseSearch": "Databasfrågor"
+    },
+    "searchResults": "{count} matchande verktyg | {count} matchande verktyg",
+    "apply": "Använd verktyg",
+    "addTitle": "Lägg till verktyg"
+  },
+  "help": {
+    "shownWhenUsed": "Visas när verktyget används",
+    "hiddenWhenUsed": "Dolt när verktyget används"
+  },
+  "initParams": {
+    "title": "Startparametrar"
+  },
+  "inputParams": {
+    "name": {
+      "label": "Parameternamn",
+      "placeholder": "Ange ett parameternamn",
+      "requiredMessage": "Parameternamn krävs"
+    },
+    "description": {
+      "label": "Parameterbeskrivning",
+      "placeholder": "Ange en parameterbeskrivning"
+    }
+  },
+  "pythonCode": {
+    "title": "Verktygskod (Python)",
+    "generate": {
+      "title": "Generera Python-kod",
+      "placeholder": "Beskriv vad verktyget ska göra",
+      "empty": "Genererad Python-kod visas här"
+    }
+  },
+  "debug": {
+    "run": "Kör",
+    "resultTitle": "Körresultat",
+    "runSuccess": "Körningen lyckades",
+    "runFailed": "Körningen misslyckades",
+    "failureMessage": "Verktyget kunde inte köras.",
+    "debugResultTitle": "Felsökningsresultat",
+    "answering": "Svarar",
+    "requestFailedMessage": "Felsökningsbegäran misslyckades ({status})",
+    "noResponseMessage": "Inget felsökningssvar mottogs",
+    "failedMessage": "Felsökningen misslyckades"
+  },
+  "delete": {
+    "title": "Ta bort verktyg: {name}?",
+    "description": "{count} resurs använder verktyget och slutar fungera om du tar bort det. | {count} resurser använder verktyget och slutar fungera om du tar bort det.",
+    "batchTitle": "Ta bort {count} valt verktyg? | Ta bort {count} valda verktyg?"
+  },
+  "disable": {
+    "title": "Inaktivera verktyg: {name}?",
+    "description": "Resurser som använder verktyget misslyckas när de körs."
+  },
+  "messages": {
+    "publishBeforeEnabling": "Publicera arbetsflödet innan du aktiverar verktyget.",
+    "createUnsupported": "Verktyg kan inte skapas i resurshanteringen.",
+    "missingWorkspace": "Verktyget saknar information om arbetsyta"
+  },
+  "updateVersion": {
+    "action": "Uppdatera version",
+    "title": "Uppdatera verktyg: {name}?",
+    "description": "Uppdateringen kan påverka resurser som använder verktyget.",
+    "success": "Versionen uppdaterades"
+  }
+}

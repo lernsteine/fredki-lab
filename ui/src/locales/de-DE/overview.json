@@ -1,0 +1,46 @@
+{
+  "title": "Übersicht",
+  "resources": {
+    "title": "Ressourcen",
+    "llm": "LLM",
+    "embedding": "Embedding"
+  },
+  "quickCreate": {
+    "title": "Schnell erstellen",
+    "applicationTitle": "Agent erstellen",
+    "applicationDescription": "Manuell aufbauen, mit KI erzeugen oder importieren",
+    "knowledgeTitle": "Wissensdatenbank erstellen",
+    "knowledgeDescription": "Aus lokalen Dokumenten, Websites und anderen Quellen erstellen",
+    "toolDescription": "Skripte, Workflows, MCP und andere Werkzeuge erstellen oder verbinden",
+    "modelDescription": "LLMs, Embedding-Modelle und mehr konfigurieren"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "activeUsers": "Aktive Benutzer",
+    "newUsers": "Neue Benutzer",
+    "conversations": "Chats",
+    "totalTokens": "Tokens gesamt",
+    "satisfaction": "Benutzerzufriedenheit",
+    "approval": "Zustimmung",
+    "disapproval": "Ablehnung"
+  },
+  "ranking": {
+    "title": "Ranglisten",
+    "detailTitle": "Ranglisten-Details",
+    "agentTokens": "Token-Verbrauch · Top-Agenten",
+    "agentConversations": "Chats · Top-Agenten",
+    "userTokens": "Token-Verbrauch · Top-Benutzer",
+    "conversationCount": "Chats: {count}",
+    "averageTokens": "Ø {count} Tokens",
+    "averageRounds": "Ø {count} Runde/Benutzer | Ø {count} Runden/Benutzer",
+    "rank": "Rang",
+    "user": "Benutzer",
+    "applicationName": "Agent-Name",
+    "tokenUsage": "Token-Verbrauch",
+    "percentage": "Teilen",
+    "roundsPerUser": "Runden pro Benutzer",
+    "tokensPerRound": "Ø Tokens/Runde",
+    "userConversations": "Chats · Top-Benutzer",
+    "tokensPerChat": "Ø Tokens/Chat"
+  }
+}

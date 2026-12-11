@@ -21,7 +21,8 @@ const currentLanguageLabel = computed(() => LOCALE_OPTIONS.find((option) => opti
 const layoutThemeInfo = computed(() => props.themeInfo ?? theme.themeInfo)
 const customLoginImage = computed(() => layoutThemeInfo.value?.loginImage?.trim() ?? '')
 const isDefaultTheme = computed(() => !layoutThemeInfo.value?.theme || layoutThemeInfo.value.theme === DEFAULT_THEME_COLOR)
-const showDefaultThemeAnimation = computed(() => !props.preview && !customLoginImage.value && isDefaultTheme.value)
+// FredKI: statt der MaxKB-Animation immer das (Fred-)Bild zeigen
+const showDefaultThemeAnimation = computed(() => false && !props.preview && !customLoginImage.value && isDefaultTheme.value)
 const loginImage = computed(() => customLoginImage.value || getThemeImg(layoutThemeInfo.value?.theme))
 </script>
 
@@ -31,7 +32,7 @@ const loginImage = computed(() => customLoginImage.value || getThemeImg(layoutTh
 
     <header class="login-header flex-between mb-6">
       <div class="flex-align-center gap-4">
-        <img v-if="layoutThemeInfo?.loginLogo" :src="layoutThemeInfo.loginLogo" alt="MaxKB" class="h-9.5 max-w-50 object-contain object-left" />
+        <img v-if="layoutThemeInfo?.loginLogo" :src="layoutThemeInfo.loginLogo" alt="FredKI" class="h-9.5 max-w-50 object-contain object-left" />
         <LogoFull v-else height="38" />
         <el-divider v-if="layoutThemeInfo?.slogan" direction="vertical" />
         <span class="text-lg">{{ layoutThemeInfo?.slogan ?? DEFAULT_THEME_SETTING.slogan }}</span>
@@ -58,7 +59,7 @@ const loginImage = computed(() => customLoginImage.value || getThemeImg(layoutTh
       <el-row class="login-main p-6 pt-19" align="middle">
         <el-col :xs="0" :sm="0" :md="13" :lg="13" class="login-decoration">
           <DefaultThemeAnimation v-if="showDefaultThemeAnimation" />
-          <img v-else :src="loginImage" alt="" class="w-full object-contain" />
+          <img v-else :src="loginImage" alt="" class="w-full object-contain" style="max-height: 70vh" />
         </el-col>
 
         <el-col :xs="24" :sm="24" :md="11" :lg="11" class="flex-center!">

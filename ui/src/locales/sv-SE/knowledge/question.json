@@ -1,0 +1,21 @@
+{
+  "question": {
+    "title": "Frågor",
+    "detailTitle": "Frågedetaljer",
+    "lastRetrievedAt": "Senaste hämtning",
+    "content": {
+      "placeholder": "Ange en fråga",
+      "batchPlaceholder": "Ange frågor, en per rad",
+      "lengthMessage": "Varje fråga får vara högst {max} tecken."
+    },
+    "paragraphs": {
+      "title": "Koppla segment",
+      "count": "Kopplade segment",
+      "empty": "Inga kopplade segment"
+    },
+    "actions": {
+      "create": "Skapa frågor",
+      "quickCreate": "Snabbskapa fråga"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "node": {
+    "title": "Knoten",
+    "delete": {
+      "title": "Knoten löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Knoten löschen? | {count} ausgewählte Knoten löschen?"
+    },
+    "name": {
+      "label": "Knotenname",
+      "placeholder": "Knotennamen eingeben",
+      "duplicateMessage": "Knotenname existiert bereits!"
+    },
+    "disabledMessage": "Dieser Knoten ist deaktiviert",
+    "applicationUnavailableMessage": "Dieser Agent ist nicht verfügbar",
+    "toolUnavailableMessage": "Dieses Werkzeug ist nicht verfügbar",
+    "exception": {
+      "label": "Ausnahmebehandlung",
+      "messageLabel": "Ausnahmeinformationen"
+    },
+    "executionCondition": {
+      "title": "Ausführungsbedingung",
+      "prefix": "Wenn",
+      "description": "verbundene vorherige Knoten fertig sind, diesen Knoten ausführen"
+    },
+    "setting": "Knoteneinstellungen",
+    "validation": {
+      "nextNodeMissing": "Der nächste Knoten existiert nicht",
+      "outsideFlow": "Knoten außerhalb des Workflows: {names}",
+      "unavailable": "Knoten {name} ist nicht verfügbar",
+      "branchConnectionRequired": "Der Zweig {branch} des Knotens {name} muss verbunden sein",
+      "cannotEnd": "Knoten {name} darf kein Endknoten sein"
+    },
+    "copyDisabledMessage": "{name} kann nicht kopiert werden",
+    "deleteDisabledMessage": "Knoten {name} kann nicht gelöscht werden",
+    "apiParameters": {
+      "title": "API-Parameter"
+    },
+    "baseRequiredMessage": "Ein Basisinformationen-Knoten ist erforderlich",
+    "baseUniqueMessage": "Nur ein Basisinformationen-Knoten ist erlaubt"
+  },
+  "start": {
+    "label": "Start",
+    "question": "Benutzerfrage",
+    "currentTime": "Aktuelle Uhrzeit",
+    "chatId": "Chat-ID",
+    "chatUserId": "ID des Chat-Benutzers",
+    "chatUserType": "Typ des Chat-Benutzers",
+    "chatUserGroup": "Gruppe des Chat-Benutzers",
+    "chatUser": "Chat-Benutzer",
+    "requiredMessage": "Ein Startknoten ist erforderlich",
+    "uniqueMessage": "Es darf nur einen Startknoten geben"
+  },
+  "aiChat": {
+    "label": "KI-Chat",
+    "description": "Antworten für mehrstufige Unterhaltungen erzeugen",
+    "vision": "Bilderkennung"
+  },
+  "intent": {
+    "label": "Absichtserkennung",
+    "description": "Frage einordnen und zum passenden Zweig leiten",
+    "categories": {
+      "label": "Absichtskategorien"
+    },
+    "category": "Kategorie",
+    "reason": "Grund"
+  },
+  "speechToText": {
+    "label": "Sprache zu Text",
+    "description": "Audio mit einem Spracherkennungsmodell in Text umwandeln",
+    "model": {
+      "label": "Spracherkennung"
+    },
+    "audioFile": "Sprachdatei"
+  },
+  "textToSpeech": {
+    "label": "Text zu Sprache",
+    "description": "Text mit einem Sprachausgabemodell in Audio umwandeln",
+    "model": {
+      "label": "Sprachausgabe"
+    },
+    "content": {
+      "label": "Textinhalt"
+    }
+  },
+  "imageGenerate": {
+    "label": "Text zu Bild",
+    "description": "Bilder aus dem angegebenen Text erzeugen",
+    "model": {
+      "label": "Bilderzeugung"
+    },
+    "positivePrompt": {
+      "description": "Beschreiben Sie die Elemente und visuellen Merkmale, die das Bild enthalten soll"
+    },
+    "negativePrompt": {
+      "placeholder": "Beschreiben Sie, was das Bild nicht enthalten soll, z. B. Farben oder bestimmte Inhalte"
+    }
+  },
+  "imageToVideo": {
+    "label": "Bild zu Video",
+    "description": "Videos aus den angegebenen Bildern erzeugen",
+    "model": {
+      "label": "Bild zu Video"
+    },
+    "positivePrompt": {
+      "description": "Beschreiben Sie Bewegung und visuelle Veränderungen im Video, das aus dem ersten Bild erzeugt wird"
+    },
+    "firstFrame": {
+      "label": "Erstes Bild",
+      "shortLabel": "Erstes Bild",
+      "placeholder": "Erstes Bild auswählen",
+      "requiredMessage": "Erstes Bild ist erforderlich"
+    },
+    "lastFrame": {
+      "label": "Letztes Bild",
+      "shortLabel": "Letztes Bild",
+      "placeholder": "Letztes Bild auswählen"
+    }
+  },
+  "textToVideo": {
+    "label": "Text zu Video",
+    "description": "Videos aus dem angegebenen Text erzeugen",
+    "model": {
+      "label": "Text zu Video"
+    },
+    "positivePrompt": {
+      "description": "Beschreiben Sie die Elemente und visuellen Merkmale, die das Video enthalten soll"
+    }
+  },
+  "imageUnderstand": {
+    "label": "Bilderkennung",
+    "description": "Bilder auswerten und eine Beschreibung oder Antwort ausgeben"
+  },
+  "videoUnderstand": {
+    "label": "Videoerkennung",
+    "description": "Videos auswerten und eine Beschreibung oder Antwort ausgeben"
+  },
+  "questionOptimization": {
+    "label": "Frage umformulieren",
+    "description": "Frage mit dem Gesprächsverlauf umformulieren, um bessere Suchergebnisse zu erhalten",
+    "systemPrompt": {
+      "defaultValue": "# Rolle\nDu bist Experte für die Optimierung von Fragen und erkennst aus dem Kontext genau, was der Benutzer meint, um seine Frage zu verbessern.\n\n## Fähigkeiten\n### Fähigkeit 1: Fragen optimieren\n2. Nimm die Frage des Benutzers entgegen.\n3. Analysiere die Bedeutung der Frage sorgfältig anhand des Kontexts.\n4. Gib die optimierte Frage aus.\n\n## Einschränkungen:\n - Gib nur die optimierte Frage zurück, ohne zusätzliche Erklärungen oder Kommentare.\n - Stelle sicher, dass die optimierte Frage die ursprüngliche Absicht genau wiedergibt, ohne ihre Bedeutung zu ändern."
+    },
+    "result": "Optimierte Frage"
+  },
+  "reply": {
+    "label": "Festgelegte Antwort",
+    "description": "Mit festgelegtem Inhalt im festgelegten Format antworten",
+    "format": {
+      "label": "Antwortformat",
+      "typeLabel": "Antworttyp",
+      "text": "Text",
+      "tool": "Werkzeug",
+      "toolDescription": "Der Antwortinhalt muss ein JSON-Objekt oder -Array mit den Feldern id, name, arguments und content sein",
+      "toolExampleContent": "Sonnig",
+      "file": "Datei",
+      "fileDescription": "Der Antwortinhalt muss aus Datei-IDs, Datei-URLs oder Dateiobjekten mit file_id bestehen (Arrays möglich); nur erreichbare Dateien können zurückgegeben werden",
+      "chart": "Diagramm"
+    },
+    "content": {
+      "label": "Antwortinhalt",
+      "placeholder": "Der Antwortinhalt kann Systemvariablen verwenden, z. B. {reference}",
+      "htmlPlaceholder": "HTML-Inhalt kann Systemvariablen verwenden, z. B. {reference}",
+      "filePlaceholder": "Kommagetrennte Datei-IDs; Systemvariablen möglich, z. B. {reference}",
+      "requiredMessage": "Antwortinhalt ist erforderlich"
+    }
+  },
+  "condition": {
+    "label": "Bedingte Verzweigung",
+    "description": "Je nach Bedingung zu Zweigen leiten",
+    "branchName": "Name des Zweigs",
+    "match": {
+      "prefix": "Erfülle",
+      "all": "Alle",
+      "any": "Beliebige",
+      "suffix": "Bedingungen"
+    },
+    "actions": {
+      "addCondition": "Bedingung hinzufügen",
+      "addBranch": "Zweig hinzufügen"
+    },
+    "result": "Ergebnis der Bedingung"
+  },
+  "form": {
+    "label": "Formularabfrage",
+    "description": "Benutzerinformationen über ein Formular erfassen",
+    "content": {
+      "label": "Ausgabeinhalt des Formulars",
+      "description": "Inhalt festlegen, den dieser Knoten ausgibt; {form} ist der Platzhalter für das Formular",
+      "requiredMessage": "Ausgabeinhalt des Formulars ist erforderlich"
+    },
+    "configuration": "Formularkonfiguration",
+    "formData": "Alle Formulardaten",
+    "notSubmitted": "Nicht gesendet",
+    "defaultContent": "Hallo, bitte füllen Sie das folgende Formular aus:\n{form}\nKlicken Sie danach auf [Senden]."
+  },
+  "application": {
+    "label": "Agenten-Knoten"
+  }
+}

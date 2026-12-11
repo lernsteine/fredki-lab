@@ -1,0 +1,72 @@
+{
+  "layout": {
+    "noResults": "Inga resultat",
+    "zoomOut": "Zooma ut",
+    "zoomIn": "Zooma in",
+    "fitView": "Anpassa vy",
+    "collapseAll": "Fäll ihop alla noder",
+    "expandAll": "Fäll ut alla noder",
+    "autoLayout": "Automatisk layout",
+    "layoutFailedMessage": "Automatisk layout misslyckades. Försök igen",
+    "addComponent": "Lägg till komponent",
+    "addNodeHint": "Klicka för att lägga till en nod",
+    "connectNodesHint": "Dra för att koppla noder",
+    "saveTime": "Sparad",
+    "autoSave": "Spara automatiskt",
+    "aiGenerate": "AI-generering",
+    "saveFailed": "Det gick inte att spara",
+    "canvasNotLoaded": "Arbetsflödets arbetsyta har inte laddats",
+    "unsavedExitMessage": "Arbetsflödet har osparade ändringar. Spara innan du lämnar?",
+    "exitDirectly": "Lämna utan att spara",
+    "saveAndExit": "Spara och lämna",
+    "overwriteMessage": "Skriva över det aktuella arbetsflödet med {name}?",
+    "applySuccess": "Tillämpades",
+    "exportFailedMessage": "Det gick inte att exportera arbetsflödet",
+    "importFormatMessage": "Välj en arbetsflödesfil i formatet {format}",
+    "importWorkflow": "Importera arbetsflöde",
+    "exportWorkflow": "Exportera arbetsflöde",
+    "paste": {
+      "invalidJson": "Data är inte giltig JSON",
+      "objectRequired": "Data måste vara ett objekt",
+      "nodesRequired": "Data saknar fältet nodes",
+      "edgesRequired": "Data saknar fältet edges",
+      "nodesArrayRequired": "nodes måste vara en array",
+      "nodeObjectRequired": "nodes[{index}] måste vara ett objekt",
+      "nodeIdRequired": "nodes[{index}] saknar id"
+    },
+    "streamingUnavailableMessage": "Strömmande komplettering stöds inte i det aktuella resursomfånget: {scope}"
+  },
+  "menu": {
+    "basicComponents": "Grundläggande",
+    "aiCapabilities": "AI-funktioner",
+    "businessLogic": "Affärslogik",
+    "dataProcessing": "Databehandling"
+  },
+  "defaultModel": {
+    "label": "Standardmodell",
+    "unconfigured": "Ingen standardmodell konfigurerad",
+    "requiredMessage": "Standardmodell krävs",
+    "selectRequiredMessage": "{label} i standardmodellinställningarna krävs",
+    "sttRequiredMessage": "Modell för tal till text i standardmodellinställningarna krävs",
+    "ttsRequiredMessage": "Modell för text till tal i standardmodellinställningarna krävs",
+    "settingsTitle": "Standardmodellinställningar",
+    "description": "Noder som använder standardmodellen får konfigurationen nedan",
+    "applyToAll": "Tillämpa på alla noder",
+    "applyDescription": "Detta ändrar modellkällan för alla noder till Standardmodell och ersätter deras nuvarande källor Anpassad / Variabelreferens. Var försiktig.",
+    "apply": "Tillämpa",
+    "applySuccess": "Tillämpades!",
+    "unsavedMessage": "Standardmodellinställningarna har osparade ändringar. Spara dem?",
+    "closeDirectly": "Stäng utan att spara"
+  },
+  "publishHistory": {
+    "title": "Publiceringshistorik",
+    "latest": "Senaste version",
+    "publishedOn": "publicerad",
+    "restore": "Återställ den här versionen",
+    "descriptionLabel": "Versionsinformation",
+    "emptyDescription": "Ingen versionsinformation",
+    "publishTitle": "Publicera innehåll",
+    "titleLengthMessage": "Titeln får vara högst {max} tecken",
+    "descriptionLengthMessage": "Versionsinformationen får vara högst {max} tecken"
+  }
+}

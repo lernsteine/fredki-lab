@@ -1,0 +1,73 @@
+{
+  "title": "Agenter",
+  "categories": {
+    "all": "Alla agenter",
+    "shared": "Delade agenter"
+  },
+  "simple": {
+    "label": "Enkel agent",
+    "shortLabel": "Enkel",
+    "createTitle": "Skapa enkel agent",
+    "description": "Bygg snabbt en agent med grundfunktioner via formulärinställningar."
+  },
+  "advanced": {
+    "label": "Avancerad agent",
+    "shortLabel": "Avancerad",
+    "createTitle": "Skapa avancerad agent",
+    "description": "Bygg funktionsrika agenter med komplex logik i en low-code-redigerare med dra och släpp."
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Ange ett agentnamn",
+      "requiredMessage": "Agentens namn krävs"
+    },
+    "description": {
+      "placeholder": "Beskriv agentens användning och syfte, t.ex. en XXX-assistent som svarar på frågor om hur XXX används"
+    }
+  },
+  "template": {
+    "label": "Mall",
+    "blank": "Börja från början",
+    "assistant": {
+      "label": "Assistent för kunskapsfrågor",
+      "description": "Svarar på användarfrågor med information från kunskapen.",
+      "emptyReply": "Tyvärr hittades inget relevant innehåll i kunskapen. Ange fler detaljer.",
+      "workflowDescription": "Hämta relevant kunskapsinnehåll utifrån användarens fråga som referens för AI-modellen",
+      "userPrompt": "Känd information:\n{knowledgeReference}\nFråga:\n{questionReference}"
+    }
+  },
+  "copy": {
+    "title": "Kopiera agent"
+  },
+  "status": {
+    "unpublished": "Opublicerad",
+    "published": "Publicerad",
+    "onPortal": "Listad"
+  },
+  "publishTime": "Publicerad",
+  "actions": {
+    "chat": "Chatt"
+  },
+  "portal": {
+    "add": "Lägg till i portal",
+    "remove": "Ta bort från portal",
+    "addSuccess": "Lades till i portalen",
+    "removeSuccess": "Togs bort från portalen"
+  },
+  "export": {
+    "skills": "Exportera som färdigheter",
+    "agent": "Exportera agent",
+    "baseUrl": {
+      "label": "Ange åtkomst-URL",
+      "description": "Ange URL:en som agenten använder för att nå FredKI, till exempel http://192.168.1.10:8080",
+      "invalidMessage": "Ange en URL som börjar med http:// eller https://"
+    }
+  },
+  "delete": {
+    "title": "Ta bort agent: {name}?",
+    "batchTitle": "Ta bort {count} vald agent? | Ta bort {count} valda agenter?"
+  },
+  "messages": {
+    "missingWorkspace": "Agenten saknar information om arbetsyta"
+  }
+}

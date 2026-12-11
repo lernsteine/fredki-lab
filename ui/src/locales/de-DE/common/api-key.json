@@ -1,0 +1,33 @@
+{
+  "delete": {
+    "title": "API-Schlüssel löschen: {name}?",
+    "description": "Dienste mit diesem API-Schlüssel können danach nicht mehr auf die API zugreifen. Bitte vorsichtig vorgehen."
+  },
+  "editTitle": "API-Schlüssel bearbeiten",
+  "safetyHint": "Bewahren Sie diesen Schlüssel sicher auf und geben Sie ihn nicht weiter.",
+  "gotIt": "Verstanden",
+  "expiration": {
+    "label": "Ablaufzeitpunkt",
+    "placeholder": "Ablaufzeitpunkt auswählen",
+    "requiredMessage": "Ablaufzeitpunkt ist erforderlich",
+    "futureMessage": "Einen Ablaufzeitpunkt in der Zukunft wählen",
+    "never": "Läuft nie ab",
+    "expired": "Abgelaufen",
+    "validDays": "{count} Tag gültig | {count} Tage gültig",
+    "minutes": "Läuft in {count} Minute ab | Läuft in {count} Minuten ab",
+    "hours": "Läuft in {count} Stunde ab | Läuft in {count} Stunden ab",
+    "days": "Läuft in {count} Tag ab | Läuft in {count} Tagen ab"
+  },
+  "cors": {
+    "label": "CORS-Einstellungen",
+    "opened": "Aktiviert",
+    "closed": "Nicht aktiviert",
+    "placeholder": "Erlaubte Ursprünge eingeben. Leer bedeutet keine Einschränkung.\nEin Ursprung pro Zeile, zum Beispiel:"
+  },
+  "chatUser": {
+    "label": "Mein API-Schlüssel",
+    "description": "Jeder Benutzer hat einen API-Schlüssel, der an den aktuellen Chat-Benutzer mit denselben Rechten gebunden ist. Beim Zurücksetzen wird der alte Schlüssel sofort ungültig",
+    "agentChat": "Agenten-Chat",
+    "knowledgeRetrieval": "Wissenssuche"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "licenseMissingOrExpired": "Ingen licens har laddats upp, eller så har licensen gått ut.",
+  "upgrade": "Uppgradera",
+  "returnWorkspace": "Till arbetsyta",
+  "project": "Projekt-URL",
+  "userManual": "Användarhandbok",
+  "forum": "Forumsupport",
+  "about": {
+    "title": "Om",
+    "editions": {
+      "professional": "Professional Edition",
+      "enterprise": "Enterprise Edition",
+      "community": "Community Edition"
+    },
+    "fields": {
+      "corporation": "Auktoriserad",
+      "expiresAt": "Utgångstid",
+      "edition": "Utgåva",
+      "version": "Version",
+      "serialNo": "Serienummer"
+    },
+    "expiration": {
+      "expired": "Utgången",
+      "soon": "Går snart ut",
+      "minutes": "Går ut om {count} minut | Går ut om {count} minuter",
+      "hours": "Går ut om {count} timme | Går ut om {count} timmar",
+      "days": "Går ut om {count} dag | Går ut om {count} dagar"
+    },
+    "updateLicense": "Uppdatera licens",
+    "copyright": "Alla rättigheter förbehållna",
+    "company": "FIT2CLOUD"
+  },
+  "slogan": "AI-agentplattformen för lärplattformar som Moodle",
+  "collapseNavigation": "Dölj navigering"
+}

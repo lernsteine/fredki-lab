@@ -1,0 +1,46 @@
+{
+  "loop": {
+    "label": "Loop",
+    "description": "Upprepa uppgifter med angivet antal och logik",
+    "type": {
+      "label": "Looptyp",
+      "requiredMessage": "Looptyp krävs",
+      "array": "Array-loop",
+      "number": "Räknad loop",
+      "infinite": "Oändlig loop"
+    },
+    "array": "Looparray",
+    "number": "Iterationer",
+    "settings": "Loopinställningar",
+    "details": "Loopdetaljer",
+    "validation": {
+      "breakRequired": "Loopen måste innehålla en Avbryt-nod"
+    }
+  },
+  "loopStart": {
+    "label": "Loopstart",
+    "index": "Index",
+    "item": "Loopelement",
+    "currentItem": "Loopelement",
+    "currentIndex": "Loopindex",
+    "copyParameter": "Kopiera parameter",
+    "variables": {
+      "label": "Loopvariabler",
+      "reservedMessage": "Parametern är reserverad av loopmotorn",
+      "invalidMessage": "Parametrar får endast innehålla engelska bokstäver, siffror och understreck"
+    }
+  },
+  "loopBody": {
+    "label": "Loopkropp"
+  },
+  "loopContinue": {
+    "label": "Fortsätt",
+    "description": "Avsluta aktuell iteration och fortsätt med nästa",
+    "isContinue": "Fortsätt loop"
+  },
+  "loopBreak": {
+    "label": "Avbryt",
+    "description": "Stoppa loopen och lämna loopkroppen",
+    "isBreak": "Lämna loop"
+  }
+}

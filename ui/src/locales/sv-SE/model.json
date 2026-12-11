@@ -1,0 +1,114 @@
+{
+  "title": "Modeller",
+  "categories": {
+    "all": "Alla modeller",
+    "shared": "Delade modeller",
+    "public": "Offentliga modeller",
+    "private": "Privata modeller"
+  },
+  "select": {
+    "placeholder": "Välj en modell"
+  },
+  "ai": {
+    "label": "AI-modell",
+    "placeholder": "Välj en AI-modell",
+    "requiredMessage": "AI-modell krävs"
+  },
+  "provider": {
+    "label": "Leverantör",
+    "placeholder": "Välj en leverantör",
+    "local": "Lokala modeller",
+    "qianfan": "Qianfan",
+    "zhipu": "Zhipu AI",
+    "iflytek": "iFlytek Spark",
+    "volcengine": "Volcengine",
+    "tencentHunyuan": "Tencent Hunyuan",
+    "tencentCloud": "Tencent Cloud",
+    "aliyunBailian": "Alibaba Cloud Bailian"
+  },
+  "fields": {
+    "name": {
+      "label": "Modellnamn",
+      "placeholder": "Ge basmodellen ett namn",
+      "requiredMessage": "Modellnamn krävs",
+      "description": "Anpassat modellnamn i FredKI"
+    },
+    "type": {
+      "label": "Modelltyp",
+      "placeholder": "Välj en modelltyp",
+      "requiredMessage": "Modelltyp krävs"
+    },
+    "baseModel": {
+      "label": "Basmodell",
+      "placeholder": "Klicka på ”Hämta modeller” för att ladda listan, eller ange ett modellnamn och tryck på Enter",
+      "requiredMessage": "Basmodell krävs",
+      "description": "För en modell som inte finns i listan, ange dess namn och tryck på Enter"
+    }
+  },
+  "types": {
+    "llm": {
+      "label": "LLM",
+      "description": "LLM: en språkmodell för AI-konversationer i agenter."
+    },
+    "embedding": {
+      "label": "Inbäddning",
+      "description": "Inbäddning: omvandlar dokument i Kunskap till vektorer."
+    },
+    "reranker": {
+      "label": "Omrankning",
+      "description": "Omrankning: sorterar om segment som hämtats via flera vägar i avancerade agenter."
+    },
+    "stt": {
+      "label": "Tal till text",
+      "description": "Tal till text: omvandlar tal till text när taligenkänning är aktiverad i en agent."
+    },
+    "tts": {
+      "label": "Text till tal",
+      "description": "Text till tal: omvandlar text till tal när röstuppspelning är aktiverad i en agent."
+    },
+    "image": {
+      "label": "Bildigenkänning",
+      "description": "Bildigenkänning: tolkar bilder i avancerade agenter."
+    },
+    "tti": {
+      "label": "Text till bild",
+      "description": "Text till bild: en modell för att skapa bilder i avancerade agenter."
+    },
+    "itv": {
+      "label": "Bild till video",
+      "description": "Bild till video: skapar videor från bilder i avancerade agenter."
+    },
+    "ttv": {
+      "label": "Text till video",
+      "description": "Text till video: skapar videor från text i avancerade agenter."
+    }
+  },
+  "actions": {
+    "add": "Lägg till modell",
+    "parameters": "Modellparametrar",
+    "cancelDownload": "Avbryt nedladdning",
+    "fetchModels": "Hämta modeller"
+  },
+  "states": {
+    "unavailable": "Inte tillgänglig",
+    "downloading": "Laddar ner"
+  },
+  "messages": {
+    "missingOllama": "Modellen {name} finns inte i Ollama",
+    "downloadFailed": "Basmodell {name}: nedladdningen misslyckades",
+    "baseModelsFallback": "Den officiella modellistan kunde inte hämtas. Inbyggda vanliga modeller visas."
+  },
+  "delete": {
+    "title": "Ta bort modell: {name}?",
+    "description": "Modellen är kopplad till {count} resurs och blir otillgänglig när den tas bort. Var försiktig. | Modellen är kopplad till {count} resurser och blir otillgänglig när den tas bort. Var försiktig."
+  },
+  "parameters": {
+    "title": "Modellparametrar",
+    "duplicateField": "Parametern ”{name}” finns redan",
+    "duplicateLabel": "Visningsnamnet ”{name}” finns redan"
+  },
+  "create": {
+    "selectProvider": "Välj leverantör",
+    "advancedSettings": "Avancerade inställningar"
+  }
+}

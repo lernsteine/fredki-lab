@@ -1,0 +1,40 @@
+{
+  "label": "Portal",
+  "title": "Zugriffseinstellungen des Portals",
+  "loginTitle": "Portal-Anmeldung",
+  "name": {
+    "default": "Agentenportal",
+    "placeholder": "Portalnamen eingeben",
+    "requiredMessage": "Portalname ist erforderlich"
+  },
+  "access": {
+    "title": "Zugriffseinstellungen",
+    "web": {
+      "label": "Webzugriff",
+      "description": "Zugriff auf die Portalseite über ihre URL erlauben"
+    },
+    "agentApi": {
+      "label": "Chat-API für Agenten",
+      "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel über die API mit Agenten zu chatten"
+    },
+    "agentMcp": {
+      "label": "MCP-Dienst für Agenten",
+      "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel MCP-Dienste von Agenten aufzurufen"
+    },
+    "knowledgeMcp": {
+      "label": "MCP-Dienst für Wissensdatenbanken",
+      "description": "Chat-Benutzern erlauben, mit ihrem API-Schlüssel MCP-Dienste für die Wissenssuche aufzurufen"
+    }
+  },
+  "cors": {
+    "title": "CORS-Einstellungen",
+    "placeholder": "Erlaubte Ursprünge eingeben. Wenn aktiviert und leer, sind alle Ursprünge erlaubt.\nEin Ursprung pro Zeile, zum Beispiel:\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+  },
+  "selectApplicationTitle": "Agent auswählen",
+  "noMatchingApplications": "Keine passenden Agenten",
+  "noAvailableApplications": "Keine Agenten verfügbar",
+  "noDescription": "Noch keine Beschreibung",
+  "clearConversations": "Chats löschen",
+  "clearAllDescription": "Der Chat-Verlauf aller Agenten wird gelöscht. Dies kann nicht rückgängig gemacht werden.",
+  "clearApplicationTitle": "Gesamten Chat-Verlauf dieses Agenten löschen?"
+}

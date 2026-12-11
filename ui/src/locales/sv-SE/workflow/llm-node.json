@@ -1,0 +1,63 @@
+{
+  "llm": {
+    "description": "Generera innehåll eller verktygsanrop i ett enda modellanrop",
+    "context": {
+      "label": "Sammanhang",
+      "description": "När aktiverat ingår den valda variabeln som sammanhang för anropet. När inaktiverat svarar modellen endast på aktuell indata.",
+      "placeholder": "Välj en sammanhangsvariabel",
+      "requiredMessage": "Sammanhangsvariabel krävs"
+    },
+    "tools": {
+      "label": "Verktygsdefinitioner",
+      "description": "Definiera verktyg i formatet OpenAI Function Calling. Modellen använder definitionerna för att avgöra vilka verktyg som ska anropas; verktygen körs inte här. Begäranden (verktygsnamn och argument) returneras i tool_calls.",
+      "placeholder": "Välj en verktygsvariabel",
+      "addTitle": "Lägg till verktyg",
+      "editTitle": "Redigera verktyg"
+    },
+    "toolName": {
+      "label": "Verktygsnamn",
+      "placeholder": "Ange ett verktygsnamn",
+      "requiredMessage": "Verktygsnamn krävs",
+      "duplicateMessage": "Verktygsnamnet finns redan",
+      "missingMessage": "Inget verktygsnamn hittades"
+    },
+    "toolDescription": {
+      "label": "Verktygsbeskrivning",
+      "placeholder": "Ange en verktygsbeskrivning",
+      "requiredMessage": "Verktygsbeskrivning krävs"
+    },
+    "toolParameters": {
+      "label": "Verktygsparametrar",
+      "addTitle": "Lägg till verktygsparameter",
+      "editTitle": "Redigera verktygsparameter",
+      "empty": "Inga parametrar",
+      "nameRequiredMessage": "Parameternamn krävs",
+      "nameLengthMessage": "Parameternamn får vara högst {max} tecken",
+      "typeMessage": "Datatypen för parametern {name} stöds inte",
+      "descriptionMessage": "Beskrivningen av parametern {name} måste vara text med högst {max} tecken"
+    },
+    "dataType": {
+      "placeholder": "Välj en datatyp",
+      "requiredMessage": "Datatyp krävs"
+    },
+    "jsonParse": {
+      "label": "JSON-tolkning",
+      "placeholder": "Ange JSON-text att tolka",
+      "invalidMessage": "Det gick inte att tolka JSON. Kontrollera formatet",
+      "action": "Tolka"
+    },
+    "toolImport": {
+      "title": "Importera verktyg",
+      "placeholder": "Klistra in JSON i OpenAI:s verktygsformat, till exempel:",
+      "invalidMessage": "Inga giltiga verktygsdefinitioner hittades",
+      "weatherDescription": "Hämta vädret",
+      "cityDescription": "Stad"
+    },
+    "reasoningKey": "Nyckel för resonemang",
+    "refusal": "Avvisningsinnehåll",
+    "isRefusal": "Avvisad",
+    "usage": "Tokenförbrukning",
+    "toolCalls": "Verktygsanrop",
+    "finishReason": "Avslutsorsak"
+  }
+}

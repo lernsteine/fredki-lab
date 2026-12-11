@@ -1,0 +1,44 @@
+{
+  "chatUserTitle": "Behörighet för chattanvändare",
+  "byGroup": "Per användargrupp",
+  "byUser": "Per användare",
+  "autoAuthorization": "Automatisk behörighet",
+  "authorized": "Auktoriserad",
+  "authorize": "Ge behörighet",
+  "resource": {
+    "title": "Resursbehörighet",
+    "permissionTitle": "Konfiguration av resursbehörigheter",
+    "scope": {
+      "label": "Resursomfång",
+      "current": "Endast aktuell resurs",
+      "includeChildren": "Inkludera alla underresurser"
+    }
+  },
+  "permission": {
+    "label": "Behörigheter",
+    "operationLabel": "Åtgärdsbehörigheter",
+    "configure": "Konfigurera behörigheter",
+    "notAuthorized": {
+      "label": "Ingen åtkomst"
+    },
+    "view": {
+      "label": "Visa",
+      "description": "Endast visa och använda resursen"
+    },
+    "manage": {
+      "label": "Hantera",
+      "description": "Redigera och ta bort resursen"
+    },
+    "role": {
+      "label": "Per användarroll",
+      "description": "Ge åtkomst till resursen utifrån användarens rollbehörigheter"
+    }
+  },
+  "workspace": {
+    "title": "Ge arbetsytor behörighet",
+    "description": "Arbetsytor med behörighet kan använda resursen.",
+    "select": "Välj arbetsytor",
+    "whiteList": "Vitlista",
+    "blackList": "Svartlista"
+  }
+}

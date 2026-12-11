@@ -1,0 +1,19 @@
+{
+  "title": "Arbeitsbereich",
+  "all": "Alle Arbeitsbereiche",
+  "default": "Standard-Arbeitsbereich",
+  "createTitle": "Arbeitsbereich erstellen",
+  "renameTitle": "Arbeitsbereich umbenennen",
+  "name": {
+    "label": "Name des Arbeitsbereichs",
+    "placeholder": "Namen des Arbeitsbereichs eingeben",
+    "requiredMessage": "Name des Arbeitsbereichs ist erforderlich"
+  },
+  "delete": {
+    "title": "Arbeitsbereich löschen: {name}?",
+    "description": "Nach dem Löschen werden alle Mitglieder aus diesem Arbeitsbereich entfernt. Bitte vorsichtig vorgehen.",
+    "batchRemoveTitle": "Die mit den ausgewählten Einträgen verknüpften Mitglieder entfernen?",
+    "batchRemoveDescription": "Betroffene Mitglieder: {memberCount}, Einträge gesamt: {recordCount}.",
+    "partialRemoveMessage": "{successCount} Mitglied erfolgreich entfernt; fehlgeschlagen: {failedCount} | {successCount} Mitglieder erfolgreich entfernt; fehlgeschlagen: {failedCount}"
+  }
+}

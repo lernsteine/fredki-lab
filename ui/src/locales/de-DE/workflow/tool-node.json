@@ -1,0 +1,36 @@
+{
+  "toolStart": {
+    "outputLabel": "Parameterausgabe"
+  },
+  "mcp": {
+    "label": "MCP-Aufruf",
+    "description": "Werkzeuge auf MCP-Servern aufrufen",
+    "serverConfig": {
+      "label": "MCP-Serverkonfiguration",
+      "requiredMessage": "MCP-Serverkonfiguration ist erforderlich"
+    },
+    "reference": {
+      "requiredMessage": "Referenziertes MCP-Werkzeug ist erforderlich"
+    },
+    "tools": {
+      "loadSuccess": "Werkzeuge erfolgreich abgerufen",
+      "loadFailed": "Werkzeuge konnten nicht abgerufen werden. Bitte MCP-Serverkonfiguration prüfen."
+    },
+    "parameters": {
+      "label": "Werkzeugparameter"
+    },
+    "variables": {
+      "title": "Variablen setzen"
+    }
+  },
+  "customTool": {
+    "label": "Eigenes Werkzeug",
+    "description": "Daten mit eigenen Skripten verarbeiten"
+  },
+  "tool": {
+    "label": "Werkzeug-Knoten"
+  },
+  "toolWorkflow": {
+    "label": "Workflow-Werkzeug"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "overview": {
+    "webAccess": "Webzugriff",
+    "backendApi": "Zugriff über Backend-API",
+    "link": "Link",
+    "resetTitle": "Öffentlichen Zugriffslink neu erzeugen?",
+    "resetDescription": "Der alte Link wird ungültig, und in fremde Websites eingebettete Skripte müssen ebenfalls angepasst werden. Bitte vorsichtig vorgehen!",
+    "refreshSuccess": "Erfolgreich aktualisiert",
+    "embed": {
+      "title": "Einbetten",
+      "fullscreen": "Vollbildmodus",
+      "floating": "Schwebender Modus",
+      "mobile": "Mobilmodus",
+      "copyHint": "Kopieren Sie den untenstehenden Code zum Einbetten"
+    },
+    "accessRestriction": {
+      "title": "Zugriffsbeschränkungen",
+      "questionLimit": "Fragelimit pro Client",
+      "perDay": "Mal/Tag",
+      "authentication": "Authentifizierung",
+      "authenticationHint": "Wenn aktiviert, können sich nur berechtigte Chat-Benutzer bei diesem Agenten anmelden.",
+      "whitelist": "Erlaubte Einbettungs-Ursprünge",
+      "whitelistPlaceholder": "Erlaubte Ursprünge für die Einbettung eingeben, einen pro Zeile, z. B.:"
+    },
+    "display": {
+      "title": "Anzeigeeinstellungen",
+      "themeColor": "Eigene Designfarbe",
+      "headerFontColor": "Schriftfarbe des Titels",
+      "background": "Chat-Hintergrund",
+      "aiAvatar": "Avatar der KI-Antwort",
+      "userAvatar": "Avatar des Fragenden",
+      "floatingIcon": "Symbol des schwebenden Einstiegs",
+      "show": "Anzeigen",
+      "imageHint": "Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+      "backgroundHint": "Unterstützt JPG, PNG, GIF bis {size} MB",
+      "iconPosition": "Standardposition des Symbols",
+      "draggable": "Position verschiebbar",
+      "left": "L",
+      "right": "R",
+      "top": "O",
+      "bottom": "U",
+      "showSource": "Wissensquellen anzeigen",
+      "showExecution": "Ausführungsdetails anzeigen",
+      "showHistory": "Verlauf anzeigen",
+      "allowShare": "Teilen von Chat-Einträgen erlauben",
+      "disclaimer": "Haftungsausschluss",
+      "disclaimerPlaceholder": "Haftungshinweis eingeben",
+      "defaultDisclaimer": "„Der obige Inhalt wurde von KI erzeugt und dient nur zur Orientierung“"
+    }
+  }
+}

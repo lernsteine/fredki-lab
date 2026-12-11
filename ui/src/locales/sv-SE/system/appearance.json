@@ -1,0 +1,37 @@
+{
+  "title": "Utseende",
+  "customColor": "Egen färg",
+  "colors": {
+    "default": "Standard",
+    "orange": "Livfull orange",
+    "green": "Turkosgrön",
+    "purple": "Mystisk lila",
+    "red": "Rougeröd"
+  },
+  "loginSettings": "Plattformens inloggning",
+  "website": "Webbplats",
+  "login": "Logga in",
+  "websiteLogoHint": "Logotyp i webbläsarfliken. Rekommenderad storlek: {dimensions}. Stöder JPG, PNG, GIF upp till {size} MB",
+  "loginLogoHint": "Logotyp till vänster på inloggningssidan. Rekommenderad storlek: {dimensions}. Stöder JPG, PNG, GIF upp till {size} MB",
+  "loginBackground": "Inloggningsbakgrund",
+  "loginBackgroundHint": "Bakgrund till vänster. Rekommenderad vektorstorlek: {vector}, bitmappsstorlek: {bitmap}. Stöder JPG, PNG, GIF upp till {size} MB",
+  "name": {
+    "label": "Webbplatsens namn",
+    "placeholder": "Ange webbplatsens namn",
+    "requiredMessage": "Webbplatsens namn krävs"
+  },
+  "slogan": {
+    "label": "Välkomstmeddelande",
+    "placeholder": "Ange webbplatsens välkomstmeddelande",
+    "requiredMessage": "Webbplatsens välkomstmeddelande krävs"
+  },
+  "loginPreviewHint": "Förhandsvisningen visar FredKI:s standardinloggningssida och kan anpassas",
+  "platformSettings": "Plattformsinställningar",
+  "userManualPlaceholder": "Ange URL till användarhandboken",
+  "forumPlaceholder": "Ange URL till forumsupport",
+  "projectPlaceholder": "Ange projektets URL",
+  "platformPreviewHint": "Förhandsvisningen visar FredKI:s standardgränssnitt och kan anpassas",
+  "abandonChanges": "Ignorera ändringar",
+  "saveAndApply": "Spara och tillämpa",
+  "imageFormatMessage": "Endast JPG-, PNG- eller GIF-bilder stöds"
+}

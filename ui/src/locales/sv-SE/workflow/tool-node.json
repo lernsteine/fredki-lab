@@ -1,0 +1,36 @@
+{
+  "toolStart": {
+    "outputLabel": "Parameterutdata"
+  },
+  "mcp": {
+    "label": "MCP-anrop",
+    "description": "Anropa verktyg på MCP-servrar",
+    "serverConfig": {
+      "label": "MCP-serverkonfiguration",
+      "requiredMessage": "MCP-serverkonfiguration krävs"
+    },
+    "reference": {
+      "requiredMessage": "Refererat MCP-verktyg krävs"
+    },
+    "tools": {
+      "loadSuccess": "Verktygen hämtades",
+      "loadFailed": "Det gick inte att hämta verktyg. Kontrollera MCP-serverkonfigurationen."
+    },
+    "parameters": {
+      "label": "Verktygsparametrar"
+    },
+    "variables": {
+      "title": "Ange variabler"
+    }
+  },
+  "customTool": {
+    "label": "Eget verktyg",
+    "description": "Bearbeta data med egna skript"
+  },
+  "tool": {
+    "label": "Verktygsnod"
+  },
+  "toolWorkflow": {
+    "label": "Arbetsflödesverktyg"
+  }
+}

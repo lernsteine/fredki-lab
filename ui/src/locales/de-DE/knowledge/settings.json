@@ -1,0 +1,81 @@
+{
+  "baseSettings": {
+    "title": "Grundeinstellungen",
+    "type": {
+      "label": "Art der Wissensdatenbank"
+    },
+    "otherSettings": "Weitere Einstellungen",
+    "authentication": {
+      "description": "Wenn aktiviert, können nur berechtigte Chat-Benutzer diese Wissensdatenbank durchsuchen."
+    },
+    "fileCountLimit": {
+      "label": "Max. Dateien pro Upload"
+    },
+    "fileSizeLimit": {
+      "label": "Maximale Größe pro hochgeladenem Dokument",
+      "description": "Legen Sie dieses Limit passend zur Serverleistung fest, um Abstürze zu vermeiden."
+    },
+    "embeddingModel": {
+      "changeConfirm": "Nach einem Wechsel des Embedding-Modells müssen die Embeddings dieser Wissensdatenbank neu erzeugt werden. Trotzdem speichern?"
+    }
+  },
+  "documentStrategy": {
+    "title": "Verarbeitung",
+    "syncHint": "Beim Synchronisieren neu gefundene URLs werden mit dieser Strategie verarbeitet. Änderungen gelten ab der nächsten Synchronisierung.",
+    "splitRules": "Abschnittsaufteilung",
+    "smart": {
+      "label": "Intelligente Aufteilung (empfohlen)",
+      "description": "Verwenden Sie die intelligente Aufteilung, wenn Sie unsicher sind, welche Regeln passen."
+    },
+    "advanced": {
+      "label": "Erweiterte Aufteilung",
+      "description": "Trennzeichen, Abschnittslänge und Bereinigungsregeln passend zum Dokumentformat wählen."
+    },
+    "delimiter": {
+      "label": "Abschnitts-Trennzeichen",
+      "placeholder": "Abschnitts-Trennzeichen auswählen",
+      "description": "Das Dokument wird rekursiv in der gewählten Reihenfolge der Trennzeichen geteilt. Abschnitte, die länger als die eingestellte Länge sind, werden gekürzt."
+    },
+    "splitPatterns": {
+      "space": "Leerzeichen",
+      "semicolon": "Semikolon",
+      "comma": "Komma",
+      "period": "Punkt",
+      "lineBreak": "Zeilenumbruch",
+      "blankLine": "Leerzeile"
+    },
+    "paragraphLength": "Abschnittslänge",
+    "childChunkLength": {
+      "label": "Länge der Teilabschnitte",
+      "description": "Die Vektorsuche nutzt diese kleineren Teile. Passt ein Teil, wird der ganze Abschnitt angezeigt."
+    },
+    "autoClean": {
+      "label": "Automatische Bereinigung",
+      "description": "(Überflüssige Zeichen, Leerzeichen, Leerzeilen und Tabulatoren entfernen)"
+    },
+    "imageProcessing": "Bildverarbeitung",
+    "visualEnhancement": {
+      "label": "Visuelle Anreicherung",
+      "description": "Bilder im Dokument an das gewählte Modell oder Werkzeug senden und dessen Ausgabe als Bildbeschreibung speichern."
+    },
+    "enhancementMethod": {
+      "label": "Art der Anreicherung",
+      "model": "Ein Modell verwenden",
+      "tool": "Ein Werkzeug verwenden"
+    },
+    "visionModel": {
+      "placeholder": "Bilderkennungsmodell auswählen",
+      "requiredMessage": "Bilderkennungsmodell ist erforderlich"
+    },
+    "enhancementTool": {
+      "label": "Werkzeug zur Anreicherung",
+      "placeholder": "Werkzeug zur Anreicherung auswählen",
+      "requiredMessage": "Werkzeug zur Anreicherung ist erforderlich"
+    },
+    "indexEnhancement": "Index-Anreicherung",
+    "titleAsQuestion": {
+      "label": "Abschnittstitel als Fragen indexieren",
+      "description": "Den Titel jedes Abschnitts automatisch als verwandte Frage hinzufügen."
+    }
+  }
+}

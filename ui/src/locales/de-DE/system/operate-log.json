@@ -1,0 +1,13 @@
+{
+  "title": "Vorgangsprotokolle",
+  "menu": "Vorgangsmenü",
+  "operationDetails": "Vorgangsdetails",
+  "operator": "Ausgeführt von",
+  "operationTime": "Zeitpunkt des Vorgangs",
+  "apiDetails": "API-Details",
+  "cleanStrategy": {
+    "title": "Bereinigungsregel",
+    "recordsPrefix": "Chat-Einträge löschen, die älter sind als",
+    "recordsSuffix": "Tag | Tage"
+  }
+}

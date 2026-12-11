@@ -1,0 +1,94 @@
+{
+  "searchKnowledge": {
+    "label": "Kunskapssökning",
+    "description": "Hämta relevanta segment från kunskapsbaser",
+    "image": {
+      "label": "Sök bilder",
+      "placeholder": "Välj bilder att söka"
+    },
+    "segmentList": "Lista över hämtade segment",
+    "directAnswerSegments": "Segment för direkta svar",
+    "result": "Sökresultat",
+    "directAnswerContent": "Segmentinnehåll för direkta svar"
+  },
+  "searchDocument": {
+    "label": "Dokumentsökning med etiketter",
+    "description": "Filtrera dokument efter etiketter",
+    "searchMode": {
+      "label": "Sökinställningar",
+      "auto": "Automatisk",
+      "autoDescription": "Matcha dokumentetiketter automatiskt utifrån sökfrågan",
+      "manual": "Manuell",
+      "manualDescription": "Ange etikettfilter manuellt"
+    },
+    "value": {
+      "placeholder": "Värde eller variabel"
+    }
+  },
+  "documentExtract": {
+    "label": "Extrahering av dokumentinnehåll",
+    "description": "Tolka dokument till strukturerat innehåll",
+    "content": "Dokumentinnehåll"
+  },
+  "reranker": {
+    "label": "Omrankning från flera källor",
+    "description": "Omranka sökresultat från flera kunskapsbaser",
+    "content": {
+      "label": "Innehåll att omranka",
+      "placeholder": "Välj innehåll att omranka",
+      "requiredMessage": "Innehåll att omranka krävs"
+    },
+    "score": {
+      "label": "Poäng högre än",
+      "description": "Ju högre poäng, desto starkare relevans."
+    },
+    "resultList": "Lista över omrankade resultat",
+    "result": "Omrankade resultat",
+    "directAnswerSegments": "Segment för direkta svar",
+    "maxReferenceCharacters": "Max antal referenstecken"
+  },
+  "documentSplit": {
+    "label": "Dokumentsegmentering",
+    "description": "Dela indata från dokument i en lista med segment enligt segmenteringsstrategin",
+    "strategy": {
+      "label": "Segmenteringsstrategi",
+      "placeholder": "Välj en segmenteringsstrategi",
+      "requiredMessage": "Segmenteringsstrategi krävs"
+    },
+    "childChunkLength": {
+      "label": "Längd på delsegment",
+      "description": "Balansera sökprecision och träffsäkerhet",
+      "tooShortHint": "Undvik för korta segment: färre än 50 tecken kan splittra innebörden och ge för lite sammanhang för frågan",
+      "tooLongHint": "Undvik för långa segment: fler än 500 tecken kan ge överflödig information, sänka sökprecisionen och kräva mer lagring och beräkning"
+    },
+    "titleAsQuestion": "Använd segmentets rubrik som relaterad fråga för segmentet",
+    "documentNameAsQuestion": "Använd dokumentnamnet som relaterad fråga för segmentet",
+    "segmentList": "Segmentlista"
+  },
+  "localFile": {
+    "label": "Lokala filer",
+    "description": "Ladda upp lokala dokument och skriv ut en dokumentlista. Använd noden Extrahering av dokumentinnehåll för att tolka innehållet",
+    "format": {
+      "label": "Filformat",
+      "placeholder": "Välj filformat",
+      "requiredMessage": "Val av filformat krävs"
+    },
+    "fileCount": {
+      "label": "Max antal filer per uppladdning"
+    },
+    "fileSize": {
+      "label": "Maxstorlek per fil"
+    },
+    "fileList": "Fillista"
+  },
+  "webSource": {
+    "label": "Webbplats",
+    "description": "Hämta webbdata från en rot-URL och skriv ut dokument med innehåll, ett dokument per URL",
+    "noConfiguration": "Inga konfigurationsalternativ"
+  },
+  "knowledgeWrite": {
+    "label": "Skriv till kunskap",
+    "description": "Skriv indatasegmenten till den aktuella kunskapen och skapa inbäddningar",
+    "content": "Skrivet innehåll"
+  }
+}

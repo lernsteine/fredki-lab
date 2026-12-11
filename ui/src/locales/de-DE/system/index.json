@@ -1,0 +1,21 @@
+{
+  "title": "Systemverwaltung",
+  "menu": {
+    "identity": "Identität und Zugriff",
+    "resourceManagement": "Ressourcenverwaltung",
+    "sharedResources": "Geteilte Ressourcen",
+    "chatManagement": "Chat-Verwaltung",
+    "chatUserGroup": "Chat-Benutzergruppen",
+    "chatUserAuthentication": "Authentifizierung der Chat-Benutzer",
+    "settings": "Systemeinstellungen",
+    "userAuthentication": "Benutzerauthentifizierung"
+  },
+  "member": {
+    "label": "Mitglieder",
+    "placeholder": "Mitglieder auswählen",
+    "requiredMessage": "Mindestens ein Mitglied ist erforderlich",
+    "add": "Mitglieder hinzufügen",
+    "removeTitle": "Mitglied entfernen: {name}?",
+    "batchRemoveTitle": "{count} ausgewähltes Mitglied entfernen? | {count} ausgewählte Mitglieder entfernen?"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "records": {
+    "title": "Körningshistorik",
+    "view": "Visa körningshistorik",
+    "resourceType": "Resurstyp",
+    "executionTime": "Körtid",
+    "initiator": "Initierad av",
+    "triggerSource": "Utlösningskälla"
+  },
+  "details": {
+    "title": "Körningsdetaljer",
+    "empty": "Inga körningsdetaljer",
+    "input": "Indata",
+    "output": "Utdata",
+    "inputParams": "Indataparametrar",
+    "outputParams": "Utdataparametrar",
+    "retrievalContent": "Sökinnehåll",
+    "currentChat": "Aktuell chatt",
+    "history": "Historik",
+    "answer": "Svar",
+    "errorMessage": "Felmeddelande",
+    "errorLog": "Fellogg"
+  },
+  "result": {
+    "title": "Körningsresultat",
+    "success": "Körningen lyckades",
+    "failure": "Körningen misslyckades"
+  },
+  "cancel": {
+    "label": "Avbryt körning",
+    "title": "Avbryt den aktuella körningen?"
+  }
+}

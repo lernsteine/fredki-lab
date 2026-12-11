@@ -1,0 +1,24 @@
+{
+  "title": "E-Mail-Einstellungen",
+  "account": {
+    "label": "SMTP-Konto",
+    "placeholder": "SMTP-Konto eingeben",
+    "requiredMessage": "SMTP-Konto ist erforderlich"
+  },
+  "senderEmail": {
+    "label": "Absender-E-Mail",
+    "placeholder": "Absender-E-Mail-Adresse eingeben",
+    "requiredMessage": "Absender-E-Mail-Adresse ist erforderlich"
+  },
+  "password": {
+    "placeholder": "Absender-Passwort eingeben"
+  },
+  "ssl": {
+    "label": "SSL aktivieren",
+    "description": "SSL wird meist benötigt, wenn der SMTP-Port 465 ist"
+  },
+  "tls": {
+    "label": "TLS aktivieren",
+    "description": "TLS wird meist benötigt, wenn der SMTP-Port 587 ist"
+  }
+}

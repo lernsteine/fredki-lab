@@ -1,0 +1,134 @@
+{
+  "newChat": "Neuer Chat",
+  "defaultConversationTitle": "Neuer Chat",
+  "defaultAssistantName": "KI-Assistent",
+  "conversationTitle": "Titel der Unterhaltung",
+  "roles": {
+    "user": "Benutzer",
+    "assistant": "Assistent"
+  },
+  "actions": {
+    "expandSidebar": "Seitenleiste ausklappen",
+    "collapseSidebar": "Seitenleiste einklappen",
+    "expandSettings": "Einstellungen ausklappen",
+    "collapseSettings": "Einstellungen einklappen",
+    "moreSettings": "Weitere Einstellungen",
+    "maximize": "Maximieren",
+    "restore": "Wiederherstellen",
+    "closeDebug": "Debuggen schließen"
+  },
+  "history": {
+    "label": "Chat-Verlauf",
+    "empty": "Noch kein Verlauf",
+    "noMatches": "Keine passenden Chats",
+    "viewMore": "Mehr anzeigen",
+    "clearTitle": "Gesamten Chat-Verlauf löschen?",
+    "clearDescription": "Dies kann nicht rückgängig gemacht werden."
+  },
+  "delete": {
+    "title": "Unterhaltung löschen: {name}?",
+    "description": "Dies kann nicht rückgängig gemacht werden."
+  },
+  "message": {
+    "inputPlaceholder": "Nachricht eingeben …",
+    "missingApiParameters": "Für jeden URL-Parameter ist ein Wert erforderlich: {fields}",
+    "replying": "Antwortet …",
+    "executingNode": "{name} wird ausgeführt …",
+    "thinking": "Denkt nach",
+    "thinkingCompleted": "Nachdenken abgeschlossen",
+    "toolsCalled": "{count} Werkzeug aufgerufen | {count} Werkzeuge aufgerufen",
+    "failedToolCount": "{count} fehlgeschlagen",
+    "fileStatusOnly": "Nur der Dateistatus hat sich geändert, kein Code-Inhalt.",
+    "lineCount": "{count} Zeile | {count} Zeilen",
+    "formSubmitted": "Gesendet",
+    "legacyFormSubmitUnsupported": "Ältere Formulare können noch nicht gesendet werden",
+    "errorOccurred": "Ein Fehler ist aufgetreten",
+    "noConversationRecords": "Keine Chat-Einträge"
+  },
+  "upload": {
+    "dropHint": "Dateien zum Hochladen in das Eingabefeld ziehen",
+    "limits": "Bis zu {count} Datei hochladen, max. {size} MB pro Datei | Bis zu {count} Dateien hochladen, max. {size} MB pro Datei",
+    "formatsHint": "Dateitypen: {formats}",
+    "countLimitMessage": "Bis zu {count} Datei gleichzeitig hochladen | Bis zu {count} Dateien gleichzeitig hochladen",
+    "unsupportedTypeMessage": "Dieser Dateityp kann nicht hochgeladen werden",
+    "sizeLimitMessage": "Jede Datei darf höchstens {size} MB groß sein"
+  },
+  "urlUpload": {
+    "label": "URL-Adresse",
+    "placeholder": "URL-Adressen eingeben, eine pro Zeile",
+    "invalidAddressMessage": "Gültige HTTP- oder HTTPS-Adressen eingeben",
+    "invalidResponseMessage": "Ungültige URL-Adresse",
+    "typeMismatchMessage": "Der Dateityp passt nicht zum ausgewählten Typ",
+    "readFailedMessage": "Die Datei konnte nicht von der URL gelesen werden",
+    "localUpload": "Lokal hochladen"
+  },
+  "voice": {
+    "recordingUnavailableMessage": "Aufnahme nicht möglich: {reason}",
+    "recordingFailedMessage": "Aufnahme fehlgeschlagen: {reason}",
+    "transcribing": "Wird transkribiert …",
+    "emptyTranscriptMessage": "Keine Sprache erkannt",
+    "readContent": "Vorlesen",
+    "pauseReading": "Vorlesen pausieren",
+    "resumeReading": "Vorlesen fortsetzen",
+    "synthesisFailedMessage": "Sprachausgabe fehlgeschlagen",
+    "playbackFailedMessage": "Audiowiedergabe fehlgeschlagen"
+  },
+  "feedback": {
+    "positive": "Gefällt mir",
+    "cancelPositive": "„Gefällt mir“ entfernen",
+    "negative": "Gefällt mir nicht",
+    "cancelNegative": "„Gefällt mir nicht“ entfernen",
+    "positiveTitle": "Was hat Ihnen gefallen?",
+    "negativeTitle": "Sagen Sie uns, warum Sie unzufrieden waren",
+    "reasons": {
+      "accurate": "Inhalt korrekt",
+      "complete": "Inhalt vollständig",
+      "inaccurate": "Inhalt ungenau",
+      "incomplete": "Inhalt unvollständig"
+    },
+    "placeholder": "Erzählen Sie uns mehr über Ihre Erfahrung",
+    "cancelledMessage": "Feedback zurückgenommen",
+    "thanksMessage": "Vielen Dank für Ihr Feedback"
+  },
+  "knowledgeSource": {
+    "label": "Wissensquellen",
+    "empty": "Keine Wissensquellen",
+    "documentMissingMessage": "Das Originaldokument existiert nicht",
+    "noDownloadPermissionMessage": "Keine Berechtigung zum Herunterladen",
+    "loading": "PDF wird geladen …",
+    "loadFailedMessage": "PDF konnte nicht geladen werden",
+    "renderFailedMessage": "PDF-Darstellung fehlgeschlagen"
+  },
+  "filePreview": {
+    "loading": "Datei wird geladen …",
+    "loadFailedMessage": "Datei konnte nicht geladen werden",
+    "truncatedMessage": "Es werden nur die ersten {rows} Zeilen und {columns} Spalten angezeigt. Laden Sie die Datei herunter, um alles zu sehen."
+  },
+  "share": {
+    "label": "Teilen",
+    "title": "Geteilter Chat",
+    "copy": "Link kopieren",
+    "copiedMessage": "Freigabelink kopiert",
+    "loadFailedMessage": "Geteilter Inhalt konnte nicht geladen werden",
+    "empty": "Keine Unterhaltungen zum Teilen"
+  },
+  "export": {
+    "fileName": "Chat-Verlauf",
+    "attachment": "Anhang",
+    "image": "Bild exportieren",
+    "previewTitle": "Exportvorschau",
+    "previewFailedMessage": "Exportvorschau fehlgeschlagen. Warten Sie, bis der Inhalt geladen ist, und versuchen Sie es erneut",
+    "failedMessage": "Export fehlgeschlagen. Bitte später erneut versuchen"
+  },
+  "improve": {
+    "title": "Inhalt korrigieren",
+    "markTitle": "Anmerkungen anzeigen",
+    "relatedQuestion": {
+      "label": "Verwandte Frage",
+      "placeholder": "Verwandte Frage eingeben",
+      "requiredMessage": "Verwandte Frage ist erforderlich",
+      "lengthMessage": "Die verwandte Frage darf höchstens {max} Zeichen lang sein"
+    },
+    "titlePlaceholder": "Geben Sie diesem Inhalt einen Titel, damit er leichter zu verwalten und zu finden ist"
+  }
+}

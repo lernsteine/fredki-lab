@@ -1,0 +1,15 @@
+{
+  "termbase": {
+    "title": "Terminologi",
+    "description": "Behåll fackuttryck intakta för att förbättra fulltextsökningens precision och träffsäkerhet.",
+    "content": {
+      "label": "Term",
+      "placeholder": "Ange ett begrepp",
+      "batchPlaceholder": "Ange fackuttryck eller eget ordförråd som ska bevaras, ett per rad"
+    },
+    "actions": {
+      "create": "Skapa begrepp",
+      "quickCreate": "Snabbskapa begrepp"
+    }
+  }
+}

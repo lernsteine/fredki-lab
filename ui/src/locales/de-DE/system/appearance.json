@@ -1,0 +1,37 @@
+{
+  "title": "Darstellung",
+  "customColor": "Eigene Farbe",
+  "colors": {
+    "default": "Standard",
+    "orange": "Kräftiges Orange",
+    "green": "Türkisgrün",
+    "purple": "Mystisches Lila",
+    "red": "Rouge-Rot"
+  },
+  "loginSettings": "Anmeldeseite der Plattform",
+  "website": "Website",
+  "login": "Anmelden",
+  "websiteLogoHint": "Logo im Browser-Tab. Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+  "loginLogoHint": "Logo links auf der Anmeldeseite. Empfohlene Größe: {dimensions}. Unterstützt JPG, PNG, GIF bis {size} MB",
+  "loginBackground": "Hintergrund der Anmeldeseite",
+  "loginBackgroundHint": "Hintergrund links. Empfohlene Größe als Vektor: {vector}, als Bitmap: {bitmap}. Unterstützt JPG, PNG, GIF bis {size} MB",
+  "name": {
+    "label": "Name der Website",
+    "placeholder": "Namen der Website eingeben",
+    "requiredMessage": "Name der Website ist erforderlich"
+  },
+  "slogan": {
+    "label": "Begrüßungstext",
+    "placeholder": "Begrüßungstext der Website eingeben",
+    "requiredMessage": "Begrüßungstext der Website ist erforderlich"
+  },
+  "loginPreviewHint": "Die Vorschau zeigt die Standard-Anmeldeseite von FredKI und kann angepasst werden",
+  "platformSettings": "Plattformeinstellungen",
+  "userManualPlaceholder": "URL des Benutzerhandbuchs eingeben",
+  "forumPlaceholder": "URL des Forum-Supports eingeben",
+  "projectPlaceholder": "Projekt-URL eingeben",
+  "platformPreviewHint": "Die Vorschau zeigt die Standardoberfläche von FredKI und kann angepasst werden",
+  "abandonChanges": "Änderungen verwerfen",
+  "saveAndApply": "Speichern und anwenden",
+  "imageFormatMessage": "Es werden nur JPG-, PNG- oder GIF-Bilder unterstützt"
+}

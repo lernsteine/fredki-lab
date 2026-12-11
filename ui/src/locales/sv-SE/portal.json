@@ -1,0 +1,40 @@
+{
+  "label": "Portal",
+  "title": "Portalens åtkomstinställningar",
+  "loginTitle": "Portalinloggning",
+  "name": {
+    "default": "Agentportal",
+    "placeholder": "Ange ett portalnamn",
+    "requiredMessage": "Portalnamn krävs"
+  },
+  "access": {
+    "title": "Åtkomstinställningar",
+    "web": {
+      "label": "Webbåtkomst",
+      "description": "Tillåt åtkomst till portalsidan via dess URL"
+    },
+    "agentApi": {
+      "label": "Chatt-API för agenter",
+      "description": "Tillåt chattanvändare att chatta med agenter via API:et med sina API-nycklar"
+    },
+    "agentMcp": {
+      "label": "MCP-tjänst för agenter",
+      "description": "Tillåt chattanvändare att anropa agenters MCP-tjänster med sina API-nycklar"
+    },
+    "knowledgeMcp": {
+      "label": "MCP-tjänst för kunskap",
+      "description": "Tillåt chattanvändare att anropa MCP-tjänster för kunskapssökning med sina API-nycklar"
+    }
+  },
+  "cors": {
+    "title": "CORS-inställningar",
+    "placeholder": "Ange tillåtna ursprung. När aktiverat och tomt tillåts alla ursprung.\nEtt ursprung per rad, till exempel:\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+  },
+  "selectApplicationTitle": "Välj en agent",
+  "noMatchingApplications": "Inga matchande agenter",
+  "noAvailableApplications": "Inga agenter tillgängliga",
+  "noDescription": "Ingen beskrivning ännu",
+  "clearConversations": "Rensa chattar",
+  "clearAllDescription": "Chatthistoriken för alla agenter rensas. Detta kan inte ångras.",
+  "clearApplicationTitle": "Rensa all chatthistorik för den här agenten?"
+}

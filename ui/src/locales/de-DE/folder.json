@@ -1,0 +1,19 @@
+{
+  "actions": {
+    "create": "Ordner erstellen",
+    "createChild": "Unterordner erstellen",
+    "edit": "Ordner bearbeiten",
+    "moveTo": "Verschieben nach"
+  },
+  "sort": {
+    "createdAtAsc": "Älteste zuerst",
+    "createdAtDesc": "Neueste zuerst",
+    "nameAsc": "Name (A–Z)",
+    "nameDesc": "Name (Z–A)",
+    "custom": "Zum Sortieren ziehen"
+  },
+  "delete": {
+    "title": "Ordner löschen: {name}?",
+    "description": "Alle Ressourcen in diesem Ordner werden ebenfalls gelöscht."
+  }
+}

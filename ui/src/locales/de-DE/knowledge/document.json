@@ -1,0 +1,113 @@
+{
+  "document": {
+    "title": "Dokumente",
+    "name": {
+      "label": "Dokumentname",
+      "placeholder": "Dokumentnamen eingeben",
+      "invalidCharactersMessage": "Dateinamen dürfen diese Zeichen nicht enthalten"
+    },
+    "sourceUrl": {
+      "label": "Dokumentadresse",
+      "placeholder": "Eine Dokument-URL pro Zeile eingeben. Dokumente mit ungültiger URL können nicht importiert werden.",
+      "requiredMessage": "Dokument-URL ist erforderlich"
+    },
+    "targetDocument": {
+      "label": "Zieldokument",
+      "placeholder": "Zieldokument auswählen",
+      "requiredMessage": "Zieldokument ist erforderlich"
+    },
+    "labels": {
+      "characters": "Zeichen",
+      "paragraphs": "Abschnitte"
+    },
+    "hitHandling": {
+      "label": "Umgang mit Suchergebnissen",
+      "description": "Wenn ein Benutzer eine Frage stellt, werden gefundene Abschnitte nach diesen Einstellungen verarbeitet.",
+      "optimization": "Modelloptimierung",
+      "directlyReturn": "Direkte Antwort",
+      "similarityAbove": "Wenn die Ähnlichkeit höher ist als",
+      "returnParagraphContent": "Abschnittsinhalt direkt zurückgeben"
+    },
+    "settings": {
+      "title": "Dokumenteinstellungen",
+      "allowPreview": "Vorschau in den Wissensquellen erlauben",
+      "allowDownload": "Download aus den Wissensquellen erlauben"
+    },
+    "status": {
+      "label": "Dateistatus",
+      "embedding": "Indizierung",
+      "generate": "Fragen werden erzeugt",
+      "sync": "Synchronisierung",
+      "tokenize": "Stichwortindex wird erstellt",
+      "progress": "Abgeschlossen"
+    },
+    "actions": {
+      "quickCreate": "Leeres Dokument erstellen",
+      "generatePreview": "Vorschau erzeugen",
+      "downloadOriginal": "Originaldokument herunterladen",
+      "replaceOriginal": "Originaldokument ersetzen"
+    },
+    "delete": {
+      "title": "Dokument löschen: {name}?",
+      "description": "Dabei wird auch {count} Abschnitt dieses Dokuments gelöscht. | Dabei werden auch {count} Abschnitte dieses Dokuments gelöscht.",
+      "batchTitle": "{count} ausgewähltes Dokument löschen? | {count} ausgewählte Dokumente löschen?",
+      "batchDescription": "Alle Abschnitte der ausgewählten Dokumente werden ebenfalls gelöscht."
+    },
+    "sync": {
+      "title": "Dokument synchronisieren: {name}?",
+      "batchTitle": "{count} ausgewähltes Dokument synchronisieren? | {count} ausgewählte Dokumente synchronisieren?",
+      "description": "Unveränderte Dokumente werden übersprungen; bei geänderten Dokumenten werden die vorhandenen Abschnitte aktualisiert.",
+      "workflowDescription": "Nur dieses Web-Dokument wird synchronisiert, mit den Extraktions- und Teilungseinstellungen des Workflows.",
+      "missingUrlMessage": "Legen Sie vor dem Synchronisieren die Dokument-URL fest."
+    },
+    "upload": {
+      "title": "Dokumente hochladen",
+      "textLabel": "Textdateien",
+      "textTitle": "Textdateien hochladen",
+      "tableLabel": "Tabellen",
+      "tableTitle": "Tabellen hochladen",
+      "qaLabel": "Frage-Antwort-Paare",
+      "qaTitle": "Frage-Antwort-Paare hochladen",
+      "delimiterHint": "Verwenden Sie einheitliche Abschnitts-Trennzeichen, bevor Sie Dateien hochladen.",
+      "templateHint": "Vorlage herunterladen und ausfüllen",
+      "downloadTemplate": "{format}-Vorlage herunterladen",
+      "columnHeaderHint": "Verwenden Sie aussagekräftige Spaltenüberschriften in der ersten Zeile. Jede weitere Zeile wird ein Abschnitt.",
+      "sheetHint": "Jedes Tabellenblatt wird ein eigenes Dokument mit dem Namen des Blatts."
+    },
+    "import": {
+      "title": "Dokumente importieren",
+      "start": "Import starten",
+      "continue": "Weitere importieren",
+      "goToDocuments": "Zu den Dokumenten",
+      "allDocuments": "Alle Dokumente",
+      "selectionRequiredMessage": "Mindestens ein Dokument ist erforderlich",
+      "larkFormatsHint": "Unterstützte Dokument- und Tabellenformate: {formats}.",
+      "delimiterHint": "Verwenden Sie einheitliche Abschnitts-Trennzeichen, bevor Sie Dokumente importieren."
+    },
+    "preview": {
+      "title": "Vorschau",
+      "emptyDocuments": "Keine Dokumente für die Vorschau",
+      "finishEditingMessage": "Speichern oder verwerfen Sie zuerst Ihre Änderungen an den Abschnitten."
+    }
+  },
+  "image": {
+    "title": "Bilder",
+    "detailTitle": "Bilddetails",
+    "name": {
+      "label": "Bildname"
+    },
+    "upload": {
+      "title": "Bilder hochladen"
+    },
+    "preview": {
+      "emptyMessage": "Die Bildvorschau enthält keine Abschnitte. Gehen Sie zurück und erzeugen Sie die Vorschau erneut."
+    },
+    "unsupportedFormatMessage": "Unterstützte Bildformate: {formats}.",
+    "delete": {
+      "title": "Bild löschen: {name}?",
+      "batchTitle": "{count} ausgewähltes Bild löschen? | {count} ausgewählte Bilder löschen?",
+      "description": "Dabei wird auch {count} Abschnitt dieses Bildes gelöscht. | Dabei werden auch {count} Abschnitte dieses Bildes gelöscht.",
+      "batchDescription": "Alle Abschnitte der ausgewählten Bilder werden ebenfalls gelöscht."
+    }
+  }
+}

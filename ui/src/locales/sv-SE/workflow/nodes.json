@@ -1,0 +1,199 @@
+{
+  "node": {
+    "title": "Nod",
+    "delete": {
+      "title": "Ta bort nod: {name}?",
+      "batchTitle": "Ta bort {count} vald nod? | Ta bort {count} valda noder?"
+    },
+    "name": {
+      "label": "Nodnamn",
+      "placeholder": "Ange ett nodnamn",
+      "duplicateMessage": "Nodnamnet finns redan!"
+    },
+    "disabledMessage": "Noden är inaktiverad",
+    "applicationUnavailableMessage": "Agenten är inte tillgänglig",
+    "toolUnavailableMessage": "Verktyget är inte tillgängligt",
+    "exception": {
+      "label": "Undantagshantering",
+      "messageLabel": "Undantagsinformation"
+    },
+    "executionCondition": {
+      "title": "Körningsvillkor",
+      "prefix": "När",
+      "description": "anslutna föregående noder är klara, kör den här noden"
+    },
+    "setting": "Nodinställningar",
+    "validation": {
+      "nextNodeMissing": "Nästa nod finns inte",
+      "outsideFlow": "Noder utanför arbetsflödet: {names}",
+      "unavailable": "Noden {name} är inte tillgänglig",
+      "branchConnectionRequired": "Grenen {branch} i noden {name} måste vara ansluten",
+      "cannotEnd": "Noden {name} kan inte vara en slutnod"
+    },
+    "copyDisabledMessage": "{name} kan inte kopieras",
+    "deleteDisabledMessage": "Noden {name} kan inte tas bort",
+    "apiParameters": {
+      "title": "API-parametrar"
+    },
+    "baseRequiredMessage": "En nod för grundinformation krävs",
+    "baseUniqueMessage": "Endast en nod för grundinformation är tillåten"
+  },
+  "start": {
+    "label": "Start",
+    "question": "Användarens fråga",
+    "currentTime": "Aktuell tid",
+    "chatId": "Chatt-ID",
+    "chatUserId": "Chattanvändarens ID",
+    "chatUserType": "Chattanvändarens typ",
+    "chatUserGroup": "Chattanvändarens grupp",
+    "chatUser": "Chattanvändare",
+    "requiredMessage": "En startnod krävs",
+    "uniqueMessage": "Endast en startnod är tillåten"
+  },
+  "aiChat": {
+    "label": "AI-chatt",
+    "description": "Generera svar i konversationer med flera turer",
+    "vision": "Bildigenkänning"
+  },
+  "intent": {
+    "label": "Avsiktsigenkänning",
+    "description": "Klassificera frågan och led den till rätt gren",
+    "categories": {
+      "label": "Avsiktskategorier"
+    },
+    "category": "Kategori",
+    "reason": "Orsak"
+  },
+  "speechToText": {
+    "label": "Tal till text",
+    "description": "Omvandla ljud till text med en modell för tal till text",
+    "model": {
+      "label": "Tal till text"
+    },
+    "audioFile": "Ljudfil"
+  },
+  "textToSpeech": {
+    "label": "Text till tal",
+    "description": "Omvandla text till ljud med en modell för text till tal",
+    "model": {
+      "label": "Text till tal"
+    },
+    "content": {
+      "label": "Textinnehåll"
+    }
+  },
+  "imageGenerate": {
+    "label": "Text till bild",
+    "description": "Skapa bilder från den angivna texten",
+    "model": {
+      "label": "Text till bild"
+    },
+    "positivePrompt": {
+      "description": "Beskriv de element och visuella egenskaper du vill ha i bilden"
+    },
+    "negativePrompt": {
+      "placeholder": "Beskriv vad bilden inte ska innehålla, till exempel färger eller visst innehåll"
+    }
+  },
+  "imageToVideo": {
+    "label": "Bild till video",
+    "description": "Skapa videor från de angivna bilderna",
+    "model": {
+      "label": "Bild till video"
+    },
+    "positivePrompt": {
+      "description": "Beskriv rörelser och visuella förändringar i videon som skapas från den första bildrutan"
+    },
+    "firstFrame": {
+      "label": "Första bildrutan",
+      "shortLabel": "Första bildruta",
+      "placeholder": "Välj första bildrutan",
+      "requiredMessage": "Första bildrutan krävs"
+    },
+    "lastFrame": {
+      "label": "Sista bildrutan",
+      "shortLabel": "Sista bildruta",
+      "placeholder": "Välj sista bildrutan"
+    }
+  },
+  "textToVideo": {
+    "label": "Text till video",
+    "description": "Skapa videor från den angivna texten",
+    "model": {
+      "label": "Text till video"
+    },
+    "positivePrompt": {
+      "description": "Beskriv de element och visuella egenskaper du vill ha i videon"
+    }
+  },
+  "imageUnderstand": {
+    "label": "Bildförståelse",
+    "description": "Tolka bilder och skriv ut en beskrivning eller ett svar"
+  },
+  "videoUnderstand": {
+    "label": "Videoförståelse",
+    "description": "Tolka videor och skriv ut en beskrivning eller ett svar"
+  },
+  "questionOptimization": {
+    "label": "Omformulering av fråga",
+    "description": "Omformulera frågan med konversationshistoriken för bättre sökning",
+    "systemPrompt": {
+      "defaultValue": "# Roll\nDu är expert på att optimera frågor och kan utifrån sammanhanget träffsäkert förstå vad användaren menar och förbättra frågan.\n\n## Färdigheter\n### Färdighet 1: Optimera frågor\n2. Ta emot användarens fråga.\n3. Analysera noggrant frågans innebörd utifrån sammanhanget.\n4. Skriv ut den optimerade frågan.\n\n## Begränsningar:\n - Returnera endast den optimerade frågan, utan extra förklaringar eller kommentarer.\n - Se till att den optimerade frågan återger den ursprungliga avsikten utan att ändra innebörden."
+    },
+    "result": "Optimerad fråga"
+  },
+  "reply": {
+    "label": "Angivet svar",
+    "description": "Svara med angivet innehåll i angivet format",
+    "format": {
+      "label": "Svarsformat",
+      "typeLabel": "Svarstyp",
+      "text": "Text",
+      "tool": "Verktyg",
+      "toolDescription": "Svarsinnehållet måste vara ett JSON-objekt eller en JSON-array med fälten id, name, arguments och content",
+      "toolExampleContent": "Soligt",
+      "file": "Fil",
+      "fileDescription": "Svarsinnehållet måste vara fil-ID:n, fil-URL:er eller filobjekt med file_id (arrayer stöds); endast åtkomliga filer kan returneras",
+      "chart": "Diagram"
+    },
+    "content": {
+      "label": "Svarsinnehåll",
+      "placeholder": "Svarsinnehållet kan referera till systemvariabler, till exempel {reference}",
+      "htmlPlaceholder": "HTML-innehållet kan referera till systemvariabler, till exempel {reference}",
+      "filePlaceholder": "Kommaseparerade fil-ID:n; kan referera till systemvariabler, till exempel {reference}",
+      "requiredMessage": "Svarsinnehåll krävs"
+    }
+  },
+  "condition": {
+    "label": "Villkorlig gren",
+    "description": "Led till grenar utifrån villkor",
+    "branchName": "Grenens namn",
+    "match": {
+      "prefix": "Uppfyll",
+      "all": "Alla",
+      "any": "Någon",
+      "suffix": "villkor"
+    },
+    "actions": {
+      "addCondition": "Lägg till villkor",
+      "addBranch": "Lägg till gren"
+    },
+    "result": "Villkorsresultat"
+  },
+  "form": {
+    "label": "Formulärinsamling",
+    "description": "Samla in användarinformation via ett formulär",
+    "content": {
+      "label": "Formulärets utdatainnehåll",
+      "description": "Ange innehållet som noden skriver ut, med {form} som platshållare för formuläret",
+      "requiredMessage": "Formulärets utdatainnehåll krävs"
+    },
+    "configuration": "Formulärkonfiguration",
+    "formData": "All formulärdata",
+    "notSubmitted": "Inte skickat",
+    "defaultContent": "Hej, fyll i formuläret nedan:\n{form}\nKlicka sedan på [Skicka]."
+  },
+  "application": {
+    "label": "Agentnod"
+  }
+}

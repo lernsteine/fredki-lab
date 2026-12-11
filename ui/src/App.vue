@@ -15,7 +15,7 @@ import { TOOLTIP_SHOW_DELAY } from '@/components/global/mk-tooltip/constants'
 import { normalizeLocale } from '@/locales/config'
 
 const { locale } = useI18n({ useScope: 'global' })
-// FredKI: de-DE und sv-SE kommen als Sprachpakete (fredki-locales) hinzu
+// FredKI: Deutsch und Schwedisch
 const elementLocales: Record<string, typeof zhCn> = { 'zh-CN': zhCn, 'en-US': en, 'zh-Hant': zhTw, 'de-DE': de, 'sv-SE': sv }
 const elementLocale = computed(() => elementLocales[normalizeLocale(locale.value)] ?? en)
 

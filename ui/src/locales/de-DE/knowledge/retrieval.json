@@ -1,0 +1,51 @@
+{
+  "retrieval": {
+    "parameters": "Suchparameter",
+    "mode": "Suchmodus",
+    "embedding": {
+      "label": "Vektorsuche",
+      "description": "Die Vektorsuche findet Ergebnisse über Vektorähnlichkeit und eignet sich für große Wissensmengen."
+    },
+    "keywords": {
+      "label": "Volltextsuche",
+      "description": "Die Volltextsuche findet Ergebnisse über Textähnlichkeit und eignet sich für kleine Wissensmengen."
+    },
+    "blend": {
+      "label": "Hybride Suche",
+      "description": "Die hybride Suche nutzt Vektor- und Textähnlichkeit und eignet sich für mittlere Wissensmengen."
+    },
+    "similarity": {
+      "label": "Ähnlichkeit höher als",
+      "description": "Je höher die Ähnlichkeit, desto stärker die Relevanz."
+    },
+    "topNumber": "Top-Abschnitte",
+    "maxReferenceCharacters": "Maximal referenzierte Zeichen",
+    "imageVector": "Bildvektor",
+    "textVector": "Textvektor"
+  },
+  "hitTest": {
+    "title": "Suchtest",
+    "description": "Wissen finden, das zu den Benutzerfragen passt, um die Antwortqualität zu verbessern.",
+    "query": {
+      "title": "Diese Abfrage",
+      "placeholder": "Testinhalt eingeben",
+      "imageDropHint": "Bilder zum Hochladen in das Eingabefeld ziehen"
+    },
+    "results": {
+      "title": "Abfrageergebnisse",
+      "initialEmpty": "Gefundenes Wissen erscheint hier",
+      "empty": "Kein passendes Wissen gefunden. Passen Sie die Suchparameter an."
+    },
+    "test": "Testen"
+  },
+  "externalRetrieval": {
+    "title": "Externer Suchdienst",
+    "description": "Fremde Dienste können diese Wissensdatenbank über API / MCP durchsuchen.",
+    "apiService": {
+      "label": "API-Dienst",
+      "description": "Wenn aktiviert, können Chat-Benutzer diese Wissensdatenbank mit einem API-Schlüssel über die API durchsuchen."
+    },
+    "apiExample": "Beispiel für eine API-Anfrage",
+    "loadFailed": "Der externe Suchdienst konnte nicht geladen werden"
+  }
+}

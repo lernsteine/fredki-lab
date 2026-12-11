@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "Visa relaterade resurser",
+    "label": "Relaterade resurser",
+    "dependency": "Beroenden",
+    "dependent": "Beroende resurser"
+  },
+  "selected": "Vald resurs",
+  "shared": "Delat",
+  "dataSource": {
+    "label": "Datakälla",
+    "selectTitle": "Välj en datakälla",
+    "typeLabel": "Typ av datakälla",
+    "documentsUnavailableMessage": "Datakällans filer kan inte bläddras här."
+  },
+  "mcpConfig": {
+    "title": "MCP-serverkonfiguration"
+  },
+  "templateStore": {
+    "title": "Mallbibliotek",
+    "searchResults": "{count} matchande mall | {count} matchande mallar",
+    "apply": "Använd mall",
+    "missingDownloadUrl": "Mallen kan inte användas eftersom nedladdnings-URL saknas."
+  },
+  "messages": {
+    "unsupportedScope": "Åtgärden stöds inte i det aktuella resursomfånget."
+  }
+}

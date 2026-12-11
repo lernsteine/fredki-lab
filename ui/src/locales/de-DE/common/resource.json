@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "Verknüpfte Ressourcen anzeigen",
+    "label": "Verknüpfte Ressourcen",
+    "dependency": "Abhängigkeiten",
+    "dependent": "Abhängige Ressourcen"
+  },
+  "selected": "Ausgewählte Ressource",
+  "shared": "Geteilt",
+  "dataSource": {
+    "label": "Datenquelle",
+    "selectTitle": "Datenquelle auswählen",
+    "typeLabel": "Typ der Datenquelle",
+    "documentsUnavailableMessage": "Dateien von Datenquellen können hier nicht durchsucht werden."
+  },
+  "mcpConfig": {
+    "title": "MCP-Serverkonfiguration"
+  },
+  "templateStore": {
+    "title": "Vorlagenbibliothek",
+    "searchResults": "{count} passende Vorlage | {count} passende Vorlagen",
+    "apply": "Vorlage verwenden",
+    "missingDownloadUrl": "Diese Vorlage kann nicht verwendet werden, da ihre Download-URL fehlt."
+  },
+  "messages": {
+    "unsupportedScope": "Dieser Vorgang wird im aktuellen Ressourcenbereich nicht unterstützt."
+  }
+}

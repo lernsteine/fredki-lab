@@ -1,0 +1,114 @@
+{
+  "title": "Modelle",
+  "categories": {
+    "all": "Alle Modelle",
+    "shared": "Geteilte Modelle",
+    "public": "Öffentliche Modelle",
+    "private": "Private Modelle"
+  },
+  "select": {
+    "placeholder": "Modell auswählen"
+  },
+  "ai": {
+    "label": "KI-Modell",
+    "placeholder": "KI-Modell auswählen",
+    "requiredMessage": "KI-Modell ist erforderlich"
+  },
+  "provider": {
+    "label": "Anbieter",
+    "placeholder": "Anbieter auswählen",
+    "local": "Lokale Modelle",
+    "qianfan": "Qianfan",
+    "zhipu": "Zhipu AI",
+    "iflytek": "iFlytek Spark",
+    "volcengine": "Volcengine",
+    "tencentHunyuan": "Tencent Hunyuan",
+    "tencentCloud": "Tencent Cloud",
+    "aliyunBailian": "Alibaba Cloud Bailian"
+  },
+  "fields": {
+    "name": {
+      "label": "Modellname",
+      "placeholder": "Geben Sie dem Basismodell einen Namen",
+      "requiredMessage": "Modellname ist erforderlich",
+      "description": "Benutzerdefinierter Modellname in FredKI"
+    },
+    "type": {
+      "label": "Modelltyp",
+      "placeholder": "Modelltyp auswählen",
+      "requiredMessage": "Modelltyp ist erforderlich"
+    },
+    "baseModel": {
+      "label": "Basismodell",
+      "placeholder": "Auf „Modelle abrufen“ klicken, um die Liste zu laden, oder einen Modellnamen eingeben und Enter drücken",
+      "requiredMessage": "Basismodell ist erforderlich",
+      "description": "Für ein nicht aufgeführtes Modell den Namen eingeben und Enter drücken"
+    }
+  },
+  "types": {
+    "llm": {
+      "label": "LLM",
+      "description": "LLM: ein Sprachmodell für KI-Unterhaltungen in Agenten."
+    },
+    "embedding": {
+      "label": "Embedding",
+      "description": "Embedding: wandelt Dokumente der Wissensdatenbank in Vektoren um."
+    },
+    "reranker": {
+      "label": "Reranking",
+      "description": "Reranking: sortiert über mehrere Wege gefundene Abschnitte in erweiterten Agenten neu."
+    },
+    "stt": {
+      "label": "Spracherkennung",
+      "description": "Spracherkennung: wandelt Sprache in Text um, wenn die Spracherkennung im Agenten aktiviert ist."
+    },
+    "tts": {
+      "label": "Sprachausgabe",
+      "description": "Sprachausgabe: wandelt Text in Sprache um, wenn die Sprachwiedergabe im Agenten aktiviert ist."
+    },
+    "image": {
+      "label": "Bilderkennung",
+      "description": "Bilderkennung: versteht Bilder in erweiterten Agenten."
+    },
+    "tti": {
+      "label": "Bilderzeugung",
+      "description": "Bilderzeugung: ein Modell zum Erzeugen von Bildern in erweiterten Agenten."
+    },
+    "itv": {
+      "label": "Bild zu Video",
+      "description": "Bild zu Video: erzeugt Videos aus Bildern in erweiterten Agenten."
+    },
+    "ttv": {
+      "label": "Text zu Video",
+      "description": "Text zu Video: erzeugt Videos aus Text in erweiterten Agenten."
+    }
+  },
+  "actions": {
+    "add": "Modell hinzufügen",
+    "parameters": "Modellparameter",
+    "cancelDownload": "Download abbrechen",
+    "fetchModels": "Modelle abrufen"
+  },
+  "states": {
+    "unavailable": "Nicht verfügbar",
+    "downloading": "Wird heruntergeladen"
+  },
+  "messages": {
+    "missingOllama": "Modell {name} existiert nicht in Ollama",
+    "downloadFailed": "Basismodell {name}: Download fehlgeschlagen",
+    "baseModelsFallback": "Die offizielle Modellliste konnte nicht abgerufen werden. Es werden häufig genutzte, integrierte Modelle angezeigt."
+  },
+  "delete": {
+    "title": "Modell löschen: {name}?",
+    "description": "Dieses Modell ist mit {count} Ressource verknüpft und ist nach dem Löschen nicht mehr verfügbar. Bitte vorsichtig vorgehen. | Dieses Modell ist mit {count} Ressourcen verknüpft und ist nach dem Löschen nicht mehr verfügbar. Bitte vorsichtig vorgehen."
+  },
+  "parameters": {
+    "title": "Modellparameter",
+    "duplicateField": "Parameter „{name}“ existiert bereits",
+    "duplicateLabel": "Anzeigename „{name}“ existiert bereits"
+  },
+  "create": {
+    "selectProvider": "Anbieter auswählen",
+    "advancedSettings": "Erweiterte Einstellungen"
+  }
+}

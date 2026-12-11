@@ -1,0 +1,33 @@
+{
+  "delete": {
+    "title": "Ta bort API-nyckel: {name}?",
+    "description": "Tjänster som använder API-nyckeln kan inte längre komma åt API:et efter borttagning. Var försiktig."
+  },
+  "editTitle": "Redigera API-nyckel",
+  "safetyHint": "Förvara nyckeln säkert och dela den inte.",
+  "gotIt": "Uppfattat",
+  "expiration": {
+    "label": "Utgångstid",
+    "placeholder": "Välj en utgångstid",
+    "requiredMessage": "Utgångstid krävs",
+    "futureMessage": "Välj en utgångstid som ligger efter nuvarande tid",
+    "never": "Går aldrig ut",
+    "expired": "Utgången",
+    "validDays": "Giltig i {count} dag | Giltig i {count} dagar",
+    "minutes": "Går ut om {count} minut | Går ut om {count} minuter",
+    "hours": "Går ut om {count} timme | Går ut om {count} timmar",
+    "days": "Går ut om {count} dag | Går ut om {count} dagar"
+  },
+  "cors": {
+    "label": "CORS-inställningar",
+    "opened": "Aktiverad",
+    "closed": "Inte aktiverad",
+    "placeholder": "Ange tillåtna ursprung. Tomt innebär inga begränsningar.\nEtt ursprung per rad, till exempel:"
+  },
+  "chatUser": {
+    "label": "Min API-nyckel",
+    "description": "Varje användare har en API-nyckel som är kopplad till den aktuella chattanvändaren med samma behörigheter. Vid återställning blir den gamla nyckeln ogiltig direkt",
+    "agentChat": "Agentchatt",
+    "knowledgeRetrieval": "Kunskapssökning"
+  }
+}

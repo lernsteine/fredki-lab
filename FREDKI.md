@@ -36,18 +36,21 @@ Image: `ghcr.io/lernsteine/fredki-lab:v3` (und `:v3-<commit>`). `:latest` bleibt
 | `ui/src/layout/LayoutHeader.vue` | Upgrade-Button verweist auf lernsteine.com | FredKI |
 | `ui/src/views/system/settings/theme/components/LoginPreview.vue` | Standardtitel „FredKI“ | FredKI |
 | `ui/src/workflow-canvas/component/PromptGenerate.vue` | Prompt-Vorlage auf Deutsch (früher `GeneratePromptDialog.vue`) | FredKI |
-| `ui/src/locales/config.ts` | Rückfallsprache Englisch statt Chinesisch | FredKI |
+| `ui/src/locales/config.ts` | Deutsch und Schwedisch eingebaut, Standardsprache Deutsch | FredKI + Lab |
 | `ui/src/App.vue` | Element-Plus- und dayjs-Sprachen für Deutsch und Schwedisch | FredKI + Lab |
 
 **Neue Dateien in v3:** `fredki-locales/` (Sprachpakete), `apps/fredki_files/`, `fredki-tools/`,
 `deploy/`, `INSTALLATION.md`, `FREDKI.md`, `.github/workflows/fredki-image.yml`.
 
-**Sprachen:** MaxKB v3 hat ein neues Sprachsystem (JSON statt TypeScript) und unterstützt
-externe Sprachpakete. Deutsch (`de-DE`) und Schwedisch (`sv-SE`) liegen deshalb als Pakete in
-`fredki-locales/<sprache>/` (`<sprache>.json` für die Oberfläche, `django.po` für Servermeldungen)
-und werden beim Start automatisch eingebunden – ohne Eingriff in die MaxKB-Sprachdateien.
-Die Oberfläche ist vollständig übersetzt (rund 2 100 Texte, davon gut 200 aus der v2-Übersetzung
-übernommen). Die Servermeldungen (`django.po`) sind vorerst Englisch.
+**Sprachen:** MaxKB v3 hat ein neues Sprachsystem (JSON statt TypeScript). Deutsch (`de-DE`, Standard- und
+Rückfallsprache wie in v2) und Schwedisch (`sv-SE`) sind fest eingebaut: `ui/src/locales/de-DE/`,
+`ui/src/locales/sv-SE/` (gleiche Dateistruktur wie `en-US`, rund 2 100 Texte, davon gut 200 aus der
+v2-Übersetzung übernommen und auf den v3-Zusammenhang geprüft). Damit der Server die Sprachen kennt,
+liegt zusätzlich je ein Sprachpaket in `fredki-locales/<sprache>/` (`django.po` für Servermeldungen,
+vorerst Englisch). Geändert: `ui/src/locales/config.ts` (Sprachen, Standard `de-DE`), `ui/src/App.vue`.
+
+**Anmeldeseite:** Fred-Foto statt MaxKB-Animation (`ui/src/assets/login-theme/fredki-default.jpg`,
+`ui/src/constants/theme.ts`, `ui/src/views/login/components/LoginLayout.vue`).
 
 **Nicht mehr nötig in v3:** Änderung an `apps/chat/template/embed.js` (der chinesische
 Hinweis-Dialog existiert in v3 nicht mehr) und das Auskommentieren der Sprachprüfung in

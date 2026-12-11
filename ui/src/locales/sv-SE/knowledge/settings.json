@@ -1,0 +1,81 @@
+{
+  "baseSettings": {
+    "title": "Grundinställningar",
+    "type": {
+      "label": "Kunskapstyp"
+    },
+    "otherSettings": "Övriga inställningar",
+    "authentication": {
+      "description": "När aktiverat kan endast behöriga chattanvändare söka i kunskapen."
+    },
+    "fileCountLimit": {
+      "label": "Max antal filer per uppladdning"
+    },
+    "fileSizeLimit": {
+      "label": "Maxstorlek per uppladdat dokument",
+      "description": "Anpassa gränsen efter serverns kapacitet för att undvika att tjänsten kraschar."
+    },
+    "embeddingModel": {
+      "changeConfirm": "Om inbäddningsmodellen ändras måste inbäddningarna för kunskapen skapas på nytt. Spara ändå?"
+    }
+  },
+  "documentStrategy": {
+    "title": "Bearbetning",
+    "syncHint": "Nya URL:er som hittas vid kunskapssynkronisering bearbetas med denna strategi. Ändringar gäller från nästa synkronisering.",
+    "splitRules": "Segmentdelning",
+    "smart": {
+      "label": "Smart delning (rekommenderas)",
+      "description": "Använd smart delning om du är osäker på vilka regler som passar."
+    },
+    "advanced": {
+      "label": "Avancerad delning",
+      "description": "Välj avgränsare, segmentlängd och rensningsregler efter dokumentformatet."
+    },
+    "delimiter": {
+      "label": "Segmentavgränsare",
+      "placeholder": "Välj segmentavgränsare",
+      "description": "Dokumentet delas rekursivt med avgränsarna i den ordning du väljer. Segment som är längre än angiven längd kortas."
+    },
+    "splitPatterns": {
+      "space": "Mellanslag",
+      "semicolon": "Semikolon",
+      "comma": "Komma",
+      "period": "Punkt",
+      "lineBreak": "Radbrytning",
+      "blankLine": "Tom rad"
+    },
+    "paragraphLength": "Segmentlängd",
+    "childChunkLength": {
+      "label": "Längd på delsegment",
+      "description": "Vektorsökningen använder dessa mindre delar. När en del matchar visas hela segmentet."
+    },
+    "autoClean": {
+      "label": "Automatisk rensning",
+      "description": "(Ta bort överflödiga tecken, mellanslag, tomma rader och tabbar)"
+    },
+    "imageProcessing": "Bildbearbetning",
+    "visualEnhancement": {
+      "label": "Visuell förbättring",
+      "description": "Skicka bilder i dokumentet till vald modell eller valt verktyg och spara resultatet som bildbeskrivning."
+    },
+    "enhancementMethod": {
+      "label": "Förbättringsmetod",
+      "model": "Använd en modell",
+      "tool": "Använd ett verktyg"
+    },
+    "visionModel": {
+      "placeholder": "Välj en bildmodell",
+      "requiredMessage": "Bildmodell krävs"
+    },
+    "enhancementTool": {
+      "label": "Förbättringsverktyg",
+      "placeholder": "Välj ett förbättringsverktyg",
+      "requiredMessage": "Förbättringsverktyg krävs"
+    },
+    "indexEnhancement": "Indexförbättring",
+    "titleAsQuestion": {
+      "label": "Indexera segmentrubriker som frågor",
+      "description": "Lägg automatiskt till varje segmentrubrik som relaterad fråga."
+    }
+  }
+}

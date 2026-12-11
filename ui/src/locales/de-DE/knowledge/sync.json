@@ -1,0 +1,63 @@
+{
+  "sync": {
+    "title": "Wissensdatenbank synchronisieren",
+    "label": "Synchronisierung",
+    "method": "Synchronisierungsart",
+    "incremental": {
+      "label": "Inkrementelle Synchronisierung",
+      "description": "Unveränderte Dokumente überspringen, geänderte aktualisieren und Dokumente entfernen, die es in der Quelle nicht mehr gibt."
+    },
+    "replace": {
+      "label": "Passende Dokumente ersetzen",
+      "description": "Dokumente erneut aus der Quelle abrufen und passende Dokumente ersetzen. Bestehende Dokumente ohne Entsprechung bleiben erhalten."
+    },
+    "complete": {
+      "label": "Vollständige Synchronisierung",
+      "description": "Alle Dokumente dieser Quelle neu abrufen und aufbauen. Dokumente aus anderen Quellen bleiben erhalten."
+    },
+    "incrementalWarning": "Die inkrementelle Synchronisierung aktualisiert die Abschnitte geänderter Dokumente und überspringt unveränderte.",
+    "rebuildWarning": "Beim Synchronisieren werden vorhandene Daten gelöscht, bevor neue abgerufen werden. Bitte vorsichtig vorgehen.",
+    "taskSubmitted": "Synchronisierungsaufgabe übermittelt"
+  },
+  "scheduledSync": {
+    "title": "Geplante Synchronisierung",
+    "settings": "Synchronisierungseinstellungen",
+    "enabled": {
+      "label": "Geplante Synchronisierung aktivieren",
+      "description": "(Dokumente dieser Wissensdatenbank automatisch nach Zeitplan synchronisieren)"
+    },
+    "period": {
+      "label": "Synchronisierungsplan",
+      "placeholder": "Synchronisierungsplan auswählen",
+      "requiredMessage": "Synchronisierungsplan ist erforderlich"
+    },
+    "time": {
+      "requiredMessage": "Uhrzeit der Synchronisierung ist erforderlich"
+    },
+    "date": {
+      "requiredMessage": "Datum der Synchronisierung ist erforderlich"
+    },
+    "interval": {
+      "minHoursMessage": "Das Synchronisierungsintervall muss mindestens {count} Stunde betragen. | Das Synchronisierungsintervall muss mindestens {count} Stunden betragen.",
+      "minMinutesMessage": "Das Synchronisierungsintervall muss mindestens {count} Minute betragen. | Das Synchronisierungsintervall muss mindestens {count} Minuten betragen."
+    }
+  },
+  "syncLog": {
+    "title": "Synchronisierungsprotokolle",
+    "time": "Zeitpunkt der Synchronisierung",
+    "content": "Synchronisierungsdetails",
+    "status": {
+      "label": "Synchronisierungsstatus",
+      "running": "Synchronisierung",
+      "synced": "Synchronisiert",
+      "skipped": "Übersprungen",
+      "deleted": "Gelöscht"
+    },
+    "messages": {
+      "running": "Synchronisierung läuft",
+      "taskInProgress": "Übersprungen, weil eine andere Synchronisierung läuft oder wartet.",
+      "syncDisabled": "Übersprungen, weil die geplante Synchronisierung deaktiviert ist.",
+      "skipped": "Diese Synchronisierung wurde übersprungen."
+    }
+  }
+}

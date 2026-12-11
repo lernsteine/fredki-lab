@@ -1,0 +1,19 @@
+{
+  "title": "Arbetsyta",
+  "all": "Alla arbetsytor",
+  "default": "Standardarbetsyta",
+  "createTitle": "Skapa arbetsyta",
+  "renameTitle": "Byt namn på arbetsyta",
+  "name": {
+    "label": "Arbetsytans namn",
+    "placeholder": "Ange ett namn på arbetsytan",
+    "requiredMessage": "Arbetsytans namn krävs"
+  },
+  "delete": {
+    "title": "Ta bort arbetsyta: {name}?",
+    "description": "Alla medlemmar tas bort från arbetsytan när den tas bort. Var försiktig.",
+    "batchRemoveTitle": "Ta bort medlemmarna som är kopplade till de valda posterna?",
+    "batchRemoveDescription": "Berörda medlemmar: {memberCount}, totalt antal poster: {recordCount}.",
+    "partialRemoveMessage": "{successCount} medlem togs bort; misslyckades: {failedCount} | {successCount} medlemmar togs bort; misslyckades: {failedCount}"
+  }
+}

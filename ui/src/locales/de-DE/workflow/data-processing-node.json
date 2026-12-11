@@ -1,0 +1,58 @@
+{
+  "variableAssign": {
+    "label": "Variablenzuweisung",
+    "description": "Werte globaler Variablen aktualisieren",
+    "value": {
+      "label": "Wert"
+    }
+  },
+  "variableAggregation": {
+    "label": "Variablenzusammenführung",
+    "description": "Variablengruppen zu einer Ausgabe zusammenführen",
+    "strategy": {
+      "label": "Zusammenführungsstrategie",
+      "requiredMessage": "Zusammenführungsstrategie ist erforderlich",
+      "firstNonNull": "Ersten Wert ungleich null je Gruppe zurückgeben",
+      "firstNonNullDescription": "Den ersten Wert ungleich null aus jeder Variablengruppe zurückgeben",
+      "array": "Variablen jeder Gruppe als Array zurückgeben",
+      "dict": "Variablen jeder Gruppe als Dictionary (Dict) zurückgeben"
+    },
+    "group": {
+      "add": "Gruppe hinzufügen",
+      "edit": "Gruppe bearbeiten"
+    },
+    "key": {
+      "placeholder": "Schlüsselnamen eingeben",
+      "requiredMessage": "Schlüsselname ist erforderlich"
+    }
+  },
+  "variableSplitting": {
+    "label": "Variablenaufteilung",
+    "description": "JSON-Variablen mit JSON Path aufteilen",
+    "variables": {
+      "label": "Variablen aufteilen",
+      "requiredMessage": "Mindestens eine aufzuteilende Variable ist erforderlich"
+    },
+    "expression": {
+      "label": "Ausdruck",
+      "placeholder": "Ausdruck eingeben",
+      "description": "Variablen mit einem JSON-Path-Ausdruck aufteilen, z. B.: {example}",
+      "requiredMessage": "Ausdruck ist erforderlich",
+      "viewDetails": "Details anzeigen"
+    }
+  },
+  "parameterExtraction": {
+    "label": "Parameterextraktion",
+    "description": "Strukturierte Parameter mit einem Modell extrahieren",
+    "parameters": {
+      "label": "Zu extrahierende Parameter",
+      "requiredMessage": "Mindestens ein zu extrahierender Parameter ist erforderlich",
+      "invalidMessage": "Parameter dürfen Buchstaben, Ziffern und Unterstriche enthalten"
+    },
+    "type": {
+      "label": "Typ",
+      "placeholder": "Parametertyp auswählen",
+      "requiredMessage": "Parametertyp ist erforderlich"
+    }
+  }
+}

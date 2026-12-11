@@ -1,0 +1,21 @@
+{
+  "question": {
+    "title": "Fragen",
+    "detailTitle": "Fragendetails",
+    "lastRetrievedAt": "Letzter Abruf",
+    "content": {
+      "placeholder": "Frage eingeben",
+      "batchPlaceholder": "Fragen eingeben, eine pro Zeile",
+      "lengthMessage": "Jede Frage darf höchstens {max} Zeichen lang sein."
+    },
+    "paragraphs": {
+      "title": "Abschnitte verknüpfen",
+      "count": "Verknüpfte Abschnitte",
+      "empty": "Keine verknüpften Abschnitte"
+    },
+    "actions": {
+      "create": "Fragen erstellen",
+      "quickCreate": "Frage schnell erstellen"
+    }
+  }
+}

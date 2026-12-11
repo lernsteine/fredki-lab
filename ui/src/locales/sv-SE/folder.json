@@ -1,0 +1,19 @@
+{
+  "actions": {
+    "create": "Skapa mapp",
+    "createChild": "Skapa undermapp",
+    "edit": "Redigera mapp",
+    "moveTo": "Flytta till"
+  },
+  "sort": {
+    "createdAtAsc": "Äldst först",
+    "createdAtDesc": "Nyast först",
+    "nameAsc": "Namn (A–Ö)",
+    "nameDesc": "Namn (Ö–A)",
+    "custom": "Dra för att ändra ordning"
+  },
+  "delete": {
+    "title": "Ta bort mapp: {name}?",
+    "description": "Alla resurser i mappen tas också bort."
+  }
+}

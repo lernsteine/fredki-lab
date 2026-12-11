@@ -1,0 +1,49 @@
+{
+  "tags": {
+    "title": "Tag-Verwaltung",
+    "label": "Tags",
+    "untagged": "Keine Tags",
+    "settings": "Tag-Einstellungen",
+    "key": {
+      "label": "Tag-Name",
+      "placeholder": "Tag-Namen eingeben",
+      "selectPlaceholder": "Tag auswählen",
+      "requiredMessage": "Tag-Name ist erforderlich",
+      "selectRequiredMessage": "Tag ist erforderlich"
+    },
+    "value": {
+      "label": "Tag-Wert",
+      "placeholder": "Tag-Wert eingeben",
+      "selectPlaceholder": "Tag-Wert auswählen",
+      "requiredMessage": "Tag-Wert ist erforderlich",
+      "selectRequiredMessage": "Tag-Wert ist erforderlich",
+      "unavailableMessage": "Dieser Tag-Wert ist nicht mehr verfügbar. Bitte einen anderen Wert wählen."
+    },
+    "actions": {
+      "add": "Tags hinzufügen",
+      "create": "Tag erstellen",
+      "createValue": "Tag-Wert erstellen",
+      "addValue": "Tag-Wert hinzufügen",
+      "edit": "Tag bearbeiten",
+      "editValue": "Tag-Wert bearbeiten"
+    },
+    "documents": {
+      "title": "Dokumente verknüpfen",
+      "related": "Verknüpfte Dokumente",
+      "unrelated": "Nicht verknüpfte Dokumente"
+    },
+    "import": {
+      "title": "Tags importieren",
+      "downloadTemplate": "Vorlage herunterladen",
+      "unsupportedFormatMessage": "Es werden nur XLS- und XLSX-Dateien unterstützt."
+    },
+    "delete": {
+      "title": "Tag löschen: {name}?",
+      "batchTitle": "{count} ausgewählten Tag löschen? | {count} ausgewählte Tags löschen?",
+      "description": "Beim Löschen eines Tags wird es auch aus allen Ressourcen entfernt, die es nutzen. Bitte vorsichtig vorgehen."
+    },
+    "messages": {
+      "duplicateTag": "Dieser Tag-Name und -Wert sind bereits in der Liste."
+    }
+  }
+}

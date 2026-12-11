@@ -1,0 +1,24 @@
+{
+  "title": "E-postinställningar",
+  "account": {
+    "label": "SMTP-konto",
+    "placeholder": "Ange SMTP-kontot",
+    "requiredMessage": "SMTP-konto krävs"
+  },
+  "senderEmail": {
+    "label": "Avsändarens e-post",
+    "placeholder": "Ange avsändarens e-postadress",
+    "requiredMessage": "Avsändarens e-postadress krävs"
+  },
+  "password": {
+    "placeholder": "Ange avsändarens lösenord"
+  },
+  "ssl": {
+    "label": "Aktivera SSL",
+    "description": "SSL krävs oftast när SMTP-porten är 465"
+  },
+  "tls": {
+    "label": "Aktivera TLS",
+    "description": "TLS krävs oftast när SMTP-porten är 587"
+  }
+}
