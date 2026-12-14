@@ -38,6 +38,7 @@ Image: `ghcr.io/lernsteine/fredki-lab:v3` (und `:v3-<commit>`). `:latest` bleibt
 | `ui/src/workflow-canvas/component/PromptGenerate.vue` | Prompt-Vorlage auf Deutsch (früher `GeneratePromptDialog.vue`) | FredKI |
 | `ui/src/locales/config.ts` | Deutsch und Schwedisch eingebaut, Standardsprache Deutsch | FredKI + Lab |
 | `ui/src/App.vue` | Element-Plus- und dayjs-Sprachen für Deutsch und Schwedisch | FredKI + Lab |
+| `apps/chat/template/agent_simple.py` | Einfache Agenten: System-Prompt auch im KI-Schritt ohne Wissensdatenbank-Treffer (sonst ignorieren alle Agenten ohne Wissensdatenbank ihre Rolle); leere `problem_optimization_prompt`/`no_references_prompt` aus v2-Daten führen nicht mehr zum Absturz („'NoneType' object has no attribute 'replace'“) | Lab (Fehlerbehebung) |
 
 **Neue Dateien in v3:** `fredki-locales/` (Sprachpakete), `apps/fredki_files/`, `fredki-tools/`,
 `deploy/`, `INSTALLATION.md`, `FREDKI.md`, `.github/workflows/fredki-image.yml`.

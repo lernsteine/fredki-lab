@@ -707,7 +707,8 @@ def build_workflow(application):
     model_params_setting = application.model_params_setting or {}
     ## 问题优化设置
     data["nodes"][8]["properties"]["node_data"]["model_id"] = model_id
-    data["nodes"][8]["properties"]["node_data"]["prompt"] = application.problem_optimization_prompt.replace(
+    # FredKI: aus v2 übernommene Agenten haben oft kein problem_optimization_prompt (None) → sonst Absturz
+    data["nodes"][8]["properties"]["node_data"]["prompt"] = (application.problem_optimization_prompt or "").replace(
         "{question}", "{{开始.question}}"
     )
     data["nodes"][8]["properties"]["node_data"]["model_params_setting"] = model_params_setting
@@ -736,9 +737,11 @@ def build_workflow(application):
     ## 未查询到知识库ai 回复
     data["nodes"][10]["properties"]["node_data"]["model_id"] = model_id
     data["nodes"][10]["properties"]["node_data"]["model_params_setting"] = model_params_setting
-    data["nodes"][10]["properties"]["node_data"]["prompt"] = model_setting.get("no_references_prompt").replace(
-        "{question}", "{{开始.question}}"
-    )
+    data["nodes"][10]["properties"]["node_data"]["prompt"] = (
+        model_setting.get("no_references_prompt") or "{question}"
+    ).replace("{question}", "{{开始.question}}")
+    # FredKI: auch ohne Treffer in der Wissensdatenbank (bzw. ganz ohne Wissensdatenbank) gilt der System-Prompt
+    data["nodes"][10]["properties"]["node_data"]["system"] = model_setting.get("system")
     data["nodes"][10]["properties"]["node_data"]["mcp_tool_ids"] = application.mcp_tool_ids
     data["nodes"][10]["properties"]["node_data"]["mcp_servers"] = application.mcp_servers
     data["nodes"][10]["properties"]["node_data"]["application_ids"] = application.application_ids
