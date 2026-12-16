@@ -74,7 +74,10 @@ class LoginSerializer(serializers.Serializer):
         """获取认证设置"""
         auth_setting_model = DatabaseModelManage.get_model("auth_setting")
         if not auth_setting_model:
-            return {}
+            # FredKI: Anmeldeeinstellungen auch ohne Lizenz (siehe apps/fredki_auth)
+            from fredki_auth.login_setting import get_login_setting
+
+            return get_login_setting()
         setting_obj = auth_setting_model.objects.filter(param_key="auth_setting").first()
         if not setting_obj:
             return {}
@@ -146,7 +149,7 @@ class LoginSerializer(serializers.Serializer):
         license_validator = DatabaseModelManage.get_model("license_is_valid") or (lambda: False)
         is_license_valid = license_validator() if license_validator() is not None else False
 
-        if is_license_valid:
+        if is_license_valid or auth_setting.get("fredki"):  # FredKI: Sperrwerte auch ohne Lizenz
             failed_attempts = auth_setting.get("failed_attempts", 5)
             lock_time = auth_setting.get("lock_time", 10)
         else:

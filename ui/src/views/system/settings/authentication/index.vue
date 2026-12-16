@@ -4,12 +4,14 @@ import { useI18n } from 'vue-i18n'
 import type { Component } from 'vue'
 import { LOGIN_METHOD } from '@/api/enums'
 import CAS from './components/CAS.vue'
+import FredkiLoginSetting from './components/FredkiLoginSetting.vue'
 import LDAP from './components/LDAP.vue'
 import LoginSetting from './components/LoginSetting.vue'
 import OAuth2 from './components/OAuth2.vue'
 import OIDC from './components/OIDC.vue'
 import SCAN from './components/SCANLogin.vue'
 import Saml2 from './components/Saml2.vue'
+import { useStore } from '@/stores'
 
 interface AuthenticationTab {
   component: Component
@@ -28,7 +30,12 @@ const authenticationTabs = computed<AuthenticationTab[]>(() => [
   { label: 'SAML2', name: LOGIN_METHOD.SAML2, component: Saml2 },
   { label: t('auth.qrCode.label'), name: 'SCAN', component: SCAN },
 ])
-const activeAuthenticationComponent = computed(() => authenticationTabs.value.find((tab) => tab.name === activeName.value)?.component)
+// FredKI: Community-Version – nur Captcha und Kontosperre (apps/fredki_auth)
+const { auth } = useStore()
+const visibleAuthenticationTabs = computed<AuthenticationTab[]>(() =>
+  auth.isCE ? [{ label: t('auth.loginSettings.title'), name: 'LoginSetting', component: FredkiLoginSetting }] : authenticationTabs.value,
+)
+const activeAuthenticationComponent = computed(() => visibleAuthenticationTabs.value.find((tab) => tab.name === activeName.value)?.component)
 </script>
 
 <template>
@@ -39,7 +46,7 @@ const activeAuthenticationComponent = computed(() => authenticationTabs.value.fi
           <h4 class="mb-4">{{ title }}</h4>
           <el-tabs v-model="activeName">
             <el-tab-pane
-              v-for="authenticationTab in authenticationTabs"
+              v-for="authenticationTab in visibleAuthenticationTabs"
               :key="authenticationTab.name"
               :label="authenticationTab.label"
               :name="authenticationTab.name"
