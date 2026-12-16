@@ -47,6 +47,7 @@ urlpatterns = [
     path(admin_api_prefix, include("oss.urls", namespace="admin_oss")),
     path(admin_api_prefix, include("homepage.urls")),
     path(admin_api_prefix, include("portal.urls")),
+    path(admin_api_prefix, include("fredki_auth.urls", namespace="fredki_auth")),
     path(chat_api_prefix, include("oss.urls", namespace="chat_oss")),
     path(chat_api_prefix, include("chat.urls")),
     path(f"{chat_ui_prefix[1:]}/fredki-datei/", include("fredki_files.urls", namespace="fredki_files")),

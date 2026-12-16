@@ -40,8 +40,13 @@ Image: `ghcr.io/lernsteine/fredki-lab:v3` (und `:v3-<commit>`). `:latest` bleibt
 | `ui/src/App.vue` | Element-Plus- und dayjs-Sprachen für Deutsch und Schwedisch | FredKI + Lab |
 | `apps/chat/template/agent_simple.py` | Einfache Agenten: System-Prompt auch im KI-Schritt ohne Wissensdatenbank-Treffer (sonst ignorieren alle Agenten ohne Wissensdatenbank ihre Rolle); leere `problem_optimization_prompt`/`no_references_prompt` aus v2-Daten führen nicht mehr zum Absturz („'NoneType' object has no attribute 'replace'“) | Lab (Fehlerbehebung) |
 | `apps/chat/template/agent_simple.py` | Schritte des internen Workflows einfacher Agenten auf Deutsch benannt („Start“, „Wissensabfrage“, „KI-Antwort“ …) statt Chinesisch – sichtbar z. B. als „KI-Antwort wird ausgeführt …“; Verweise `{{Start.question}}`/`{{Wissensabfrage.data}}` passen dazu, auch in eigenen Prompts | Lab + FredKI |
+| `apps/users/serializers/login.py` | Anmeldeeinstellungen ohne Lizenz aus `apps/fredki_auth` lesen; Sperre und Sperrdauer auch ohne Lizenz einstellbar | Lab |
+| `apps/maxkb/urls/web.py` | eine Zeile: Route `<admin>/api/auth/setting` (`fredki_auth.urls`) | Lab |
+| `ui/src/permission/modules/system/loginAuth.ts` | Seite „Anmeldeeinstellungen“ auch in der Community-Version sichtbar | Lab |
+| `ui/src/views/system/settings/authentication/index.vue` | Community-Version: nur Reiter „Anmeldeeinstellungen“ mit eigener Komponente | Lab |
 
-**Neue Dateien in v3:** `fredki-locales/` (Sprachpakete), `apps/fredki_files/`, `fredki-tools/`,
+**Neue Dateien in v3:** `fredki-locales/` (Sprachpakete), `apps/fredki_files/`, `apps/fredki_auth/`,
+`ui/src/views/system/settings/authentication/components/FredkiLoginSetting.vue`, `fredki-tools/`,
 `deploy/`, `INSTALLATION.md`, `FREDKI.md`, `.github/workflows/fredki-image.yml`.
 
 **Sprachen:** MaxKB v3 hat ein neues Sprachsystem (JSON statt TypeScript). Deutsch (`de-DE`, Standard- und
@@ -62,6 +67,23 @@ Hinweis-Dialog existiert in v3 nicht mehr) und das Auskommentieren der Sprachpr�
 Daten-Übernahme aus einer v2-Installation (vorher Sicherung!).
 
 ## Änderungen
+
+### Anmeldeeinstellungen: Captcha und Kontosperre (auch ohne Lizenz)
+
+MaxKB verlangt ohne Lizenz fest **nach 1 Fehlversuch ein Captcha** (10 Minuten lang) und sperrt
+nach 5 Fehlversuchen für 10 Minuten; einstellbar ist das nur mit Lizenz. Programme wie die
+FredKI-Moodle-Plugins (FredKI® Kursdaten, Chatbot-Designs, Commander) können kein Captcha lösen –
+schon ein einziger Tippfehler, auch im Browser, sperrte ihre Anmeldung für diesen Benutzernamen.
+
+- Neu `apps/fredki_auth/`: speichert die Werte in der vorhandenen Tabelle `system_setting`
+  (eigener Typ 100, **keine Migration**) und stellt `GET/PUT <admin>/api/auth/setting` bereit –
+  gleiche Adresse und gleiches Format wie MaxKB mit Lizenz.
+- **Grundwerte (gelten sofort, auch ohne Speichern):** Captcha nach 5 Fehlversuchen, Sperre nach
+  5 Fehlversuchen für 10 Minuten. `-1` schaltet Captcha bzw. Sperre ab (nicht empfohlen).
+- Oberfläche: System → Systemeinstellungen → Benutzerauthentifizierung → „Anmeldeeinstellungen“
+  (nur Captcha und Kontosperre; Anmeldemethoden und Fremdsysteme gibt es weiterhin nur mit Lizenz).
+- Mit gültiger MaxKB-Lizenz gelten unverändert deren Einstellungen.
+- Tests: `cd apps && python manage.py test fredki_auth`.
 
 ### Spracherkennung mit eigenem Whisper-Server (whisper.cpp)
 
