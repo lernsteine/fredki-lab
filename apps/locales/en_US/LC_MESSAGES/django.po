@@ -2264,6 +2264,14 @@ msgstr "Chat record link"
 msgid "Get chat record by share link"
 msgstr "Get chat record by share link"
 
+#: apps/application/views/application_chat_link.py
+msgid "Get share link list by page"
+msgstr "Get share link list by page"
+
+#: apps/application/views/application_chat_link.py
+msgid "Delete share link"
+msgstr "Delete share link"
+
 #: apps/application/views/application_chat_record.py:42
 #: apps/application/views/application_chat_record.py:43
 #: apps/application/views/application_chat_record.py:44
@@ -3562,6 +3570,10 @@ msgstr "Get the session id according to the agent id"
 #: apps/resource_manage/views/application_chat.py:183
 msgid "Failed to cancel workflow"
 msgstr "Failed to cancel workflow"
+
+#: apps/chat/serializers/chat.py
+msgid "The workflow was interrupted because the service stopped unexpectedly"
+msgstr "The workflow was interrupted because the service stopped unexpectedly"
 
 #: apps/chat/views/v2/chat.py:296 apps/chat/views/v2/chat.py:297
 #: apps/chat/views/v2/chat.py:298 apps/chat/views/v3/chat.py:337
@@ -16689,3 +16701,127 @@ msgstr "Invalid chat type"
 #: apps/models_provider/serializers/model_serializer.py:366
 msgid "The API URL has changed. Please enter the credential again."
 msgstr "The API URL has changed. Please enter the credential again."
+
+
+#: apps/knowledge/services/image_archive.py
+msgid "There are no images to export"
+msgstr "There are no images to export"
+
+
+#: apps/knowledge/services/image_archive.py
+msgid "Invalid image ZIP. Upload a ZIP exported from the knowledge base."
+msgstr "Invalid image ZIP. Upload a ZIP exported from the knowledge base."
+
+
+#: apps/knowledge/services/image_archive.py
+#, python-brace-format
+msgid "A maximum of {} images can be imported at a time from ZIP files"
+msgstr "A maximum of {} images can be imported at a time from ZIP files"
+
+
+#: apps/knowledge/views/image_document.py
+msgid "Export knowledge base images as ZIP"
+msgstr "Export knowledge base images as ZIP"
+
+
+#: apps/resource_manage/views/image_document.py
+msgid "Export system knowledge base images as ZIP"
+msgstr "Export system knowledge base images as ZIP"
+
+
+#: apps/shared/views/shared_image_document.py
+msgid "Export shared knowledge base images as ZIP"
+msgstr "Export shared knowledge base images as ZIP"
+
+#: apps/portal/serializers/category.py
+msgid "Application IDs"
+msgstr "Application IDs"
+
+#: apps/portal/serializers/category.py
+msgid "Applications must be published and available on the portal"
+msgstr "Applications must be published and available on the portal"
+
+#: apps/portal/serializers/category.py
+msgid "Association status"
+msgstr "Association status"
+
+#: apps/portal/views/category.py
+msgid "Create portal categories"
+msgstr "Create portal categories"
+
+#: apps/portal/views/category.py
+msgid "Delete portal category"
+msgstr "Delete portal category"
+
+#: apps/portal/views/category.py
+msgid "Get applications in a portal category"
+msgstr "Get applications in a portal category"
+
+#: apps/chat/views/v3/portal.py
+#: apps/portal/views/category.py
+msgid "Get portal categories"
+msgstr "Get portal categories"
+
+#: apps/portal/views/category.py
+msgid "Get portal category options"
+msgstr "Get portal category options"
+
+#: apps/portal/serializers/category.py
+msgid "Keyword"
+msgstr "Keyword"
+
+#: apps/portal/views/category.py
+msgid "Link applications to a portal category"
+msgstr "Link applications to a portal category"
+
+#: apps/chat/serializers/portal.py
+msgid "Portal category ID"
+msgstr "Portal category ID"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category does not exist"
+msgstr "Portal category does not exist"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name"
+msgstr "Portal category name"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name already exists"
+msgstr "Portal category name already exists"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name cannot be empty"
+msgstr "Portal category name cannot be empty"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category names"
+msgstr "Portal category names"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category target ID"
+msgstr "Portal category target ID"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category target position"
+msgstr "Portal category target position"
+
+#: apps/portal/views/category.py
+msgid "Rename portal category"
+msgstr "Rename portal category"
+
+#: apps/portal/serializers/category.py
+msgid "Search field"
+msgstr "Search field"
+
+#: apps/portal/views/category.py
+msgid "Sort portal categories"
+msgstr "Sort portal categories"
+
+#: apps/portal/serializers/category.py
+msgid "Target portal category does not exist"
+msgstr "Target portal category does not exist"
+
+#: apps/portal/views/category.py
+msgid "Unlink applications from a portal category"
+msgstr "Unlink applications from a portal category"

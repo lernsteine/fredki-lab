@@ -15,6 +15,7 @@ import time
 
 import uuid_utils
 import uuid_utils.compat as uuid
+from django.db import connection
 from django.db.models import F, QuerySet
 from django.db.models.expressions import RawSQL
 from django.http import StreamingHttpResponse
@@ -45,6 +46,7 @@ from application.workflow.message.aggregator import AggregationManager
 from application.workflow.message.struct.failure_content import FailureContent
 from application.workflow.file_access import root_context
 from application.workflow.message_queue import get_message_queue
+from application.workflow import run_owner
 from application.workflow.nodes import get_start_node
 from application.workflow.nodes.start_node.start_node import get_default_global_variable
 from application.workflow.workflow_manage import WorkflowManage, CallBack
@@ -57,10 +59,40 @@ from common.handle.base_to_response import BaseToResponse
 from common.handle.impl.response.openai_to_response import OpenaiToResponse
 from common.handle.impl.response.system_to_response import SystemToResponse
 from common.utils.logger import maxkb_logger
+from common.utils.thread_pool import release_connection_before_wait
 from models_provider.models import Status
 from system_manage.models.chat_user_token_quota import ChatUserTokenQuota
 
 _CHAT_UNSET = object()
+_SSE_HEARTBEAT_SECONDS = 15
+
+
+def _wait_for_stream_item(source, idle_timeout=None, *, prepare=None):
+    """等待业务消息时发送 SSE 注释，心跳不写入消息队列，也不延长续传的空闲期限。"""
+    now = time.monotonic()
+    deadline = now + idle_timeout if idle_timeout is not None else None
+    next_ping = now + _SSE_HEARTBEAT_SECONDS
+    while True:
+        if deadline is not None and now >= deadline:
+            raise queue.Empty
+        if now >= next_ping:
+            yield ": ping\n\n"
+            now = time.monotonic()
+            next_ping = now + _SSE_HEARTBEAT_SECONDS
+            continue
+        wake_at = min(next_ping, deadline) if deadline is not None else next_ping
+        try:
+            item = source.get(timeout=wake_at - now)
+        except queue.Empty:
+            pass
+        else:
+            if prepare is None:
+                return item
+            # OpenAI 兼容流可能连续过滤进度消息，只有实际输出的帧才能重新计时。
+            frame = prepare(item)
+            if frame is not None:
+                return frame
+        now = time.monotonic()
 
 
 def get_work_flow(application):
@@ -417,6 +449,8 @@ class ChatSerializers(serializers.Serializer):
                     )
             result_queue.put(("done", None))
             message_queue.produce_done(chat_record_id_str)
+            # 正常结束不再需要运行归属。done 是异步写出的，删在它前面也安全：查不到归属时按存活处理，不会误判中断
+            run_owner.unbind(chat_record_id_str)
 
         call_back = CallBack(on_next, on_complete)
 
@@ -445,13 +479,22 @@ class ChatSerializers(serializers.Serializer):
         init_chat_variable(work_flow_manage, workflow, chat_variable)
         work_flow_manage.start_node.workflow_manage = work_flow_manage
         WorkflowRunRegistry.register(chat_record_id_str, str(chat_id), work_flow_manage)
+        # 登记运行所在的进程：进程异常退出后，续传方据其心跳过期判定中断
+        run_owner.bind(chat_record_id_str)
 
         if stream:
+
+            def prepare(item):
+                msg_type, data = item
+                if msg_type != "chunk":
+                    return item
+                frame = base_to_response.to_stream(chat_id, chat_record_id_str, data)
+                return (msg_type, frame) if frame is not None else None
 
             def generate():
                 work_flow_manage.run()
                 while True:
-                    msg_type, data = result_queue.get()
+                    msg_type, data = yield from _wait_for_stream_item(result_queue, prepare=prepare)
                     if msg_type == "done":
                         end_frame = base_to_response.to_stream_end(
                             chat_id,
@@ -470,11 +513,11 @@ class ChatSerializers(serializers.Serializer):
                         yield "data: [DONE]\n\n"
                         break
                     if msg_type == "chunk":
-                        frame = base_to_response.to_stream(chat_id, chat_record_id_str, data)
-                        if frame is not None:
-                            yield "data: " + frame + "\n\n"
+                        yield "data: " + data + "\n\n"
 
-            return to_stream_response_simple(generate())
+            response = to_stream_response_simple(generate())
+            response["X-Accel-Buffering"] = "no"
+            return response
         else:
             work_flow_manage.run()
             while True:
@@ -669,6 +712,81 @@ class OpenChatSerializers(serializers.Serializer):
         return chat_id
 
 
+# ==================== 运行中断 ====================
+
+
+# 读队列时每批的条数
+_QUEUE_READ_BATCH = 500
+
+
+def _aggregate_streamed(mq, chat_record_id: str) -> list:
+    """
+    读完队列里已经流出的内容块，按正常结束时的规则聚合（与 on_complete 的 aggregation 结果一致）。
+    FAILURE、USAGE 等不可聚合的块会被跳过；单个块解析失败只跳过该块。
+    """
+    aggregation = AggregationManager()
+    cursor = "0"
+    while True:
+        batch = mq.get_messages(chat_record_id, cursor, _QUEUE_READ_BATCH)
+        for item in batch:
+            try:
+                aggregation.aggregate_dict(json.loads(item["data"]))
+            except Exception as e:
+                maxkb_logger.warning(f"Skip unreadable streamed block [{chat_record_id}] {item.get('id')}: {e}")
+        if len(batch) < _QUEUE_READ_BATCH:
+            return aggregation.get_contents()
+        cursor = batch[-1]["id"]
+
+
+def _merge_messages(saved: list, streamed: list) -> list:
+    """
+    库里已有的消息与队列聚合结果按 (id, type) 合并：同一块以队列为准、保留原位置，新块追加在后。
+    进程恰好在写库之后、结束标记之前退出时，两边是同一批块，合并后不会重复。
+    """
+    merged = {}
+    for message in [*saved, *streamed]:
+        merged[(message.get("id"), message.get("type"))] = message
+    return list(merged.values())
+
+
+def interrupt_chat_record(chat_record_id: str) -> bool:
+    """
+    运行所在的进程已异常退出：往队列追加一条中断消息并结束；
+    对话记录写入已经流出的回答（从队列聚合）和同一条中断消息。
+    多个续传请求同时发现时只有一个会写入。
+    """
+    if not run_owner.claim_interrupt(chat_record_id):
+        return False
+    message = FailureContent(
+        str(uuid_utils.uuid7()),
+        str(_("The workflow was interrupted because the service stopped unexpectedly")),
+        Status.SUCCESS,
+        None,
+        None,
+    ).to_dict()
+    mq = get_message_queue()
+    # 先结束队列，让等待中的续传尽快收尾；之后读队列时即使读到这条中断消息，也会因不可聚合被跳过
+    mq.produce(chat_record_id, message)
+    mq.produce_done(chat_record_id)
+    try:
+        streamed = _aggregate_streamed(mq, chat_record_id)
+    except Exception as e:
+        # 读不到已流出的内容也要写入中断消息，不能让记录一直停在运行中
+        maxkb_logger.error(f"Read streamed blocks failed [{chat_record_id}]: {e}")
+        streamed = []
+    chat_record = (
+        QuerySet(ChatRecord)
+        .filter(id=chat_record_id)
+        .only("id", "chat_id", "question", "messages", "details", "create_time")
+        .first()
+    )
+    if chat_record is not None:
+        chat_record.messages = [*_merge_messages(chat_record.messages or [], streamed), message]
+        chat_record.save(update_fields=["messages"])
+        ChatHistory(chat_record.chat_id).append(chat_record)
+    return True
+
+
 # ==================== 断点续传 ====================
 
 # consume 桥接队列的上限：满了会反压 pump 线程，防止慢客户端把消息全堆进内存
@@ -736,6 +854,14 @@ class ResumeSerializers(serializers.Serializer):
         bridge: thread_queue.Queue = thread_queue.Queue(maxsize=_BRIDGE_MAXSIZE)
         done_sentinel = object()
         stop_event = threading.Event()
+        # 运行所在的进程异常退出时，判定中断并写入结束标记，consume 随后读到中断消息正常结束，不必等到超时
+        owner_watch = run_owner.RunOwnerWatch(chat_record_id, lambda: interrupt_chat_record(chat_record_id))
+
+        def should_stop():
+            if stop_event.is_set():  # 客户端断开时提前结束，省掉空转
+                return True
+            owner_watch.check()
+            return False
 
         def pump():
             try:
@@ -746,7 +872,7 @@ class ResumeSerializers(serializers.Serializer):
                     on_message=lambda mid, data: bridge.put((mid, data)),
                     on_done=lambda: bridge.put(done_sentinel),  # 契约保证有且仅一次
                     timeout=_CONSUME_TIMEOUT,
-                    should_stop=stop_event.is_set,  # 客户端断开时提前结束，省掉空转
+                    should_stop=should_stop,
                 )
             except Exception as e:
                 maxkb_logger.error(f"ResumeStream pump error [{chat_record_id}]: {e}")
@@ -755,7 +881,11 @@ class ResumeSerializers(serializers.Serializer):
                     bridge.put_nowait(done_sentinel)
                 except thread_queue.Full:
                     pass
+            finally:
+                # 判定中断时会在本线程查库写库；非请求线程的连接 Django 不会回收，这里主动关闭
+                connection.close()
 
+        release_connection_before_wait()
         worker = threading.Thread(target=pump, name=f"resume-{chat_record_id}", daemon=True)
         worker.start()
 
@@ -763,7 +893,7 @@ class ResumeSerializers(serializers.Serializer):
             while True:
                 try:
                     # 略大于 consume timeout：正常情况下哨兵会先到，这里只防线程异常挂死
-                    item = bridge.get(timeout=_CONSUME_TIMEOUT + 5)
+                    item = yield from _wait_for_stream_item(bridge, _CONSUME_TIMEOUT + 5)
                 except thread_queue.Empty:
                     maxkb_logger.warning(f"ResumeStream bridge idle timeout [{chat_record_id}]")
                     break

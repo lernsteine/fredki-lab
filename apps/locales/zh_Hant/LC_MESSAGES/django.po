@@ -2258,6 +2258,14 @@ msgstr "聊天記錄連結"
 msgid "Get chat record by share link"
 msgstr "透過分享連結取得聊天記錄"
 
+#: apps/application/views/application_chat_link.py
+msgid "Get share link list by page"
+msgstr "分頁取得分享連結列表"
+
+#: apps/application/views/application_chat_link.py
+msgid "Delete share link"
+msgstr "刪除分享連結"
+
 #: apps/application/views/application_chat_record.py:42
 #: apps/application/views/application_chat_record.py:43
 #: apps/application/views/application_chat_record.py:44
@@ -3550,6 +3558,10 @@ msgstr "根據智能體 ID 獲取會話 ID"
 #: apps/resource_manage/views/application_chat.py:183
 msgid "Failed to cancel workflow"
 msgstr "取消工作流失敗"
+
+#: apps/chat/serializers/chat.py
+msgid "The workflow was interrupted because the service stopped unexpectedly"
+msgstr "服務異常停止，工作流已中斷"
 
 #: apps/chat/views/v2/chat.py:296 apps/chat/views/v2/chat.py:297
 #: apps/chat/views/v2/chat.py:298 apps/chat/views/v3/chat.py:337
@@ -16431,3 +16443,127 @@ msgstr "聊天類型無效"
 #: apps/models_provider/serializers/model_serializer.py:366
 msgid "The API URL has changed. Please enter the credential again."
 msgstr "API URL 已修改，請重新輸入 API Key"
+
+
+#: apps/knowledge/services/image_archive.py
+msgid "There are no images to export"
+msgstr "目前知識庫沒有可導出的圖片"
+
+
+#: apps/knowledge/services/image_archive.py
+msgid "Invalid image ZIP. Upload a ZIP exported from the knowledge base."
+msgstr "圖片 ZIP 無效，請上傳知識庫導出的圖片 ZIP。"
+
+
+#: apps/knowledge/services/image_archive.py
+#, python-brace-format
+msgid "A maximum of {} images can be imported at a time from ZIP files"
+msgstr "包含 ZIP 的批次一次最多導入 {} 張圖片"
+
+
+#: apps/knowledge/views/image_document.py
+msgid "Export knowledge base images as ZIP"
+msgstr "導出知識庫圖片 ZIP"
+
+
+#: apps/resource_manage/views/image_document.py
+msgid "Export system knowledge base images as ZIP"
+msgstr "導出系統知識庫圖片 ZIP"
+
+
+#: apps/shared/views/shared_image_document.py
+msgid "Export shared knowledge base images as ZIP"
+msgstr "導出共享知識庫圖片 ZIP"
+
+#: apps/portal/serializers/category.py
+msgid "Application IDs"
+msgstr "智能體 ID"
+
+#: apps/portal/serializers/category.py
+msgid "Applications must be published and available on the portal"
+msgstr "智能體必須已發佈並上架到門戶"
+
+#: apps/portal/serializers/category.py
+msgid "Association status"
+msgstr "關聯狀態"
+
+#: apps/portal/views/category.py
+msgid "Create portal categories"
+msgstr "建立門戶分類"
+
+#: apps/portal/views/category.py
+msgid "Delete portal category"
+msgstr "刪除門戶分類"
+
+#: apps/portal/views/category.py
+msgid "Get applications in a portal category"
+msgstr "獲取門戶分類下的智能體"
+
+#: apps/chat/views/v3/portal.py
+#: apps/portal/views/category.py
+msgid "Get portal categories"
+msgstr "獲取門戶分類列表"
+
+#: apps/portal/views/category.py
+msgid "Get portal category options"
+msgstr "獲取門戶分類選項"
+
+#: apps/portal/serializers/category.py
+msgid "Keyword"
+msgstr "關鍵詞"
+
+#: apps/portal/views/category.py
+msgid "Link applications to a portal category"
+msgstr "關聯智能體到門戶分類"
+
+#: apps/chat/serializers/portal.py
+msgid "Portal category ID"
+msgstr "門戶分類 ID"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category does not exist"
+msgstr "門戶分類不存在"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name"
+msgstr "門戶分類名稱"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name already exists"
+msgstr "門戶分類名稱已存在"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category name cannot be empty"
+msgstr "門戶分類名稱不能為空"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category names"
+msgstr "門戶分類名稱列表"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category target ID"
+msgstr "門戶分類目標 ID"
+
+#: apps/portal/serializers/category.py
+msgid "Portal category target position"
+msgstr "門戶分類目標位置"
+
+#: apps/portal/views/category.py
+msgid "Rename portal category"
+msgstr "重新命名門戶分類"
+
+#: apps/portal/serializers/category.py
+msgid "Search field"
+msgstr "搜尋欄位"
+
+#: apps/portal/views/category.py
+msgid "Sort portal categories"
+msgstr "門戶分類排序"
+
+#: apps/portal/serializers/category.py
+msgid "Target portal category does not exist"
+msgstr "目標門戶分類不存在"
+
+#: apps/portal/views/category.py
+msgid "Unlink applications from a portal category"
+msgstr "取消門戶分類與智能體的關聯"

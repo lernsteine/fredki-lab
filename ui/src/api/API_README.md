@@ -111,9 +111,11 @@ Admin 与 Chat 分别维护请求客户端和业务接口。
 
 ## 请求约定
 
-- `constants.ts` 统一导出 `ADMIN_API_BASE_PATH` 和 `CHAT_API_BASE_PATH`，分别优先读取
-  `window.MaxKB.prefix` 和 `window.MaxKB.chatPrefix`，再回退到 `VITE_BASE_PATH` 和各自默认路径；
-  去掉末尾斜杠后追加 `/api`。Admin、Chat 请求客户端和会话流式请求复用这些常量。
+- `constants.ts` 统一导出 `ADMIN_API_BASE_PATH` 和 `CHAT_API_BASE_PATH`，去掉末尾斜杠后追加 `/api`。
+  `ADMIN_API_BASE_PATH` 优先读取 `window.MaxKB.prefix`，再回退到 `VITE_BASE_PATH` 和 `/admin/`。
+  `CHAT_API_BASE_PATH` 按入口取值：Chat 入口（`VITE_APP_NAME=chat`）读取 `window.MaxKB.prefix`，
+  Admin 入口读取 `window.MaxKB.chatPrefix`，缺失时回退到 `/chat/`，不回退 `VITE_BASE_PATH`。
+  后端返回入口 HTML 时按 `CHAT_PATH` 改写这些运行时前缀。Admin、Chat 请求客户端和会话流式请求复用这些常量。
 - Admin 普通业务接口只声明相对资源路径，由 `core/request.ts` 的 Axios baseURL 处理部署前缀；
   流式接口显式传入对应的 API base 常量。
 - Admin Router 直接读取 `window.MaxKB` 运行时路径配置，请求客户端通过上述常量读取；`Window` 和
@@ -293,7 +295,7 @@ Workspace、System 资源管理和 System 共享资源均在各自 `knowledge/kn
 
 `system/shared-resources/knowledge/knowledge.ts` 使用 `/system/shared/knowledge`，维护分页、详情、
 通用 / Web / 飞书 / 工作流创建、导入、删除、重新向量化、Web 同步、关联问题、分词索引、MCP
-配置与三种导出。工作流创建在 Workspace 与 System 共享范围均由同一个 Knowledge API 的
+配置与四种导出。工作流创建在 Workspace 与 System 共享范围均由同一个 Knowledge API 的
 `postKnowledgeWorkflow` 提交；工作流转换由各范围的 `knowledge.ts` 维护，
 `workspace/knowledge/workflow.ts` 仅维护已创建知识库的画布接口。System 共享范围没有工作空间文件夹或批量接口。复用创建入口
 和卡片 Action 时使用完整 Workspace / System 资源管理 / System 共享知识库 API 的联合类型，由页面显式传入当前范围的 API。
@@ -334,6 +336,9 @@ PUT `/<id>/document/batch_generate_related`，单项也传 document_id_list，�
 putKnowledgeKeywordIndex 通过 PUT tokenize 提交分词索引；MCP 配置查询见下文“知识库权限与详情范围”。
 exportKnowledgeExcel、exportKnowledgeZip、exportKnowledge 下载文档 Excel、带图片文档 ZIP、可导入知识库 ZIP；
 exportKnowledge 第三个参数为 withSourceFile，通过查询参数 with_source_file 传入是否包含源文件。
+通用和工作流知识库通过 exportKnowledgeImageZip 请求 GET `/<id>/export_image_zip`，下载独立图片 ZIP。
+包内 `manifest.json` 包含 version 和 images，按 path 对应 `images/` 中的原图，分别保留图片名称 name、
+原始文件名 file_name、分段标题 title 和正文 content。文档内嵌图仍随文档 ZIP 导出。
 postKnowledgeImport 以 FormData file、folder_id 上传，响应 knowledge_id、type。
 
 putKnowledge 更新通用字段，Workspace 飞书使用 putLarkKnowledge；编辑接口不允许修改文件夹。
@@ -691,7 +696,7 @@ Workspace 共享仅有 `getProblemsPage`，不补造详情或写接口，不回�
 | putUnlinkTagDocuments       | PUT tag/<tagId>/docs_delete，`{ id_list }`，取消同一标签的文档关联                      |
 
 标签名称／值上限 64／128；导入第一行“标签、标签值”，空行跳过，所有工作表统一校验。
-关联文档复用 getDocumentPage，resource_type: document、tags: [tagId]；未关联另传 tag_exclude: true。
+关联文档和图片复用 getDocumentPage，resource_type 分别为 document／image、tags: [tagId]；未关联另传 tag_exclude: true。
 
 ### 工作空间共享资源查询
 

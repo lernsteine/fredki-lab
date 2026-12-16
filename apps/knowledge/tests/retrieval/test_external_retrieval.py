@@ -1,18 +1,30 @@
 import json
+import os
 import shlex
 from contextlib import ExitStack
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from django.test import RequestFactory, SimpleTestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import resolve
 from rest_framework.exceptions import ValidationError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 
 from common.auth.constants.permission_constants import PermissionConstants
 from chat.mcp import knowledge as knowledge_mcp
 from chat.views.v3 import knowledge as views
-from knowledge.models import DocumentResourceType, Knowledge, KnowledgeType, SourceType
+from knowledge.models import (
+    Document,
+    DocumentResourceType,
+    Knowledge,
+    KnowledgeType,
+    Paragraph,
+    ParagraphAsset,
+    Problem,
+    ProblemParagraphMapping,
+    SourceType,
+)
 from knowledge.serializers.external_retrieval import (
     ExternalServiceSerializer,
     ExternalServiceSettings,
@@ -376,6 +388,7 @@ class RetrievalCoreTests(SimpleTestCase):
         self.vector = self.stack.enter_context(patch.object(core.VectorStore, "get_embedding_vector"))
         self.documents = self.stack.enter_context(patch.object(core.Document, "objects"))
         self.paragraphs = self.stack.enter_context(patch.object(core.Paragraph, "objects"))
+        self.paragraphs.select_related.return_value.only.return_value = self.paragraphs.select_related.return_value
         self.paragraphs.select_related.return_value.exclude.return_value = self.paragraphs.select_related.return_value
         self.paragraphs.select_related.return_value.filter.return_value = [
             SimpleNamespace(
@@ -395,7 +408,9 @@ class RetrievalCoreTests(SimpleTestCase):
         return core.retrieve(KID, access.RetrievalIdentity(), {"query_text": "hello", **data})
 
     def test_keyword_search_and_scoped_citations(self):
-        result = self.retrieve(search_mode="keywords")
+        with patch.object(core, "release_connection_before_wait") as release:
+            result = self.retrieve(search_mode="keywords")
+        release.assert_not_called()
         self.model.assert_not_called()
         self.assertEqual(result["hits"][0]["citation"]["document_name"], "document")
         self.assertEqual(result["hits"][0]["knowledge_type"], KnowledgeType.BASE)
@@ -431,9 +446,70 @@ class RetrievalCoreTests(SimpleTestCase):
 
     def test_revoke_or_close_while_model_runs_discards_result(self):
         self.authorize.side_effect = [knowledge(), access.RetrievalError("access_denied", "denied", 403)]
-        with self.assertRaises(access.RetrievalError):
+        with patch.object(core, "release_connection_before_wait") as release, self.assertRaises(access.RetrievalError):
             self.retrieve()
+        release.assert_called_once_with()
         self.stats.assert_not_called()
+
+
+class RetrievalSourceTests(TestCase):
+    def setUp(self):
+        self.kb = Knowledge.objects.create(name="manual")
+        self.doc = Document.objects.create(knowledge=self.kb, name="guide", char_length=100)
+        self.problem = Problem.objects.create(knowledge=self.kb, content="question")
+        self.vector = self.enterContext(patch.object(core.VectorStore, "get_embedding_vector")).return_value
+        self.stats = self.enterContext(patch.object(core, "record_recall_safely"))
+        self.enterContext(patch.object(core, "authorize_external", return_value=self.kb))
+
+    def source_hit(self, kind):
+        paragraph = Paragraph.objects.create(knowledge=self.kb, document=self.doc, content="answer")
+        fields = dict(knowledge=self.kb, document=self.doc, paragraph=paragraph)
+        if kind == SourceType.PROBLEM:
+            source = ProblemParagraphMapping.objects.create(problem=self.problem, **fields)
+        else:
+            source = ParagraphAsset.objects.create(file_id=uuid4(), **fields)
+        return {"paragraph_id": str(paragraph.id), "source_type": kind.value, "source_id": str(source.id)}
+
+    def retrieve(self, matches, queries):
+        self.vector.hit_test.return_value = matches
+        # Inactive documents, joined paragraphs and at most one lookup for each referenced source type.
+        with self.assertNumQueries(queries):
+            return core.retrieve(
+                str(self.kb.id), access.RetrievalIdentity(), {"query_text": "text", "search_mode": "keywords"}
+            )["hits"]
+
+    def test_problem_only_retrieval_uses_one_mapping_query_and_no_asset_query(self):
+        matches = [self.source_hit(SourceType.PROBLEM) for _ in range(5)]
+        hits = self.retrieve(matches, queries=3)
+        self.assertEqual([hit["source_id"] for hit in hits], [hit["source_id"] for hit in matches])
+
+    def test_problem_and_image_sources_are_batched_and_keep_retrieval_order(self):
+        problems = [self.source_hit(SourceType.PROBLEM) for _ in range(3)]
+        images = [self.source_hit(SourceType.IMAGE) for _ in range(2)]
+        expected = [images[1], problems[2], images[0], problems[0], problems[1]]
+        hits = self.retrieve([*expected, images[1]], queries=4)
+        self.assertEqual([hit["source_id"] for hit in hits], [hit["source_id"] for hit in expected])
+        self.assertTrue(all(hit["citation"]["document_name"] == "guide" for hit in hits))
+        self.stats.assert_called_once_with(expected)
+
+    def test_mismatched_and_missing_sources_do_not_hide_a_later_valid_hit(self):
+        first = self.source_hit(SourceType.PROBLEM)
+        second = self.source_hit(SourceType.IMAGE)
+        wrong_doc = self.source_hit(SourceType.PROBLEM)
+        wrong_kb = self.source_hit(SourceType.IMAGE)
+        ProblemParagraphMapping.objects.filter(id=wrong_doc["source_id"]).update(document_id=uuid4())
+        ParagraphAsset.objects.filter(id=wrong_kb["source_id"]).update(knowledge_id=uuid4())
+        matches = [
+            {**first, "paragraph_id": second["paragraph_id"]},
+            {**second, "source_id": str(uuid4())},
+            wrong_doc,
+            wrong_kb,
+            first,
+            second,
+        ]
+        hits = self.retrieve(matches, queries=4)
+        self.assertEqual([hit["source_id"] for hit in hits], [first["source_id"], second["source_id"]])
+        self.stats.assert_called_once_with([first, second])
 
 
 class RetrievalAuthenticationTests(SimpleTestCase):
@@ -595,9 +671,29 @@ class RetrievalTransportTests(SimpleTestCase):
     def test_mcp_rechecks_auth_on_every_request(self):
         self.assertEqual(self.rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).status_code, 200)
         self.auth.side_effect = access.RetrievalError("invalid_api_key", "Invalid API key.", 401)
-        response = self.rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        with self.assertNoLogs("max_kb", level="ERROR"):
+            response = self.rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response["WWW-Authenticate"], "Bearer")
+
+    def test_mcp_pool_timeout_logs_only_safe_diagnostics(self):
+        self.auth.side_effect = PoolTimeout("private connection details")
+        with self.assertLogs("max_kb", level="ERROR") as logs:
+            response = self.rpc(
+                {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"query_text": "private query"}},
+                HTTP_AUTHORIZATION="Bearer private-key",
+            )
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            json.loads(response.content),
+            {"jsonrpc": "2.0", "id": None, "error": {"code": -32603, "message": "Knowledge retrieval failed."}},
+        )
+        (record,) = logs.records
+        self.assertIsNone(record.exc_info)
+        self.assertRegex(
+            record.getMessage(),
+            rf"^Knowledge MCP HTTP 503 pid={os.getpid()} stage=read_request error=sqlalchemy\.exc\.TimeoutError elapsed_ms=\d+$",
+        )
 
     def test_protocol_validation(self):
         for data, code in (
@@ -628,7 +724,17 @@ class RetrievalTransportTests(SimpleTestCase):
         self.assertEqual(response.status_code, 503)
         self.assertNotIn(b"private", response.content)
         self.mcp.side_effect = RuntimeError("private credentials")
-        response = self.rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": f"knowledge_{KID}"}})
+        with self.assertLogs("max_kb", level="ERROR") as logs:
+            response = self.rpc(
+                {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": f"knowledge_{KID}"}}
+            )
+        (record,) = logs.records
+        self.assertIsNone(record.exc_info)
+        self.assertRegex(
+            record.getMessage(),
+            rf"^Knowledge MCP tool error pid={os.getpid()} stage=retrieve error=builtins\.RuntimeError elapsed_ms=\d+$",
+        )
+        self.assertEqual(response.status_code, 200)
         self.assertTrue(json.loads(response.content)["result"]["isError"])
         self.assertNotIn(b"private", response.content)
 
@@ -708,6 +814,20 @@ class GlobalKnowledgeMCPTests(SimpleTestCase):
         self.assertEqual([tool["name"] for tool in tools], ["list_knowledge", "search_knowledge"])
         self.assertEqual(tools[1]["inputSchema"]["required"], ["knowledge_id"])
         self.assertIn("image_list", tools[1]["inputSchema"]["properties"])
+
+    def test_global_mcp_dispatch_failure_preserves_id_without_logging_it(self):
+        with (
+            patch.object(views, "authenticate_key", return_value=self.identity),
+            patch.object(
+                knowledge_mcp.ChatUserKnowledgeMCPToolHandler, "list_tools", side_effect=RuntimeError("private")
+            ),
+            self.assertLogs("max_kb", level="ERROR") as logs,
+        ):
+            response = self.rpc({"jsonrpc": "2.0", "id": "private-id", "method": "tools/list"})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(json.loads(response.content)["id"], "private-id")
+        self.assertIn("stage=dispatch error=builtins.RuntimeError", logs.output[0])
+        self.assertNotIn("private", logs.output[0])
 
     def test_rejects_foreign_origin(self):
         response = self.rpc({"jsonrpc": "2.0", "id": 1, "method": "ping"}, HTTP_ORIGIN="https://foreign.example")

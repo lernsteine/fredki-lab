@@ -292,9 +292,11 @@ class Document(AppModelMixin):
     文档表
     """
 
+    NAME_MAX_LENGTH = 256
+
     id = models.UUIDField(primary_key=True, max_length=128, default=uuid.uuid7, editable=False, verbose_name="主键id")
     knowledge = models.ForeignKey(Knowledge, on_delete=models.DO_NOTHING, verbose_name="知识库id")
-    name = models.CharField(max_length=150, verbose_name="文档名称", db_index=True)
+    name = models.CharField(max_length=NAME_MAX_LENGTH, verbose_name="文档名称", db_index=True)
     char_length = models.IntegerField(verbose_name="文档字符数 冗余字段")
     status = models.CharField(verbose_name="状态", max_length=20, default=get_default_status, db_index=True)
     status_meta = models.JSONField(verbose_name="状态统计数据", default=default_status_meta)
@@ -651,6 +653,12 @@ class File(AppModelMixin):
         except zipfile.BadZipFile:
             # 如果数据不是zip格式，直接返回原始数据
             return data
+
+    def get_stored_size(self):
+        """SeaweedFS 中保存的是原始字节，返回其大小；旧的 pg 大对象可能经过 zip 压缩，无法按字节偏移读取，返回 None。"""
+        if self.storage_type != "seaweedfs":
+            return None
+        return get_s3_client().head_object(Bucket=get_bucket(), Key=self.oss_key)["ContentLength"]
 
     def get_bytes_stream(self, start=0, end=None, chunk_size=64 * 1024):
         if self.storage_type == "seaweedfs":

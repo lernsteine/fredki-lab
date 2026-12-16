@@ -1,6 +1,6 @@
 from django.urls import path, include
 
-from application.views import ChatRecordDetailView, ChatRecordLinkView
+from application.views import ChatRecordDetailView, ChatRecordLinkView, ChatShareLinkView
 from chat.views import v2 as v2_views, v3 as v3_views
 from chat.views.v3.knowledge import knowledge_global_mcp_view, knowledge_mcp_view, retrieve_view
 
@@ -27,6 +27,8 @@ v3=[
         path('chat/<str:chat_id>/chat_record/<str:chat_record_id>/resume_chat_message',v3_views.ResumeStreamView.as_view(), name='v3_resume_chat_message'),
         path('chat/<str:chat_id>/chat_record/<str:chat_record_id>/truncate',v3_views.ChatRecordTruncateView.as_view(), name='v3_truncate_chat_record'),
         path('chat/<str:chat_id>/share_chat',ChatRecordLinkView.as_view(),name='v3_share_chat'),
+        path('share_link/<int:current_page>/<int:page_size>',ChatShareLinkView.PageView.as_view(),name='v3_share_link_page'),
+        path('share_link/<str:link>',ChatShareLinkView.Operate.as_view(),name='v3_share_link_operate'),
         path('chat/<str:chat_id>',v3_views.HistoricalConversationView.Operate.as_view(), name='v3_historical_conversation_operate'),
         path('mcp', v3_views.mcp_view),
     ])),
@@ -47,6 +49,7 @@ v3=[
     path('chat_user/current/language', v3_views.ChatUserLanguageView.as_view(), name='v3_chat_user_language'),
     path('chat_user/current/reset_password', v3_views.ResetCurrentUserPasswordView.as_view(), name='v3_reset_password_current'),
     path('api_key', v3_views.ChatUserApiKeyView.as_view()),
+    path('portal/category', v3_views.PortalCategoryView.as_view(), name='v3_portal_category'),
     path('portal/application/<int:current_page>/<int:page_size>', v3_views.PortalApplicationView.as_view(), name='v3_portal_application'),
     path('portal/chat/<int:current_page>/<int:page_size>', v3_views.PortalHistoricalConversationView.as_view(), name='v3_portal_historical_conversation'),
     path('portal/chat/<str:application_id>/<int:current_page>/<int:page_size>', v3_views.PortalConversationQueryView.as_view(), name='v3_portal_conversation_query'),

@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _
 from rest_framework.exceptions import ValidationError
 
 from common.config.embedding_config import VectorStore
+from common.utils.thread_pool import release_connection_before_wait
 from knowledge.models import (
     Document,
     File,
@@ -28,16 +29,33 @@ from knowledge.services.retrieval_access import authorize_external, refresh_iden
 from knowledge.services.retrieval_stats import record_recall_safely
 
 
-def valid_source(hit, paragraph):
+def _source_links(matches, paragraphs, knowledge_id):
+    """按类型批量读取来源，保留来源与文档、段落的完整对应关系。"""
+    links = set()
+    for kind, model in ((SourceType.PROBLEM, ProblemParagraphMapping), (SourceType.IMAGE, ParagraphAsset)):
+        source_type = str(kind.value)
+        source_ids = {
+            hit["source_id"]
+            for hit in matches
+            if str(hit.get("source_type")) == source_type
+            and hit.get("source_id")
+            and str(hit["paragraph_id"]) in paragraphs
+        }
+        if not source_ids:
+            continue
+        rows = model.objects.filter(knowledge_id=knowledge_id, id__in=source_ids).values_list(
+            "id", "paragraph_id", "document_id"
+        )
+        for source_id, paragraph_id, document_id in rows:
+            links.add((source_type, str(source_id), paragraph_id, document_id))
+    return links
+
+
+def valid_source(hit, paragraph, links):
     source_id, source_type = str(hit.get("source_id")), str(hit.get("source_type"))
     if source_type in {str(SourceType.PARAGRAPH.value), str(SourceType.TITLE.value)}:
         return source_id == str(paragraph.id)
-    filters = dict(knowledge_id=paragraph.knowledge_id, document_id=paragraph.document_id, paragraph_id=paragraph.id)
-    if source_type == str(SourceType.IMAGE.value):
-        return ParagraphAsset.objects.filter(id=source_id, **filters).exists()
-    if source_type == str(SourceType.PROBLEM.value):
-        return ProblemParagraphMapping.objects.filter(id=source_id, **filters).exists()
-    return False
+    return (source_type, source_id, paragraph.id, paragraph.document_id) in links
 
 
 def score(value):
@@ -62,6 +80,9 @@ def retrieve(knowledge_id, identity, data):
             image_inputs = load_image_query_inputs(data["image_list"], file_queryset=uploads)
         except QueryImageError as exc:
             raise ValidationError({"image_list": str(exc.message)}) from exc
+    if mode != SearchMode.keywords:
+        # 向量和混合检索会先请求嵌入模型，关键词检索直接使用数据库。
+        release_connection_before_wait()
     matches = VectorStore.get_embedding_vector().hit_test(
         data["query_text"],
         [str(knowledge.id)],
@@ -77,6 +98,7 @@ def retrieve(knowledge_id, identity, data):
     paragraphs = {
         str(p.id): p
         for p in Paragraph.objects.select_related("document")
+        .only("id", "title", "content", "document__name", "document__resource_type", "document__meta")
         .exclude(local_state=LocalState.DELETED)
         .filter(
             id__in=[row["paragraph_id"] for row in matches],
@@ -86,10 +108,11 @@ def retrieve(knowledge_id, identity, data):
             document__is_active=True,
         )
     }
+    links = _source_links(matches, paragraphs, knowledge.id)
     hits, recalled, seen = [], [], set()
     for match in matches:
         paragraph = paragraphs.get(str(match["paragraph_id"]))
-        if paragraph is None or paragraph.id in seen or not valid_source(match, paragraph):
+        if paragraph is None or paragraph.id in seen or not valid_source(match, paragraph, links):
             continue
         seen.add(paragraph.id)
         hits.append(
