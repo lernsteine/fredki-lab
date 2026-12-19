@@ -38,6 +38,8 @@
     "thinkingCompleted": "思考完成",
     "toolsCalled": "調用了 {count} 個工具",
     "failedToolCount": "{count} 個失敗",
+    "showMiddleTools": "展開其餘 {count} 個工具",
+    "hideMiddleTools": "收起中間 {count} 個工具",
     "fileStatusOnly": "僅文件狀態變化，無代碼內容變更。",
     "lineCount": "{count} 行",
     "formSubmitted": "已提交",
@@ -106,6 +108,9 @@
   },
   "share": {
     "label": "分享",
+    "history": "分享記錄",
+    "historyEmpty": "暫無分享記錄",
+    "noMatches": "沒有匹配的分享記錄",
     "title": "分享對話",
     "copy": "複製鏈接",
     "copiedMessage": "分享鏈接已複製",

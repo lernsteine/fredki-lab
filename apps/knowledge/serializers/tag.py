@@ -17,7 +17,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from common.exception.app_exception import AppApiException
-from knowledge.models import DocumentResourceType, DocumentTag, Knowledge, Tag
+from knowledge.models import DocumentResourceType, DocumentTag, Knowledge, KnowledgeScope, Tag
 
 
 class TagModelSerializer(serializers.ModelSerializer):
@@ -41,6 +41,20 @@ class TagEditSerializer(serializers.Serializer):
     value = serializers.CharField(required=False, max_length=128, label=_("Tag Value"))
 
 
+def _delete_knowledge_tags(knowledge_id, tag_ids, *, by_key):
+    if not tag_ids:
+        return
+    tags = Tag.objects.filter(knowledge_id=knowledge_id)
+    selected = tags.filter(id__in=tag_ids)
+    if by_key:
+        selected = tags.filter(key__in=selected.values("key"))
+    owned_ids = set(selected.select_for_update().order_by("id").values_list("id", flat=True))
+    if not set(tag_ids).issubset(owned_ids):
+        raise AppApiException(500, _("Tag id does not exist"))
+    DocumentTag.objects.filter(tag_id__in=owned_ids, document__knowledge_id=knowledge_id).delete()
+    tags.filter(id__in=owned_ids).delete()
+
+
 class TagSerializers(serializers.Serializer):
     class Create(serializers.Serializer):
         workspace_id = serializers.CharField(required=True, label=_("Workspace ID"))
@@ -49,10 +63,9 @@ class TagSerializers(serializers.Serializer):
 
         def is_valid(self, *, raise_exception=False):
             super().is_valid(raise_exception=True)
-            workspace_id = self.data.get("workspace_id")
-            query_set = QuerySet(Knowledge).filter(id=self.data.get("knowledge_id"))
-            if workspace_id and workspace_id != "None":
-                query_set = query_set.filter(workspace_id=workspace_id)
+            query_set = QuerySet(Knowledge).filter(
+                id=self.validated_data["knowledge_id"], workspace_id=self.validated_data["workspace_id"]
+            )
             if not query_set.exists():
                 raise AppApiException(500, _("Knowledge id does not exist"))
 
@@ -92,7 +105,7 @@ class TagSerializers(serializers.Serializer):
             super().is_valid(raise_exception=True)
             workspace_id = self.data.get("workspace_id")
             query_set = QuerySet(Knowledge).filter(id=self.data.get("knowledge_id"))
-            if workspace_id and workspace_id != "None":
+            if workspace_id:
                 query_set = query_set.filter(workspace_id=workspace_id)
             if not query_set.exists():
                 raise AppApiException(500, _("Knowledge id does not exist"))
@@ -134,19 +147,9 @@ class TagSerializers(serializers.Serializer):
         @transaction.atomic
         def delete(self, delete_type: str):
             self.is_valid(raise_exception=True)
-            if delete_type == "key":
-                # 删除同一knowledge_id下相同key的所有标签
-                tag = (
-                    QuerySet(Tag).filter(id=self.data.get("tag_id"), knowledge_id=self.data.get("knowledge_id")).first()
-                )
-                if tag is None:
-                    raise AppApiException(500, _("Tag id does not exist"))
-                QuerySet(Tag).filter(knowledge_id=tag.knowledge_id, key=tag.key).delete()
-                QuerySet(DocumentTag).filter(tag_id=tag.id).delete()
-            else:
-                # 仅删除当前标签
-                QuerySet(Tag).filter(id=self.data.get("tag_id"), knowledge_id=self.data.get("knowledge_id")).delete()
-                QuerySet(DocumentTag).filter(tag_id=self.data.get("tag_id")).delete()
+            _delete_knowledge_tags(
+                self.validated_data["knowledge_id"], [self.validated_data["tag_id"]], by_key=delete_type == "key"
+            )
 
     class BatchDelete(serializers.Serializer):
         workspace_id = serializers.CharField(required=True, label=_("Workspace ID"))
@@ -157,7 +160,7 @@ class TagSerializers(serializers.Serializer):
             super().is_valid(raise_exception=True)
             workspace_id = self.data.get("workspace_id")
             query_set = QuerySet(Knowledge).filter(id=self.data.get("knowledge_id"))
-            if workspace_id and workspace_id != "None":
+            if workspace_id:
                 query_set = query_set.filter(workspace_id=workspace_id)
             if not query_set.exists():
                 raise AppApiException(500, _("Knowledge id does not exist"))
@@ -165,40 +168,31 @@ class TagSerializers(serializers.Serializer):
         @transaction.atomic
         def batch_delete(self):
             self.is_valid(raise_exception=True)
-            tag_ids = self.data.get("tag_ids", [])
-            if not tag_ids:
-                return
-
-            # 获取要删除的标签的key
-            tags_to_delete = QuerySet(Tag).filter(id__in=tag_ids, knowledge_id=self.data.get("knowledge_id"))
-            keys_to_delete = set(tags_to_delete.values_list("key", flat=True))
-
-            # 删除具有相同key的所有标签
-            QuerySet(Tag).filter(knowledge_id=self.data.get("knowledge_id"), key__in=keys_to_delete).delete()
-
-            # 删除关联的DocumentTag
-            QuerySet(DocumentTag).filter(tag_id__in=tag_ids).delete()
+            _delete_knowledge_tags(self.validated_data["knowledge_id"], self.validated_data["tag_ids"], by_key=True)
 
     class Query(serializers.Serializer):
         workspace_id = serializers.CharField(required=True, label=_("Workspace ID"))
         knowledge_id = serializers.UUIDField(required=True, label=_("Knowledge ID"))
         name = serializers.CharField(required=False, allow_null=True, allow_blank=True, label=_("search value"))
 
-        def is_valid(self, *, raise_exception=False):
-            super().is_valid(raise_exception=True)
-            workspace_id = self.data.get("workspace_id")
-            query_set = QuerySet(Knowledge).filter(id=self.data.get("knowledge_id"))
-            if workspace_id and workspace_id != "None":
-                query_set = query_set.filter(workspace_id=workspace_id)
-            if not query_set.exists():
+        def get_knowledge_queryset(self):
+            return Knowledge.objects.filter(
+                workspace_id=self.validated_data["workspace_id"], scope=KnowledgeScope.WORKSPACE
+            )
+
+        def get_tag_queryset(self):
+            self.is_valid(raise_exception=True)
+            knowledge = self.get_knowledge_queryset().filter(id=self.validated_data["knowledge_id"])
+            if not knowledge.exists():
                 raise AppApiException(500, _("Knowledge id does not exist"))
+            tags = Tag.objects.filter(knowledge__in=knowledge)
+            if name := self.validated_data.get("name"):
+                tags = tags.filter(Q(key__icontains=name) | Q(value__icontains=name))
+            return tags
 
         def list(self):
-            self.is_valid(raise_exception=True)
-            knowledge_id = self.data["knowledge_id"]
-            tags = QuerySet(Tag).filter(knowledge_id=knowledge_id)
-            if name := self.data.get("name"):
-                tags = tags.filter(Q(key__icontains=name) | Q(value__icontains=name))
+            tags = self.get_tag_queryset()
+            knowledge_id = self.validated_data["knowledge_id"]
 
             # 与关联列表保持一致，只统计当前知识库内的资源，保留没有关联的标签值。
             in_knowledge = Q(documenttag__document__knowledge_id=knowledge_id)

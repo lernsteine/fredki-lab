@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from django.db import connection
 from django.test import TestCase, TransactionTestCase
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from application.models import Application, ApplicationAccessToken, ApplicationFolder
@@ -56,9 +57,7 @@ class PortalCategoryAssociationTests(PortalCategoryTestMixin, TestCase):
         )
 
         list_row = PortalCategoryListSerializer(data={}).list()[0]
-        drawer_page = PortalCategoryApplicationQuerySerializer(data={"tab": "linked", "current_page": 1}).page(
-            str(category.id)
-        )
+        drawer_page = PortalCategoryApplicationQuerySerializer(data={"category_id": str(category.id)}).page(1, 20)
 
         self.assertEqual(list_row["associated_count"], 2)
         self.assertEqual(drawer_page["total"], list_row["associated_count"])
@@ -67,14 +66,22 @@ class PortalCategoryAssociationTests(PortalCategoryTestMixin, TestCase):
             {str(published_a.id), str(published_b.id)},
         )
 
-        PortalCategoryApplicationsSerializer(data={"application_ids": [str(published_a.id)]}).unlink(str(category.id))
+        PortalCategoryApplicationsSerializer(
+            data={"category_id": str(category.id), "application_ids": [str(published_a.id)]}
+        ).unlink()
         list_row = PortalCategoryListSerializer(data={}).list()[0]
-        drawer_page = PortalCategoryApplicationQuerySerializer(data={"tab": "linked", "current_page": 1}).page(
-            str(category.id)
-        )
+        drawer_page = PortalCategoryApplicationQuerySerializer(data={"category_id": str(category.id)}).page(1, 20)
 
         self.assertEqual(list_row["associated_count"], 1)
         self.assertEqual(drawer_page["total"], list_row["associated_count"])
+
+        unlinked_page = PortalCategoryApplicationQuerySerializer(data={"category_id": str(category.id)}).page(
+            1, 20, is_linked=False
+        )
+        self.assertEqual(
+            {record["id"] for record in unlinked_page["records"]},
+            {str(published_a.id)},
+        )
 
 
 class PortalCategoryCreateTests(PortalCategoryTestMixin, TestCase):
@@ -111,6 +118,37 @@ class PortalCategoryCreateTests(PortalCategoryTestMixin, TestCase):
         PortalCategoryCreateSerializer(data={"names": [f" {name_64} "]}).insert()
         self.assertEqual(PortalCategory.objects.get().name, name_64)
 
+    def test_create_stops_at_limit_and_warns_without_rolling_back(self):
+        PortalCategory.objects.bulk_create(
+            [PortalCategory(name=f"existing-{index}", sort_order=index) for index in range(19)]
+        )
+
+        with self.assertRaises(AppApiException) as context:
+            PortalCategoryCreateSerializer(data={"names": ["last category", "over limit"]}).insert()
+
+        self.assertEqual(context.exception.code, 500)
+        self.assertEqual(
+            str(context.exception.message),
+            _("A maximum of {} portal categories is allowed").format(20),
+        )
+        self.assertEqual(PortalCategory.objects.count(), 20)
+        self.assertTrue(PortalCategory.objects.filter(name="last category").exists())
+        self.assertFalse(PortalCategory.objects.filter(name="over limit").exists())
+
+        with self.assertRaises(AppApiException):
+            PortalCategoryCreateSerializer(data={"names": ["another over limit"]}).insert()
+        self.assertEqual(PortalCategory.objects.count(), 20)
+
+    def test_create_existing_category_is_skipped_when_at_limit(self):
+        PortalCategory.objects.bulk_create(
+            [PortalCategory(name=f"existing-{index}", sort_order=index) for index in range(20)]
+        )
+
+        result = PortalCategoryCreateSerializer(data={"names": ["existing-0"]}).insert()
+
+        self.assertEqual(result, {"created_count": 0, "skipped_count": 1})
+        self.assertEqual(PortalCategory.objects.count(), 20)
+
 
 class PortalCategoryDeleteTests(PortalCategoryTestMixin, TestCase):
     def test_delete_cascades_relations_without_changing_application_publication(self):
@@ -120,7 +158,7 @@ class PortalCategoryDeleteTests(PortalCategoryTestMixin, TestCase):
         PortalCategoryApplication.objects.create(category=category, application=application)
         PortalCategoryApplication.objects.create(category=other_category, application=application)
 
-        PortalCategoryDeleteSerializer().delete(str(category.id))
+        PortalCategoryDeleteSerializer(data={"category_id": str(category.id)}).delete()
 
         self.assertFalse(PortalCategory.objects.filter(id=category.id).exists())
         self.assertFalse(PortalCategoryApplication.objects.filter(category_id=category.id).exists())
@@ -144,13 +182,14 @@ class PortalCategoryApplicationTests(PortalCategoryTestMixin, TestCase):
 
         result = PortalCategoryApplicationsSerializer(
             data={
+                "category_id": str(category.id),
                 "application_ids": [
                     str(existing_application.id),
                     str(new_application.id),
                     str(existing_application.id),
-                ]
+                ],
             }
-        ).link(str(category.id))
+        ).link()
 
         self.assertTrue(result)
         self.assertCountEqual(
@@ -168,13 +207,16 @@ class PortalCategoryApplicationTests(PortalCategoryTestMixin, TestCase):
             with self.subTest(application=invalid_application.name):
                 with self.assertRaises(AppApiException):
                     PortalCategoryApplicationsSerializer(
-                        data={"application_ids": [str(valid_application.id), str(invalid_application.id)]}
-                    ).link(str(category.id))
+                        data={
+                            "category_id": str(category.id),
+                            "application_ids": [str(valid_application.id), str(invalid_application.id)],
+                        }
+                    ).link()
                 self.assertFalse(PortalCategoryApplication.objects.filter(category=category).exists())
 
-        PortalCategoryApplicationsSerializer(data={"application_ids": [str(valid_application.id)]}).link(
-            str(category.id)
-        )
+        PortalCategoryApplicationsSerializer(
+            data={"category_id": str(category.id), "application_ids": [str(valid_application.id)]}
+        ).link()
         self.assertTrue(
             PortalCategoryApplication.objects.filter(
                 category=category,
@@ -269,7 +311,7 @@ class PortalCategoryPortalTests(PortalCategoryTestMixin, TestCase):
 class PortalCategoryConcurrencyTests(TransactionTestCase):
     def test_concurrent_creation_assigns_unique_sort_orders(self):
         PortalCategory.objects.create(name="existing", sort_order=0)
-        original_create = PortalCategory.objects.create
+        original_bulk_create = PortalCategory.objects.bulk_create
         first_inserted = threading.Event()
         release_first = threading.Event()
         second_started = threading.Event()
@@ -277,13 +319,13 @@ class PortalCategoryConcurrencyTests(TransactionTestCase):
         results = {}
         errors = []
 
-        def create_with_pause(*args, **kwargs):
-            category = original_create(*args, **kwargs)
+        def bulk_create_with_pause(*args, **kwargs):
+            categories = original_bulk_create(*args, **kwargs)
             if threading.current_thread().name == "first-creator":
                 first_inserted.set()
                 if not release_first.wait(timeout=10):
                     raise TimeoutError("Timed out waiting to release the first creator")
-            return category
+            return categories
 
         def create_category(name, is_second=False):
             try:
@@ -298,7 +340,7 @@ class PortalCategoryConcurrencyTests(TransactionTestCase):
             finally:
                 connection.close()
 
-        with patch.object(PortalCategory.objects, "create", new=create_with_pause):
+        with patch.object(PortalCategory.objects, "bulk_create", new=bulk_create_with_pause):
             first = threading.Thread(target=create_category, args=("first",), name="first-creator")
             second = None
             try:

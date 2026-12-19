@@ -1,7 +1,5 @@
 # coding=utf-8
 
-import uuid_utils.compat as uuid
-
 from django.db import IntegrityError, connection, transaction
 from django.db.models import Count
 from django.utils.translation import gettext_lazy as _
@@ -9,21 +7,15 @@ from rest_framework import serializers
 
 from common.exception.app_exception import AppApiException
 from portal.models import PortalCategory, PortalCategoryApplication
-from portal.serializers.application import (
+from portal.serializers.portal import (
     linked_on_portal_applications,
     on_portal_applications,
     page_portal_application_queryset,
 )
 
-CATEGORY_APPLICATION_PAGE_SIZE = 20
+CATEGORY_APPLICATION_LINK_MAX_SIZE = 100
+MAX_PORTAL_CATEGORIES = 20
 _PORTAL_CATEGORY_ORDER_LOCK = (0x50434154, 1)
-
-
-def _to_uuid(value, message):
-    try:
-        return uuid.UUID(str(value))
-    except (AttributeError, TypeError, ValueError) as exc:
-        raise AppApiException(500, message) from exc
 
 
 def _validate_category_name(name):
@@ -55,7 +47,7 @@ def get_category_associated_counts(category_ids=None, application_ids=None):
         queryset = queryset.filter(portal_category_relations__category_id__in=category_ids)
     return {
         str(row["portal_category_relations__category_id"]): row["count"]
-        for row in queryset.values("portal_category_relations__category_id").annotate(count=Count("id", distinct=True))
+        for row in queryset.values("portal_category_relations__category_id").annotate(count=Count("id"))
     }
 
 
@@ -72,12 +64,21 @@ def _serialize_category(category, associated_count):
 def get_portal_category_tabs(authorized_application_ids):
     applications = on_portal_applications().filter(id__in=authorized_application_ids)
     counts = get_category_associated_counts(application_ids=authorized_application_ids)
-    categories = []
-    for category in PortalCategory.objects.order_by("sort_order", "create_time", "id").only("id", "name"):
-        count = counts.get(str(category.id), 0)
-        if count > 0:
-            categories.append({"id": str(category.id), "name": category.name, "count": count})
-    return {"all_count": applications.count(), "categories": categories}
+    all_count = applications.count()
+    if not counts:
+        return {"all_count": all_count, "categories": []}
+    category_queryset = (
+        PortalCategory.objects.filter(id__in=counts.keys())
+        .order_by("sort_order", "create_time", "id")
+        .only("id", "name")
+    )
+    return {
+        "all_count": all_count,
+        "categories": [
+            {"id": str(category.id), "name": category.name, "count": counts[str(category.id)]}
+            for category in category_queryset
+        ],
+    }
 
 
 class PortalCategoryListSerializer(serializers.Serializer):
@@ -109,7 +110,7 @@ class PortalCategoryCreateSerializer(serializers.Serializer):
         ),
         required=True,
         allow_empty=False,
-        max_length=20,
+        max_length=MAX_PORTAL_CATEGORIES,
         label=_("Portal category names"),
     )
 
@@ -122,31 +123,32 @@ class PortalCategoryCreateSerializer(serializers.Serializer):
         names = self.validated_data["names"]
         unique_names = list(dict.fromkeys(names))
         skipped_count = len(names) - len(unique_names)
-        created_count = 0
 
         with transaction.atomic():
             categories = _lock_portal_categories()
-            unique_name_set = set(unique_names)
-            existing_names = {category.name for category in categories if category.name in unique_name_set}
+            existing_names = {category.name for category in categories}
+            new_names = [name for name in unique_names if name not in existing_names]
+            skipped_count += len(unique_names) - len(new_names)
+
+            available_count = max(MAX_PORTAL_CATEGORIES - len(categories), 0)
+            create_names = new_names[:available_count]
+            skipped_count += len(new_names) - len(create_names)
+            limit_exceeded = len(create_names) < len(new_names)
             next_sort_order = max((category.sort_order for category in categories), default=-1) + 1
 
-            for name in unique_names:
-                if name in existing_names:
-                    skipped_count += 1
-                    continue
-                try:
-                    with transaction.atomic():
-                        PortalCategory.objects.create(name=name, sort_order=next_sort_order)
-                except IntegrityError:
-                    skipped_count += 1
-                    continue
-                created_count += 1
-                next_sort_order += 1
+            new_categories = [
+                PortalCategory(name=name, sort_order=next_sort_order + index) for index, name in enumerate(create_names)
+            ]
+            if new_categories:
+                PortalCategory.objects.bulk_create(new_categories)
 
-        return {"created_count": created_count, "skipped_count": skipped_count}
+        if limit_exceeded:
+            raise AppApiException(500, _("A maximum of {} portal categories is allowed").format(MAX_PORTAL_CATEGORIES))
+        return {"created_count": len(new_categories), "skipped_count": skipped_count}
 
 
 class PortalCategoryRenameSerializer(serializers.Serializer):
+    category_id = serializers.CharField(required=True, label=_("Portal category ID"))
     name = serializers.CharField(
         required=True,
         allow_blank=True,
@@ -158,10 +160,10 @@ class PortalCategoryRenameSerializer(serializers.Serializer):
     def validate_name(self, value):
         return _validate_category_name(value)
 
-    def edit(self, category_id, with_valid=True):
+    def edit(self, with_valid=True):
         if with_valid:
             self.is_valid(raise_exception=True)
-        category_id = _to_uuid(category_id, _("Portal category does not exist"))
+        category_id = self.validated_data["category_id"]
         name = self.validated_data["name"]
         with transaction.atomic():
             category = PortalCategory.objects.select_for_update().filter(id=category_id).first()
@@ -181,11 +183,11 @@ class PortalCategoryRenameSerializer(serializers.Serializer):
 
 
 class PortalCategorySortSerializer(serializers.Serializer):
-    category_id = serializers.UUIDField(
+    category_id = serializers.CharField(
         required=True,
         label=_("Portal category ID"),
     )
-    target_category_id = serializers.UUIDField(
+    target_category_id = serializers.CharField(
         required=True,
         label=_("Portal category target ID"),
     )
@@ -210,28 +212,32 @@ class PortalCategorySortSerializer(serializers.Serializer):
             if target_category_id not in category_ids:
                 raise AppApiException(500, _("Target portal category does not exist"))
 
-            if category_id != target_category_id:
-                moved_category = categories.pop(category_ids.index(category_id))
-                target_index = next(
-                    index for index, category in enumerate(categories) if str(category.id) == target_category_id
-                )
-                categories.insert(target_index if position == "before" else target_index + 1, moved_category)
+            if category_id == target_category_id:
+                return True
+
+            moved_category = categories.pop(category_ids.index(category_id))
+            target_index = next(
+                index for index, category in enumerate(categories) if str(category.id) == target_category_id
+            )
+            categories.insert(target_index if position == "before" else target_index + 1, moved_category)
             _resequence_portal_categories(categories)
         return True
 
 
 class PortalCategoryApplicationsSerializer(serializers.Serializer):
+    category_id = serializers.CharField(required=True, label=_("Portal category ID"))
     application_ids = serializers.ListField(
-        child=serializers.UUIDField(required=True),
+        child=serializers.CharField(required=True),
         required=True,
         allow_empty=True,
+        max_length=CATEGORY_APPLICATION_LINK_MAX_SIZE,
         label=_("Application IDs"),
     )
 
-    def link(self, category_id, with_valid=True):
+    def link(self, with_valid=True):
         if with_valid:
             self.is_valid(raise_exception=True)
-        category_id = _to_uuid(category_id, _("Portal category does not exist"))
+        category_id = self.validated_data["category_id"]
         unique_application_ids = list(dict.fromkeys(self.validated_data["application_ids"]))
         with transaction.atomic():
             category = PortalCategory.objects.select_for_update().filter(id=category_id).first()
@@ -244,6 +250,7 @@ class PortalCategoryApplicationsSerializer(serializers.Serializer):
                 on_portal_applications()
                 .select_for_update()
                 .filter(id__in=unique_application_ids)
+                .order_by("id")
                 .values_list("id", flat=True)
             )
             if len(eligible_ids) != len(unique_application_ids):
@@ -258,10 +265,10 @@ class PortalCategoryApplicationsSerializer(serializers.Serializer):
             )
         return True
 
-    def unlink(self, category_id, with_valid=True):
+    def unlink(self, with_valid=True):
         if with_valid:
             self.is_valid(raise_exception=True)
-        category_id = _to_uuid(category_id, _("Portal category does not exist"))
+        category_id = self.validated_data["category_id"]
         with transaction.atomic():
             if not PortalCategory.objects.filter(id=category_id).exists():
                 raise AppApiException(500, _("Portal category does not exist"))
@@ -272,63 +279,49 @@ class PortalCategoryApplicationsSerializer(serializers.Serializer):
 
 
 class PortalCategoryApplicationQuerySerializer(serializers.Serializer):
-    tab = serializers.ChoiceField(
-        choices=("linked", "unlinked"),
-        required=False,
-        default="linked",
-        label=_("Association status"),
-    )
-    current_page = serializers.IntegerField(
-        required=False,
-        default=1,
-        min_value=1,
-        label=_("Current page"),
-    )
-    search_field = serializers.ChoiceField(
-        choices=("name", "creator"),
-        required=False,
-        default="name",
-        label=_("Search field"),
-    )
-    keyword = serializers.CharField(
+    category_id = serializers.CharField(required=True, label=_("Portal category ID"))
+    name = serializers.CharField(
         required=False,
         allow_blank=True,
-        label=_("Keyword"),
+        allow_null=True,
+        label=_("Application name"),
+    )
+    create_user = serializers.CharField(
+        required=False,
+        allow_null=True,
+        label=_("Creator"),
     )
     workspace_id = serializers.CharField(
         required=False,
         allow_blank=True,
+        allow_null=True,
         label=_("Workspace ID"),
     )
 
-    def page(self, category_id, with_valid=True):
+    def page(self, current_page, page_size, is_linked=True, with_valid=True):
         if with_valid:
             self.is_valid(raise_exception=True)
-        category_id = _to_uuid(category_id, _("Portal category does not exist"))
+        category_id = self.validated_data["category_id"]
         if not PortalCategory.objects.filter(id=category_id).exists():
             raise AppApiException(500, _("Portal category does not exist"))
 
         linked_queryset = linked_on_portal_applications(category_id)
-        if self.validated_data["tab"] == "linked":
+        if is_linked:
             queryset = linked_queryset
         else:
             queryset = on_portal_applications().exclude(id__in=linked_queryset.values("id"))
 
-        keyword = (self.validated_data.get("keyword") or "").strip()
-        if keyword:
-            if self.validated_data["search_field"] == "creator":
-                queryset = queryset.filter(user__nick_name__icontains=keyword)
-            else:
-                queryset = queryset.filter(name__icontains=keyword)
+        name = (self.validated_data.get("name") or "").strip()
+        if name:
+            queryset = queryset.filter(name__icontains=name)
+        create_user = self.validated_data.get("create_user")
+        if create_user is not None:
+            queryset = queryset.filter(user_id=create_user)
         workspace_id = (self.validated_data.get("workspace_id") or "").strip()
         if workspace_id:
             queryset = queryset.filter(workspace_id=workspace_id)
 
-        return page_portal_application_queryset(
-            queryset,
-            self.validated_data["current_page"],
-            CATEGORY_APPLICATION_PAGE_SIZE,
-        )
+        return page_portal_application_queryset(queryset, current_page, page_size)
 
 
 class PortalCategoryOptionSerializer(serializers.Serializer):
@@ -340,8 +333,12 @@ class PortalCategoryOptionSerializer(serializers.Serializer):
 
 
 class PortalCategoryDeleteSerializer(serializers.Serializer):
-    def delete(self, category_id):
-        category_id = _to_uuid(category_id, _("Portal category does not exist"))
+    category_id = serializers.CharField(required=True, label=_("Portal category ID"))
+
+    def delete(self, with_valid=True):
+        if with_valid:
+            self.is_valid(raise_exception=True)
+        category_id = self.validated_data["category_id"]
         with transaction.atomic():
             categories = _lock_portal_categories()
             category = next((item for item in categories if str(item.id) == str(category_id)), None)
@@ -350,4 +347,31 @@ class PortalCategoryDeleteSerializer(serializers.Serializer):
             category.delete()
             categories.remove(category)
             _resequence_portal_categories(categories)
+        return True
+
+
+class PortalCategoryBatchDeleteSerializer(serializers.Serializer):
+    id_list = serializers.ListField(
+        child=serializers.CharField(required=True),
+        required=True,
+        allow_empty=False,
+        max_length=MAX_PORTAL_CATEGORIES,
+        label=_("id list"),
+    )
+
+    def delete(self, with_valid=True):
+        if with_valid:
+            self.is_valid(raise_exception=True)
+        category_ids = list(dict.fromkeys(str(category_id) for category_id in self.validated_data["id_list"]))
+        with transaction.atomic():
+            categories = _lock_portal_categories()
+            category_id_set = {str(category.id) for category in categories}
+            if any(category_id not in category_id_set for category_id in category_ids):
+                raise AppApiException(500, _("Portal category does not exist"))
+            selected_category_id_set = set(category_ids)
+            selected_categories = [category for category in categories if str(category.id) in selected_category_id_set]
+            PortalCategory.objects.filter(id__in=[category.id for category in selected_categories]).delete()
+            _resequence_portal_categories(
+                [category for category in categories if str(category.id) not in selected_category_id_set]
+            )
         return True

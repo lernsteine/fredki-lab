@@ -681,8 +681,7 @@ class KnowledgeSerializer(serializers.Serializer):
             with TemporaryDirectory() as tempdir:
                 knowledge_file = os.path.join(tempdir, "knowledge.xlsx")
                 workbook.save(knowledge_file)
-                for paragraph in paragraph_list:
-                    write_image(tempdir, parse_image(paragraph["content"]))
+                write_image(tempdir, (parse_image(paragraph["content"]) for paragraph in paragraph_list), knowledge.id)
                 zip_dir(tempdir, zip_buffer)
             response.write(zip_buffer.getvalue())
             return response
@@ -1580,31 +1579,20 @@ class KnowledgeSerializer(serializers.Serializer):
             return True
 
     class Tags(serializers.Serializer):
-        workspace_id = serializers.CharField(required=True, label=_("workspace id"))
-        user_id = serializers.UUIDField(required=True, label=_("user id"))
         knowledge_ids = serializers.ListField(
             required=True, label=_("knowledge ids"), child=serializers.UUIDField(required=True, label=_("id"))
         )
 
-        def list(self):
+        def list(self, authorized_knowledge):
             self.is_valid(raise_exception=True)
-            if self.data.get("name"):
-                name = self.data.get("name")
-                tags = (
-                    QuerySet(Tag)
-                    .filter(knowledge_id__in=self.data.get("knowledge_ids"))
-                    .filter(Q(key__icontains=name) | Q(value__icontains=name))
-                    .values("key", "value", "id", "create_time", "update_time")
-                    .order_by("create_time", "key", "value")
-                )
-            else:
-                # 获取所有标签，按创建时间排序保持稳定顺序
-                tags = (
-                    QuerySet(Tag)
-                    .filter(knowledge_id__in=self.data.get("knowledge_ids"))
-                    .values("key", "value", "id", "create_time", "update_time")
-                    .order_by("create_time", "key", "value")
-                )
+            if not self.validated_data["knowledge_ids"]:
+                return []
+            tags = (
+                QuerySet(Tag)
+                .filter(knowledge__in=authorized_knowledge.filter(id__in=self.validated_data["knowledge_ids"]))
+                .values("key", "value", "id", "create_time", "update_time")
+                .order_by("create_time", "key", "value")
+            )
 
             # 按key分组
             grouped_tags = defaultdict(list)
@@ -1644,11 +1632,11 @@ class KnowledgeBatchOperateSerializer(serializers.Serializer):
     @transaction.atomic
     def batch_delete(self, instance: Dict, with_valid=True):
         if with_valid:
-            BatchSerializer(data=instance).is_valid(model=Knowledge, raise_exception=True)
             self.is_valid(raise_exception=True)
-        id_list = instance.get("id_list")
-        workspace_id = self.data.get("workspace_id")
-        knowledge_query_set = QuerySet(Knowledge).filter(id__in=id_list, workspace_id=workspace_id)
+        workspace_id = self.data["workspace_id"]
+        knowledge_query_set = QuerySet(Knowledge).filter(workspace_id=workspace_id, scope=KnowledgeScope.WORKSPACE)
+        id_list = BatchSerializer.scoped_ids(instance.get("id_list"), knowledge_query_set)
+        knowledge_query_set = knowledge_query_set.filter(id__in=id_list)
 
         # 删除所有关联
         document_query_set = QuerySet(Document).filter(knowledge__in=knowledge_query_set)
@@ -1661,8 +1649,11 @@ class KnowledgeBatchOperateSerializer(serializers.Serializer):
             drop_knowledge_index(knowledge_id=k_id)
             delete_embedding_by_knowledge(k_id)
 
-        QuerySet(File).filter(source_id__in=id_list).delete()
-        QuerySet(File).filter(source_id__in=[str(i) for i in document_query_set.values_list("id", flat=True)]).delete()
+        QuerySet(File).filter(source_id__in=id_list, source_type=FileSourceType.KNOWLEDGE).delete()
+        QuerySet(File).filter(
+            source_type=FileSourceType.DOCUMENT,
+            source_id__in=[str(i) for i in document_query_set.values_list("id", flat=True)],
+        ).delete()
         document_query_set.delete()
         QuerySet(ResourceMapping).filter(Q(target_id__in=id_list) | Q(source_id__in=id_list)).delete()
 

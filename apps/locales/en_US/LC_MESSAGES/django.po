@@ -4101,6 +4101,8 @@ msgstr "Chat User Auth"
 msgid "Portal Setting"
 msgstr "Portal Setting"
 
+msgid "Application Category"
+msgstr ""
 #: apps/common/auth/constants/group_constants.py:78
 #: apps/common/auth/constants/group_constants.py:91
 msgid "Resource Permission"
@@ -16797,6 +16799,11 @@ msgstr "Portal category name cannot be empty"
 #: apps/portal/serializers/category.py
 msgid "Portal category names"
 msgstr "Portal category names"
+
+#: apps/portal/serializers/category.py
+#, python-brace-format
+msgid "A maximum of {} portal categories is allowed"
+msgstr "A maximum of {} portal categories is allowed"
 
 #: apps/portal/serializers/category.py
 msgid "Portal category target ID"

@@ -212,7 +212,8 @@ class HistoricalConversationRecordSerializer(serializers.Serializer):
 
     def list(self):
         self.is_valid(raise_exception=True)
-        queryset = self.get_queryset()
+        # 只查序列化用到的字段，不读取 details、workflow_context（单条可达上百 MB）
+        queryset = self.get_queryset().only(*ChatRecordSerializerModel.Meta.fields)
         return [ChatRecordSerializerModel(r).data for r in queryset]
 
     def truncate(self, chat_record_id):
@@ -233,23 +234,17 @@ class HistoricalConversationRecordSerializer(serializers.Serializer):
 
     def debug_page(self, current_page, page_size):
         self.is_valid(raise_exception=True)
-        application_access_token = (
-            QuerySet(ApplicationAccessToken).filter(application_id=self.data.get("application_id")).first()
-        )
         return ApplicationChatRecordQuerySerializers(
             data={"application_id": self.data.get("application_id"), "chat_id": self.data.get("chat_id")}
-        ).page(current_page, page_size, show_source=True, show_exec=True)
+        ).page(current_page, page_size, show_source=True)
 
     def page(self, current_page, page_size):
         self.is_valid(raise_exception=True)
         application_access_token = (
             QuerySet(ApplicationAccessToken).filter(application_id=self.data.get("application_id")).first()
         )
-        show_source = False
-        show_exec = False
-        if application_access_token is not None:
-            show_exec = application_access_token.show_exec
-            show_source = application_access_token.show_source
         return ApplicationChatRecordQuerySerializers(
             data={"application_id": self.data.get("application_id"), "chat_id": self.data.get("chat_id")}
-        ).page(current_page, page_size, show_source=show_source, show_exec=show_exec)
+        ).page(
+            current_page, page_size, show_source=bool(application_access_token and application_access_token.show_source)
+        )

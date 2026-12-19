@@ -13,8 +13,12 @@ import FolderTree from '@/components/business/folder-tree/index.vue'
 import ApplicationCard from './application-card/ApplicationCard.vue'
 import {
   AuthorizeApplicationAction,
+  BatchEditPortalCategoryAction,
+  BatchPortalDownAction,
+  BatchPortalUpAction,
   CopyApplicationAction,
   DeleteApplicationAction,
+  EditPortalCategoryAction,
   ExportApplicationAction,
   McpConfigApplicationAction,
   MoveApplicationAction,
@@ -136,7 +140,7 @@ function cancelBatchSelection() {
   selectedApplicationIds.value = []
 }
 
-function handleBatchCleanStrategySuccess() {
+function handleBatchOperationSuccess() {
   cancelBatchSelection()
   return refreshApplications()
 }
@@ -308,13 +312,25 @@ function handleBatchDelete() {
                     :current-folder-id="currentFolder.id"
                     @delete="handleDeleteApplication"
                   />
+                  <!-- 编辑上架分类 -->
+                  <EditPortalCategoryAction
+                    v-if="application.is_portal"
+                    v-model:loading="applicationOperationLoading"
+                    :label="t('application.portal.editCategory')"
+                    :api="ApplicationApi"
+                    :application="application"
+                    @refresh="refreshApplications"
+                  />
                   <!-- 门户上下架 -->
                   <PortalApplicationAction
                     v-model:loading="applicationOperationLoading"
                     :api="ApplicationApi"
                     :application="application"
-                    @change="application.is_portal = $event"
-                    v-if="(!application.is_portal && perm.application.workspace.portalUp(application.id) && application.is_publish) || (application.is_portal && perm.application.workspace.portalDown(application.id))"
+                    @refresh="refreshApplications"
+                    v-if="
+                      (!application.is_portal && perm.application.workspace.portalUp(application.id) && application.is_publish) ||
+                      (application.is_portal && perm.application.workspace.portalDown(application.id))
+                    "
                   />
                   <!-- 导出 -->
                   <ExportApplicationAction
@@ -364,8 +380,14 @@ function handleBatchDelete() {
           <ButtonBatchCleanStrategy
             v-if="perm.application.workspace.batchCleanStrategy()"
             :application-ids="selectedApplicationIds"
-            @refresh="handleBatchCleanStrategySuccess"
+            @refresh="handleBatchOperationSuccess"
           />
+          <!-- 批量上架到门户 -->
+          <BatchPortalUpAction :api="ApplicationApi" :application-ids="selectedApplicationIds" @refresh="handleBatchOperationSuccess" />
+          <!-- 批量从门户下架 -->
+          <BatchPortalDownAction :api="ApplicationApi" :application-ids="selectedApplicationIds" @refresh="handleBatchOperationSuccess" />
+          <!-- 批量编辑上架分类 -->
+          <BatchEditPortalCategoryAction :api="ApplicationApi" :application-ids="selectedApplicationIds" @refresh="handleBatchOperationSuccess" />
           <el-button
             v-if="perm.application.workspace.batchDelete()"
             type="danger"

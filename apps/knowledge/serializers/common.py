@@ -10,22 +10,26 @@
 import os
 import re
 import zipfile
+from collections.abc import Iterable
+from itertools import chain
 from typing import List
 
 import uuid_utils.compat as uuid
 from common.config.embedding_config import ModelManage, VectorStore
 from common.db.search import native_search
 from common.db.sql_execute import update_execute
-from common.exception.app_exception import AppApiException
+from common.exception.app_exception import AppApiException, AppUnauthorizedFailed
 from common.utils.common import get_file_content
 from common.utils.fork import Fork
 from common.utils.thread_pool import release_connection_before_wait
-from django.db.models import QuerySet
+from django.db.models import CharField, Q, QuerySet
+from django.db.models.functions import Cast
 from django.utils.translation import gettext_lazy as _
 from knowledge.models import (
     Document,
     DocumentResourceType,
     File,
+    FileSourceType,
     Knowledge,
     KnowledgeType,
     KnowledgeWorkflow,
@@ -73,6 +77,17 @@ class BatchSerializer(serializers.Serializer):
         choices=DocumentResourceType.choices,
         label=_("resource type"),
     )
+
+    @classmethod
+    def scoped_ids(cls, ids, queryset):
+        """Lock and verify the complete selection before any dependent cleanup."""
+        batch = cls(data={"id_list": ids})
+        batch.is_valid(raise_exception=True)
+        selected = list(dict.fromkeys(str(value) for value in batch.validated_data["id_list"]))
+        matches = queryset.filter(id__in=selected).select_for_update().order_by("id").values_list("id", flat=True)
+        if len(matches) != len(selected):
+            raise AppUnauthorizedFailed(403, _("No permission to access"))
+        return selected
 
     def is_valid(self, *, model=None, raise_exception=False):
         super().is_valid(raise_exception=True)
@@ -213,8 +228,9 @@ def is_valid_uuid(s):
         return False
 
 
-def write_image(zip_path: str, image_list: List[str]):
-    for image in image_list:
+def write_image(zip_path: str, paragraph_images: Iterable[list[str]], knowledge_id):
+    image_ids = set()
+    for image in chain.from_iterable(paragraph_images):
         # Match (./oss/file/<id>) from both image syntax and regular links/HTML src
         src_match = re.search(r'\bsrc=["\'](\./oss/(?:file|image)/[^"\']+)["\']', image)
         paren_match = re.search(r"\(\./oss/(?:file|image)/([^)]+)\)", image)
@@ -225,15 +241,26 @@ def write_image(zip_path: str, image_list: List[str]):
             image_id = paren_match.group(1).strip().split(" ")[0]
         else:
             continue
-        if not is_valid_uuid(image_id):
-            continue
-        file = QuerySet(File).filter(id=image_id).first()
-        if file is None:
-            continue
-        zip_inner_path = os.path.join("oss", "file", image_id)
-        file_path = os.path.join(zip_path, zip_inner_path)
-        if not os.path.exists(os.path.dirname(file_path)):
-            os.makedirs(os.path.dirname(file_path))
+        if is_valid_uuid(image_id):
+            image_ids.add(image_id)
+    if not image_ids:
+        return
+
+    # A link in paragraph text is not proof of ownership. Resolve the actual
+    # knowledge base for both document and paragraph attachments before reading.
+    documents = Document.objects.filter(knowledge_id=knowledge_id).values_list(Cast("id", CharField()), flat=True)
+    paragraphs = Paragraph.objects.filter(knowledge_id=knowledge_id, document__knowledge_id=knowledge_id).values_list(
+        Cast("id", CharField()), flat=True
+    )
+    files = File.objects.filter(
+        Q(source_type=FileSourceType.KNOWLEDGE, source_id=str(knowledge_id))
+        | Q(source_type=FileSourceType.DOCUMENT, source_id__in=documents)
+        | Q(source_type=FileSourceType.PARAGRAPH, source_id__in=paragraphs),
+        id__in=image_ids,
+    )
+    for file in files.iterator():
+        file_path = os.path.join(zip_path, "oss", "file", str(file.id))
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
         with open(file_path, "wb") as f:
             f.write(file.get_bytes())
 

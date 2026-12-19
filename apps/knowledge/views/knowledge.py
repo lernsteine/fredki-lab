@@ -35,10 +35,12 @@ from knowledge.api.knowledge import (
 from knowledge.models import Knowledge
 from knowledge.models import KnowledgeScope
 from knowledge.permissions import (
+    SHARED_WORKSPACE_TAG_READ_PERMISSIONS,
     knowledge_permission,
     check_knowledge_edit_permission,
     check_knowledge_detail_permission,
     filter_knowledge_detail,
+    workspace_tag_knowledge,
 )
 from knowledge.serializers.common import get_knowledge_operation_object
 from knowledge.serializers.knowledge import KnowledgeSerializer, KnowledgeBatchOperateSerializer
@@ -51,8 +53,10 @@ from models_provider.serializers.model_serializer import ModelSerializer
 from tools.api.tool import GetInternalToolAPI
 
 
-def get_knowledge_operation_object_batch(knowledge_id_list):
-    knowledge_model_list = QuerySet(model=Knowledge).filter(id__in=knowledge_id_list)
+def get_knowledge_operation_object_batch(knowledge_id_list, workspace_id):
+    knowledge_model_list = QuerySet(model=Knowledge).filter(
+        id__in=knowledge_id_list, workspace_id=workspace_id, scope=KnowledgeScope.WORKSPACE
+    )
     if knowledge_model_list is not None:
         return {
             "name": f"[{','.join([app.name for app in knowledge_model_list])}]",
@@ -215,7 +219,7 @@ class KnowledgeView(APIView):
             @log(
                 menu="Knowledge Base",
                 operate="Batch delete knowledge",
-                get_operation_object=lambda r, k: get_knowledge_operation_object_batch(permitted_ids),
+                get_operation_object=lambda r, k: get_knowledge_operation_object_batch(permitted_ids, workspace_id),
             )
             def inner(view, r, **kwargs):
                 return KnowledgeBatchOperateSerializer(
@@ -293,7 +297,7 @@ class KnowledgeView(APIView):
             @log(
                 menu="Knowledge Base",
                 operate="Batch move knowledge",
-                get_operation_object=lambda r, k: get_knowledge_operation_object_batch(permitted_ids),
+                get_operation_object=lambda r, k: get_knowledge_operation_object_batch(permitted_ids, workspace_id),
             )
             def inner(view, r, **kwargs):
                 return KnowledgeBatchOperateSerializer(
@@ -775,19 +779,14 @@ class KnowledgeView(APIView):
         )
         @has_permissions(
             PermissionConstants.KNOWLEDGE_READ.get_workspace_permission(),
-            RoleConstants.WORKSPACE_MANAGE.get_workspace_role(),
-            RoleConstants.USER.get_workspace_role(),
+            PermissionConstants.KNOWLEDGE_TAG_READ.get_workspace_permission_workspace_manage_role(),
+            *SHARED_WORKSPACE_TAG_READ_PERMISSIONS,
         )
         def get(self, request: Request, workspace_id: str):
-            return result.success(
-                KnowledgeSerializer.Tags(
-                    data={
-                        "user_id": request.user.id,
-                        "workspace_id": workspace_id,
-                        "knowledge_ids": request.query_params.getlist("knowledge_ids[]"),
-                    }
-                ).list()
-            )
+            tags = KnowledgeSerializer.Tags(data={"knowledge_ids": request.query_params.getlist("knowledge_ids[]")})
+            tags.is_valid(raise_exception=True)
+            knowledge = workspace_tag_knowledge(request, workspace_id, tags.validated_data["knowledge_ids"])
+            return result.success(tags.list(knowledge))
 
 
 class KnowledgeBaseView(APIView):

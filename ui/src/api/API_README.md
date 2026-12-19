@@ -153,6 +153,18 @@ FormData；保存返回完整配置，页面以该返回值作为唯一数据来
 中选择。认证配置仅提交 `login_value`、`type`、`max_attempts`、`failed_attempts`、`lock_time`，
 不透传查询响应中的选项；跨域地址提交 `cross_domain_list` 数组，不另建 `cors_config`。
 
+同文件的 `getPortalCategoryOptions` 通过 Admin `/portal/category/options` 查询 `{ id, name }[]`，
+类型为 `PortalCategoryOption`，供 Workspace 和 System 资源管理共用，不使用 Chat 门户分类接口。
+后台已提供该路由，前端尚未联调。
+
+分类管理使用同文件的 Admin `/portal/category` 接口：GET 支持 `name` 模糊搜索，返回完整数组，
+每项包含 `id`、`name`、`sort_order`、`associated_count` 和 `create_time`，类型为 `PortalCategory`。
+POST 提交 `{ names: string[] }`，返回 `created_count`、`skipped_count`；名称去首尾空格且长度为 1–64。
+PUT `/portal/category/{id}` 提交 `{ name }`，DELETE 同路径删除分类；两者返回 boolean。
+PUT `/portal/category/sort` 提交 `category_id`、`target_category_id`、`position: 'before' | 'after'`，返回 boolean。
+分类总数上限要求为 20；当前后台仅限制单次创建数量，总量校验仍待后台补齐。
+批量删除 PUT `/portal/category/batch_delete`，提交 `{ id_list: string[] }`，返回 boolean；ID 数组非空，最多 20 项。
+
 ### 当前账号语言
 
 `admin/auth/current-user.ts` 的 postCurrentUserLanguage 向 `/user/language` POST `{ language }`。
@@ -236,6 +248,10 @@ Action、Drawer 或 Dialog。复用方直接使用 `typeof XxxApi` 约束完整 
 `system/shared-resources/model.ts` 同样提供 `getModelListWithShared(query)`，沿用
 `/system/shared/model` 查询共享模型，为每项标记 `source: 'shared'`；不查询工作空间模型。
 共享工作流、代码生成和默认模型设置统一调用此方法，模型管理继续使用 `getModelList`。
+
+System 资源管理下，提示词、工作流 AI 和工具代码生成查询模型选项时传入 `for_generation: true`。
+服务端按当前用户的模型调用权限筛选，传入 `workspace_id` 时还会检查该工作空间的共享模型授权。
+节点配置等其他用途沿用原查询。生成接口会再次校验所选模型。
 
 ### 资源选择查询
 
@@ -421,10 +437,18 @@ API 对象和工作空间上下文，作为该抽屉的范围选择例外。Syst
 - 知识库 Workflow API 记录为 `/<id>/action/<page>/<size>`，筛选 user_name、state；
   详情和取消为 GET action/<actionId>、POST action/<actionId>/cancel。
 - 智能体复制查询完整 ApplicationDetail，model 映射 model_id 后创建，不使用卡片摘要。
-- Workspace 与 System 资源管理的 Application API 通过 `putApplicationPortalUp(applicationId)` 与
+- Workspace 与 System 资源管理的 Application API 通过 `putApplicationPortalUp(applicationId, payload)` 与
   `putApplicationPortalDown(applicationId)` 分别向各自范围的 `application/<applicationId>/portal_up`、
   `application/<applicationId>/portal_down` 发送 PUT 请求（上下架接口与通用编辑接口分离），返回 `ApplicationDetail`。
   上架仅允许已发布（`is_publish`）的智能体；上下架分别受门户上架/下架权限控制。
+  上架方法必传载荷 `{ category_ids }`，未选择分类时传空数组；分类参数尚未联调。
+  两范围列表约定返回 `category_ids: string[]` 供编辑回显，不单独请求已关联分类；该字段尚未联调。
+  暂定通过 PUT `/<applicationId>/portal_category` 全量覆盖分类，返回 `PortalCategoryOption[]`。批量 PUT `batch_portal_up`、`batch_portal_down`、`batch_portal_category`
+  提交 `{ id_list }`，上架及编辑分类另带 `category_ids`；沿用现有批量选择，不新增数量上限。
+  批量上架追加且保留原关联，编辑分类全量覆盖；空分类表示不指定具体分类，不展开成全部分类 ID。
+  批量操作暂定返回 `{ success_count, failed_count }`，跳过项不计入成功或失败；批量下架由后台跳过未上架／未发布项。
+  上述分类读写及批量路径、载荷和响应为前端暂定协议，尚未联调；后台需按智能体独立事务处理，
+  校验发布状态，并确认批量编辑未上架项的处理方式。Workspace 与 System 单个上架已传分类载荷，单个编辑从列表读取分类 ID 并通过各自范围 API 保存；Workspace 批量上下架与编辑分类已接入，System 批量方法尚未接入页面。
   `exportApplicationSkills(applicationId, applicationName)` 仍为本地 mock，返回 `{ application_id, name }`，
   不发送请求或生成 Skills 文件，真实下载接口待接入。
 
@@ -839,6 +863,10 @@ Workspace 和 System 资源管理的 `getKnowledgeDetail(knowledgeId, section?)`
 文档和图片复用的操作接口按持久化资源类型鉴权；批量图片操作未传 `resource_type` 时由服务端解析实际类型。
 
 ### 公开对话分享
+
+`chat/conversation.ts` 的 `getShareLinkPage(applicationId, page, size, abstract?)` 按智能体分页查询当前用户的分享链接，
+支持按对话摘要搜索，返回 `ChatShareLink` 分页。同一对话可分享多次，使用 `link` 区分记录；
+`deleteShareLink(applicationId, link)` 仅删除指定链接，保留原对话。
 
 `chat/conversation.ts` 的 `getShareConversation(shareId)` 请求 Chat API 下的 `GET /share/<shareId>`，
 不需要 accessToken 或 applicationId。响应类型 `ChatShareDetail` 经 `@/api/types` 导出，包含

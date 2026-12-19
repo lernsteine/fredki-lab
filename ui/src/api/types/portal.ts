@@ -25,3 +25,46 @@ export interface PortalSetting {
 }
 
 export type PortalSettingPayload = Partial<Omit<PortalSetting, 'id'>>
+
+/** 门户分类选项及智能体已关联分类。 TODO xinxinwu  */
+export interface PortalCategoryOption {
+  id: string
+  name: string
+}
+
+/** 门户分类列表。 */
+export interface PortalCategory {
+  id: string
+  name: string
+  sort_order: number
+  associated_count: number
+  create_time: string
+}
+
+/** 创建门户分类。 */
+export interface PortalCategoryCreatePayload {
+  names: string[]
+}
+
+/** 门户分类创建结果。 */
+export interface PortalCategoryCreateResult {
+  created_count: number
+  skipped_count: number
+}
+
+/** 修改门户分类名称。 */
+export interface PortalCategoryRenamePayload {
+  name: string
+}
+
+/** 批量删除门户分类。 */
+export interface PortalCategoryBatchDeletePayload {
+  id_list: string[]
+}
+
+/** 调整门户分类顺序。 */
+export interface PortalCategorySortPayload {
+  category_id: string
+  target_category_id: string
+  position: 'before' | 'after'
+}

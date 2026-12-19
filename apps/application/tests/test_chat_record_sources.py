@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
+from application.models import ChatRecord
 from application.serializers.application_chat_record import ApplicationChatRecordQuerySerializers
 from knowledge.models import DocumentResourceType, KnowledgeType
 
@@ -11,9 +12,10 @@ class ChatRecordSourceTests(SimpleTestCase):
     def setUp(self):
         self.paragraph = {"id": "paragraph-1", "document_id": "document-1", "knowledge_id": "knowledge-1"}
         self.record = SimpleNamespace(
-            details={
-                "search": {"type": "search-knowledge-node", "show_knowledge": True, "paragraph_list": [self.paragraph]}
-            },
+            paragraph_list=ChatRecord.extract_paragraph_list(
+                [{"type": "search-knowledge-node", "show_knowledge": True, "paragraph_list": [self.paragraph]}]
+            ),
+            details=[],
             improve_paragraph_id_list=[],
         )
         serializer = patch("application.serializers.application_chat_record.ChatRecordSerializerModel")
@@ -43,9 +45,9 @@ class ChatRecordSourceTests(SimpleTestCase):
 
     @patch("knowledge.services.multimodal_retrieval.QuerySet")
     def test_reranker_sources_include_metadata(self, query_set):
-        self.record.details = {
-            "rerank": {"type": "reranker-node", "show_knowledge": True, "result_list": [{"metadata": self.paragraph}]}
-        }
+        self.record.paragraph_list = ChatRecord.extract_paragraph_list(
+            [{"type": "reranker-node", "show_knowledge": True, "result_list": [{"metadata": self.paragraph}]}]
+        )
         query_set.return_value.filter.return_value.values_list.return_value = [
             ("document-1", KnowledgeType.LARK, DocumentResourceType.DOCUMENT, "ordinary-file")
         ]
@@ -55,6 +57,36 @@ class ChatRecordSourceTests(SimpleTestCase):
         self.assertEqual(result["paragraph_list"][0]["knowledge_type"], KnowledgeType.LARK)
         self.assertEqual(result["paragraph_list"][0]["document_resource_type"], DocumentResourceType.DOCUMENT)
         self.assertIsNone(result["paragraph_list"][0]["document_image_id"])
+
+
+class ChatRecordExecutionDetailTests(SimpleTestCase):
+    def setUp(self):
+        self.record = SimpleNamespace(
+            details={
+                "start": {"type": "start-node", "question": "q"},
+                "ai": {"type": "ai-chat-node", "answer": "a"},
+            },
+            paragraph_list=[],
+            improve_paragraph_id_list=[],
+        )
+        serializer = patch("application.serializers.application_chat_record.ChatRecordSerializerModel")
+        serializer.start().return_value.data = {}
+        self.addCleanup(serializer.stop)
+
+    def test_detail_returns_all_nodes_when_exec_visible(self):
+        result = ApplicationChatRecordQuerySerializers.reset_chat_record(self.record, False, True)
+
+        self.assertEqual([node["type"] for node in result["execution_details"]], ["start-node", "ai-chat-node"])
+
+    def test_detail_returns_no_execution_details_when_exec_hidden(self):
+        result = ApplicationChatRecordQuerySerializers.reset_chat_record(self.record, False, False)
+
+        self.assertEqual(result["execution_details"], [])
+
+    def test_page_records_omit_execution_details(self):
+        result = ApplicationChatRecordQuerySerializers.to_page_record(self.record, False)
+
+        self.assertNotIn("execution_details", result)
 
 
 class AnnotationScopeTests(SimpleTestCase):

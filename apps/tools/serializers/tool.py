@@ -21,7 +21,7 @@ from folders.serializers.resource_move import validate_edit_folder, validate_mov
 from common.constants.cache_version import Cache_Version
 from common.database_model_manage.database_model_manage import DatabaseModelManage
 from common.db.search import native_page_search, native_search, page_search
-from common.exception.app_exception import AppApiException
+from common.exception.app_exception import AppApiException, AppUnauthorizedFailed
 from common.field.common import UploadedImageField
 from common.result import result
 from common.utils.common import bytes_to_uploaded_file, common_convert_value, generate_uuid, get_file_content
@@ -42,7 +42,7 @@ from knowledge.models import File, FileSourceType, Knowledge
 from langchain_core.messages import AIMessage, HumanMessage
 from application.workflow.backend.sandbox_mcp import SandboxMCPBackend
 from maxkb.const import CONFIG, PROJECT_DIR
-from models_provider.models import Model
+from models_provider.permissions import get_generation_model
 from rest_framework import serializers, status
 from system_manage.models import AuthTargetType, WorkspaceUserResourcePermission, WorkspaceUserGroupResourcePermission
 from system_manage.models.resource_mapping import ResourceMapping
@@ -1646,7 +1646,7 @@ class ToolSerializer(serializers.Serializer):
             return response
 
     class GenerateCodeSerializer(serializers.Serializer):
-        workspace_id = serializers.CharField(required=True, label=_("Workspace ID"))
+        workspace_id = serializers.CharField(required=True, trim_whitespace=False, label=_("Workspace ID"))
         model_id = serializers.UUIDField(required=True, label=_("Model ID"))
         prompt = serializers.CharField(required=True, label=_("Prompt"))
         messages = serializers.ListField(required=True, label=_("Messages"))
@@ -1660,8 +1660,11 @@ class ToolSerializer(serializers.Serializer):
 
             self.is_valid(raise_exception=True)
 
-            workspace_id = self.data.get("workspace_id")
+            workspace_id = self.data["workspace_id"]
             model_id = self.data.get("model_id")
+            model = get_generation_model(model_id, self.context, workspace_id=workspace_id)
+            if model.model_type != "LLM":
+                raise AppUnauthorizedFailed(403, _("No permission to access"))
             prompt = self.data.get("prompt")
             messages = self.data.get("messages")
             model_params_setting = self.data.get("model_params_setting")
@@ -1676,10 +1679,6 @@ class ToolSerializer(serializers.Serializer):
             )
 
             messages[-1]["content"] = q
-            SUPPORTED_MODEL_TYPES = ["LLM"]
-            model_exist = QuerySet(Model).filter(id=model_id, model_type__in=SUPPORTED_MODEL_TYPES).exists()
-            if not model_exist:
-                raise Exception(_("Model does not exists or is not an LLM model"))
 
             def process():
                 model = get_model_instance_by_model_workspace_id(
@@ -1717,17 +1716,16 @@ class ToolBatchOperateSerializer(serializers.Serializer):
         from trigger.serializers.trigger import TriggerModelSerializer
 
         if with_valid:
-            BatchSerializer(data=instance).is_valid(model=Tool, raise_exception=True)
             self.is_valid(raise_exception=True)
-        id_list = instance.get("id_list")
-        workspace_id = self.data.get("workspace_id")
-
-        tool_query_set = QuerySet(Tool).filter(id__in=id_list, workspace_id=workspace_id)
+        workspace_id = self.data["workspace_id"]
+        tool_query_set = QuerySet(Tool).filter(workspace_id=workspace_id, scope=ToolScope.WORKSPACE)
+        id_list = BatchSerializer.scoped_ids(instance.get("id_list"), tool_query_set)
+        tool_query_set = tool_query_set.filter(id__in=id_list)
 
         for tool in tool_query_set:
             delete_tool_icon(tool.icon, tool.id)
             if tool.tool_type == ToolType.SKILL:
-                QuerySet(File).filter(id=tool.code).delete()
+                QuerySet(File).filter(id=tool.code, source_type=FileSourceType.TOOL, source_id=str(tool.id)).delete()
 
         QuerySet(WorkspaceUserResourcePermission).filter(target__in=id_list).delete()
         QuerySet(ResourceMapping).filter(Q(target_id__in=id_list) | Q(source_id__in=id_list)).delete()

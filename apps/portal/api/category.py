@@ -68,6 +68,29 @@ class PortalCategoryAPI(APIMixin):
         def get_response():
             return DefaultResultSerializer
 
+    class BatchDelete(APIMixin):
+        @staticmethod
+        def get_request():
+            return {
+                "application/json": {
+                    "type": "object",
+                    "properties": {
+                        "id_list": {
+                            "type": "array",
+                            "items": {"type": "string", "format": "uuid"},
+                            "minItems": 1,
+                            "maxItems": 20,
+                            "description": "分类ID列表",
+                        }
+                    },
+                    "required": ["id_list"],
+                }
+            }
+
+        @staticmethod
+        def get_response():
+            return DefaultResultSerializer
+
     class Sort(APIMixin):
         @staticmethod
         def get_request():
@@ -111,29 +134,29 @@ class PortalCategoryAPI(APIMixin):
                     required=True,
                 ),
                 OpenApiParameter(
-                    name="tab",
-                    description="关联状态：linked 或 unlinked",
-                    type=OpenApiTypes.STR,
-                    location="query",
-                    required=False,
-                ),
-                OpenApiParameter(
                     name="current_page",
                     description="当前页码",
                     type=OpenApiTypes.INT,
-                    location="query",
-                    required=False,
+                    location="path",
+                    required=True,
                 ),
                 OpenApiParameter(
-                    name="search_field",
-                    description="搜索字段：name 或 creator",
+                    name="page_size",
+                    description="每页数量",
+                    type=OpenApiTypes.INT,
+                    location="path",
+                    required=True,
+                ),
+                OpenApiParameter(
+                    name="name",
+                    description="智能体名称",
                     type=OpenApiTypes.STR,
                     location="query",
                     required=False,
                 ),
                 OpenApiParameter(
-                    name="keyword",
-                    description="搜索关键字",
+                    name="create_user",
+                    description="创建者用户ID",
                     type=OpenApiTypes.STR,
                     location="query",
                     required=False,

@@ -67,29 +67,6 @@ def _validate_required_credential(provider_handler, model_type, credential):
         )
 
 
-def _require_model_edit_permission(request, model_id):
-    if not model_id:
-        return
-    try:
-        model = Model.objects.filter(id=model_id).only("id", "workspace_id").first()
-    except ValidationError:
-        return
-    if model is None:
-        return
-    if model.workspace_id == "None":
-        permissions = (PermissionConstants.SHARED_MODEL_EDIT, RoleConstants.ADMIN)
-    else:
-        permissions = (
-            PermissionConstants.MODEL_EDIT.get_workspace_model_permission(),
-            RoleConstants.WORKSPACE_MANAGE.get_workspace_role(),
-            PermissionConstants.MODEL_EDIT.get_workspace_permission_workspace_manage_role(),
-            PermissionConstants.RESOURCE_MODEL_EDIT,
-            RoleConstants.ADMIN,
-        )
-    if not get_is_permissions(request, workspace_id=model.workspace_id, model_id=str(model.id))(*permissions):
-        raise AppUnauthorizedFailed(403, _("No permission to access"))
-
-
 class Provide(APIView):
     authentication_classes = [TokenAuth]
 
@@ -223,7 +200,6 @@ class Provide(APIView):
             if api_base and not credential.get("api_base"):
                 credential["api_base"] = api_base
             _validate_model_type(provider_handler, model_type)
-            _require_model_edit_permission(request, model_id)
             credential = restore_model_credential(provider, model_type, model_id, credential, provider_handler)
             if credential.get("api_key"):
                 api_key = credential["api_key"]
@@ -270,7 +246,6 @@ class Provide(APIView):
             避免接口返回的加密 api_key 导致 key 不一致。
             """
             data = request.data or {}
-            _require_model_edit_permission(request, data.get("model_id"))
             return result.success(
                 get_cached_base_model_list(
                     data.get("provider"), data.get("model_type"), data.get("model_id"), data.get("credential")
