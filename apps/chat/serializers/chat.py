@@ -53,7 +53,7 @@ from application.workflow.nodes.start_node.start_node import get_default_global_
 from application.workflow.workflow_manage import WorkflowManage, CallBack
 from application.workflow.workflow_run_registry import WorkflowRunRegistry
 from knowledge.services.retrieval_access import identity_from_server
-from chat.template.agent_simple import build_workflow
+from chat.template.fredki_agent_simple import build_workflow  # FredKI: deutsche Schritte, Schutz vor leeren Prompts
 from common import result
 from common.exception.app_exception import AppApiException, AppChatNumOutOfBoundsFailed, ChatException
 from common.handle.base_to_response import BaseToResponse

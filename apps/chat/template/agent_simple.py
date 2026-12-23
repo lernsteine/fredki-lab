@@ -204,7 +204,7 @@ template = {
                 "config": {},
                 "height": 838.75,
                 "showNode": True,
-                "stepName": "Basisinformationen",
+                "stepName": "基本信息",
                 "node_data": {
                     "desc": "www",
                     "name": "www",
@@ -261,7 +261,7 @@ template = {
                             "action": "show",
                             "node_id": "base-node",
                             "condition": "and",
-                            "node_name": "Basisinformationen",
+                            "node_name": "基本信息",
                             "conditions": [],
                         },
                         "show_default_value": True,
@@ -282,7 +282,7 @@ template = {
                             "action": "show",
                             "node_id": "base-node",
                             "condition": "and",
-                            "node_name": "Basisinformationen",
+                            "node_name": "基本信息",
                             "conditions": [],
                         },
                         "show_default_value": True,
@@ -315,7 +315,7 @@ template = {
                 "fields": [{"label": "用户问题", "value": "question"}],
                 "height": 552,
                 "showNode": True,
-                "stepName": "Start",
+                "stepName": "开始",
                 "globalFields": [{"label": "当前时间", "value": "time"}],
                 "enableException": False,
             },
@@ -337,7 +337,7 @@ template = {
                 },
                 "height": 816,
                 "showNode": True,
-                "stepName": "Wissensabfrage",
+                "stepName": "知识库检索",
                 "condition": "AND",
                 "node_data": {
                     "image_list": [],
@@ -370,7 +370,7 @@ template = {
                 "config": {"fields": [{"label": "分支名称", "value": "branch_name"}]},
                 "height": 502,
                 "showNode": True,
-                "stepName": "Bedingung",
+                "stepName": "判断器",
                 "condition": "AND",
                 "node_data": {
                     "branch": [
@@ -419,7 +419,7 @@ template = {
                 "config": {"fields": [{"label": "内容", "value": "answer"}]},
                 "height": 377.375,
                 "showNode": True,
-                "stepName": "Feste Antwort",
+                "stepName": "指定回复",
                 "condition": "AND",
                 "node_data": {
                     "fields": ["fd0324fc-f5e4-4fa6-a2d9-cb251b467605", "directly_return"],
@@ -447,7 +447,7 @@ template = {
                 },
                 "height": 1105.375,
                 "showNode": True,
-                "stepName": "KI-Antwort",
+                "stepName": "AI 对话",
                 "condition": "AND",
                 "node_data": {
                     "prompt": "",
@@ -490,7 +490,7 @@ template = {
                 "config": {"fields": [{"label": "内容", "value": "answer"}]},
                 "height": 475.375,
                 "showNode": True,
-                "stepName": "Feste Antwort 1",
+                "stepName": "指定回复1",
                 "condition": "AND",
                 "node_data": {
                     "fields": [],
@@ -512,7 +512,7 @@ template = {
                 "config": {"fields": [{"label": "分支名称", "value": "branch_name"}]},
                 "height": 376,
                 "showNode": True,
-                "stepName": "Bedingung 1",
+                "stepName": "判断器1",
                 "condition": "AND",
                 "node_data": {
                     "branch": [
@@ -544,10 +544,10 @@ template = {
                 "config": {"fields": [{"label": "问题优化结果", "value": "answer"}]},
                 "height": 761.375,
                 "showNode": True,
-                "stepName": "Frageoptimierung",
+                "stepName": "问题优化",
                 "condition": "AND",
                 "node_data": {
-                    "prompt": "{{Start.question}}",
+                    "prompt": "{{开始.question}}",
                     "system": "# 角色\n你是一位问题优化大师，擅长根据上下文精准揣测用户意图，并对用户提出的问题进行优化。\n## 技能\n### 技能 1: 优化问题\n2. 接收用户输入的问题。\n3. 依据上下文仔细分析问题含义。\n4. 输出优化后的问题。\n\n## 限制:\n- 仅返回优化后的问题，不进行额外解释或说明。\n- 确保优化后的问题准确反映原始问题意图，不得改变原意。",
                     "model_id": "",
                     "is_result": False,
@@ -570,7 +570,7 @@ template = {
                 "config": {"fields": [{"label": "Group1", "value": "Group1"}]},
                 "height": 492,
                 "showNode": True,
-                "stepName": "Variablen zusammenführen",
+                "stepName": "变量聚合",
                 "condition": "OR",
                 "node_data": {
                     "strategy": "first_non_null",
@@ -609,10 +609,10 @@ template = {
                 },
                 "height": 1105.375,
                 "showNode": True,
-                "stepName": "KI-Antwort ohne Wissenstreffer",
+                "stepName": "AI 对话1",
                 "condition": "AND",
                 "node_data": {
-                    "prompt": "{{Start.question}}",
+                    "prompt": "{{开始.question}}",
                     "system": "",
                     "vision": False,
                     "model_id": "",
@@ -652,7 +652,7 @@ template = {
                 "config": {"fields": [{"label": "分支名称", "value": "branch_name"}]},
                 "height": 376,
                 "showNode": True,
-                "stepName": "Bedingung 2",
+                "stepName": "判断器2",
                 "condition": "AND",
                 "node_data": {
                     "branch": [
@@ -704,18 +704,22 @@ def build_workflow(application):
     )
     memory_reference = ""
     if application.long_term_enable:
-        data["nodes"][1]["properties"]["config"]["fields"].append({"label": "Langzeitgedächtnis", "value": "memory"})
-        memory_reference = "{{Start.memory}}"
-    system_prompt = (model_setting.get("system") or "").replace("{memory}", memory_reference)
+        data["nodes"][1]["properties"]["config"]["fields"].append({"label": "长期记忆", "value": "memory"})
+        memory_reference = "{{开始.memory}}"
+    system_prompt = (
+        (model_setting.get("system") or "")
+        .replace("{memory}", memory_reference)
+        .replace("{question}", "{{开始.question}}")
+        .replace("{data}", "{{知识库检索.data}}")
+    )
 
     # Application 的外键与 ApplicationVersion 的字段都提供 model_id
     model_id = str(application.model_id) if application.model_id else ""
     model_params_setting = application.model_params_setting or {}
     ## 问题优化设置
     data["nodes"][8]["properties"]["node_data"]["model_id"] = model_id
-    # FredKI: aus v2 übernommene Agenten haben oft kein problem_optimization_prompt (None) → sonst Absturz
-    data["nodes"][8]["properties"]["node_data"]["prompt"] = (application.problem_optimization_prompt or "").replace(
-        "{question}", "{{Start.question}}"
+    data["nodes"][8]["properties"]["node_data"]["prompt"] = application.problem_optimization_prompt.replace(
+        "{question}", "{{开始.question}}"
     )
     data["nodes"][8]["properties"]["node_data"]["model_params_setting"] = model_params_setting
     ## 知识库检索
@@ -730,8 +734,8 @@ def build_workflow(application):
     data["nodes"][5]["properties"]["node_data"]["model_params_setting"] = model_params_setting
     data["nodes"][5]["properties"]["node_data"]["prompt"] = (
         (model_setting.get("prompt") or "")
-        .replace("{question}", "{{Start.question}}")
-        .replace("{data}", "{{Wissensabfrage.data}}")
+        .replace("{question}", "{{开始.question}}")
+        .replace("{data}", "{{知识库检索.data}}")
     )
     data["nodes"][5]["properties"]["node_data"]["system"] = system_prompt
     data["nodes"][5]["properties"]["node_data"]["mcp_tool_ids"] = application.mcp_tool_ids
@@ -743,10 +747,12 @@ def build_workflow(application):
     ## 未查询到知识库ai 回复
     data["nodes"][10]["properties"]["node_data"]["model_id"] = model_id
     data["nodes"][10]["properties"]["node_data"]["model_params_setting"] = model_params_setting
-    data["nodes"][10]["properties"]["node_data"]["prompt"] = (
-        model_setting.get("no_references_prompt") or "{question}"
-    ).replace("{question}", "{{Start.question}}")
-    # FredKI: auch ohne Treffer in der Wissensdatenbank (bzw. ganz ohne Wissensdatenbank) gilt der System-Prompt
+    no_references_prompt = model_setting.get("no_references_prompt")
+    if no_references_prompt is None:
+        no_references_prompt = "{question}"
+    data["nodes"][10]["properties"]["node_data"]["prompt"] = no_references_prompt.replace(
+        "{question}", "{{开始.question}}"
+    )
     data["nodes"][10]["properties"]["node_data"]["system"] = system_prompt
     data["nodes"][10]["properties"]["node_data"]["mcp_tool_ids"] = application.mcp_tool_ids
     data["nodes"][10]["properties"]["node_data"]["mcp_servers"] = application.mcp_servers
