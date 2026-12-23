@@ -45,8 +45,9 @@ from application.workflow.i_node import Signal
 from application.workflow.message.aggregator import AggregationManager
 from application.workflow.message.struct.failure_content import FailureContent
 from application.workflow.file_access import root_context
-from application.workflow.message_queue import get_message_queue
+from application.workflow.message_queue import DEFAULT_TTL, get_message_queue
 from application.workflow import run_owner
+from application.workflow.resume_slot import ResumeSlot
 from application.workflow.nodes import get_start_node
 from application.workflow.nodes.start_node.start_node import get_default_global_variable
 from application.workflow.workflow_manage import WorkflowManage, CallBack
@@ -258,6 +259,8 @@ class ChatSerializers(serializers.Serializer):
 
     def get_defaults_record(self, question):
         """构造一条占位 ChatRecord 的字段（workflow 完成后由 update_chat_record 回填）。"""
+        # 前端按 type 渲染提问；MCP、OpenAI 兼容接口、触发器等入口不带 type，落库时统一补上
+        question = {**(question if isinstance(question, dict) else {"content": question or ""}), "type": "QUESTION"}
         return {
             "chat_id": self.data.get("chat_id"),
             "problem_text": "",
@@ -407,10 +410,10 @@ class ChatSerializers(serializers.Serializer):
             message_queue = get_message_queue()
             if error:
                 result_queue.put(("error", error))
-                message_queue.produce(
-                    chat_record_id_str,
-                    FailureContent(str(uuid_utils.uuid7()), str(error), Status.SUCCESS, None, None).to_dict(),
-                )
+                failure = FailureContent(str(uuid_utils.uuid7()), str(error), Status.SUCCESS, None, None)
+                # 错误信息随回答一起落库，刷新后仍能看到
+                aggregation.aggregate(failure)
+                message_queue.produce(chat_record_id_str, failure.to_dict())
             try:
                 messages = aggregation.get_contents()
                 old_details = None
@@ -724,7 +727,7 @@ _QUEUE_READ_BATCH = 500
 def _aggregate_streamed(mq, chat_record_id: str) -> list:
     """
     读完队列里已经流出的内容块，按正常结束时的规则聚合（与 on_complete 的 aggregation 结果一致）。
-    FAILURE、USAGE 等不可聚合的块会被跳过；单个块解析失败只跳过该块。
+    USAGE、PROGRESS 等不可聚合的块会被跳过；单个块解析失败只跳过该块。
     """
     aggregation = AggregationManager()
     cursor = "0"
@@ -767,7 +770,7 @@ def interrupt_chat_record(chat_record_id: str) -> bool:
         None,
     ).to_dict()
     mq = get_message_queue()
-    # 先结束队列，让等待中的续传尽快收尾；之后读队列时即使读到这条中断消息，也会因不可聚合被跳过
+    # 先结束队列，让等待中的续传尽快收尾；之后读队列会读到这条中断消息，合并时按 (id, type) 去重
     mq.produce(chat_record_id, message)
     mq.produce_done(chat_record_id)
     try:
@@ -783,7 +786,7 @@ def interrupt_chat_record(chat_record_id: str) -> bool:
         .first()
     )
     if chat_record is not None:
-        chat_record.messages = [*_merge_messages(chat_record.messages or [], streamed), message]
+        chat_record.messages = _merge_messages(chat_record.messages or [], [*streamed, message])
         chat_record.save(update_fields=["messages"])
         ChatHistory(chat_record.chat_id).append(chat_record)
     return True
@@ -793,8 +796,13 @@ def interrupt_chat_record(chat_record_id: str) -> bool:
 
 # consume 桥接队列的上限：满了会反压 pump 线程，防止慢客户端把消息全堆进内存
 _BRIDGE_MAXSIZE = 1000
-# 消费上限（秒），与桥接 get 的超时保持一致的量级
-_CONSUME_TIMEOUT = 300
+# 续传的空闲上限（秒）：距上一条消息超过该时长才放弃等待，收到消息即重新计时。
+# 运行是否存活由 RunOwnerWatch 判断，这里只是兜底；不超过队列 TTL，队列过期后再等也读不到新消息
+_CONSUME_TIMEOUT = DEFAULT_TTL
+
+
+# 续传被更新的续传挤掉时断开前发送的帧：只发给被挤掉的连接，不写入消息队列；前端据此保持未完成状态，不自动重连
+_RESUME_REPLACED_FRAME = 'data: {"type": "REPLACED"}\n\n'
 
 
 class _ResumeStopped(Exception):
@@ -815,7 +823,8 @@ class ResumeSerializers(serializers.Serializer):
         is_running = mq.exists(chat_record_id) and not mq.is_done(chat_record_id)
 
         if is_running:
-            generator = self._stream_from_queue(mq, chat_record_id, start_id)
+            slot = ResumeSlot(chat_record_id)
+            generator = self._stream_from_queue(mq, chat_record_id, start_id, slot)
         else:
             chat_record = ChatRecord.objects.filter(id=chat_record_id).first()
             if not chat_record:
@@ -852,10 +861,11 @@ class ResumeSerializers(serializers.Serializer):
         """
         return f"id: {msg_id}\ndata: {msg_data}\n\n"
 
-    def _stream_from_queue(self, mq, chat_record_id: str, start_id: str):
+    def _stream_from_queue(self, mq, chat_record_id: str, start_id: str, slot: ResumeSlot | None = None):
         """
         用后台线程跑阻塞式 consume，把回调桥接成 generator。
         复用 consume 已经处理好的 done 标记 / 尾部残留竞态，视图层不再重写收尾。
+        slot 保证同一记录只保留最新的续传，被挤掉的续传发送 REPLACED 后断开，不发 [DONE]：运行并没有结束。
         """
         bridge: thread_queue.Queue = thread_queue.Queue(maxsize=_BRIDGE_MAXSIZE)
         done_sentinel = object()
@@ -865,6 +875,9 @@ class ResumeSerializers(serializers.Serializer):
 
         def should_stop():
             if stop_event.is_set():  # 客户端断开时提前结束，省掉空转
+                return True
+            if slot is not None and slot.check_evicted():
+                maxkb_logger.info(f"ResumeStream replaced by a newer resume [{chat_record_id}]")
                 return True
             owner_watch.check()
             return False
@@ -903,6 +916,8 @@ class ResumeSerializers(serializers.Serializer):
                 # 判定中断时会在本线程查库写库；非请求线程的连接 Django 不会回收，这里主动关闭
                 connection.close()
 
+        if slot is not None:
+            slot.acquire()
         release_connection_before_wait()
         worker = threading.Thread(target=pump, name=f"resume-{chat_record_id}", daemon=True)
         worker.start()
@@ -919,9 +934,14 @@ class ResumeSerializers(serializers.Serializer):
                     break
                 msg_id, msg_data = item
                 yield self._sse(msg_id, msg_data)
-            yield "data: [DONE]\n\n"
+            if slot is not None and slot.evicted:
+                yield _RESUME_REPLACED_FRAME
+            else:
+                yield "data: [DONE]\n\n"
         finally:
             stop_event.set()
+            if slot is not None:
+                slot.release()
             try:
                 while True:
                     bridge.get_nowait()

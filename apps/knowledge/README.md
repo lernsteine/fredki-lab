@@ -16,9 +16,10 @@ uv run python apps/manage.py test knowledge.tests.imports.test_pdf_document_impo
   knowledge.tests.imports.test_zip_document_import --noinput
 ```
 
-These 14 tests passed with pypdf 6.19.0 and 6.21.4 on 2026-10-29. They exercise the real
-PDF parser with synthetic compressed Unicode text, font-size headings, positioned bookmarks,
-internal links, embedded image pixels, AES-encrypted files, blank/malformed documents and ZIP imports.
+These tests exercise the real PDF parser with synthetic compressed Unicode text, font-size headings,
+positioned bookmarks, internal links, embedded image pixels, AES-encrypted files, blank/malformed
+documents and ZIP imports. With pypdf 7.4.2, reading an image's name or data can trigger decoding.
+If an image fails to decode, the importer skips it and keeps the document text and later images.
 The existing behavior for password-protected files remains an empty import result; password input
 is not supported by this parser. Temporary-file cleanup and bounded ZIP reads are also checked.
 The tests require no database or external service. They do not cover every customer PDF, font,
@@ -35,6 +36,17 @@ After changing catalogs, run `uv run python apps/manage.py compilemessages` from
 and restart the web and task services to reload translations.
 
 ## Document processing
+
+For text imports, `POST /document/import` queues the request if any ZIP contains more than
+50 Markdown files. The upload records the Markdown count from the ZIP directory so the web
+process can submit the job without downloading the archive. For older uploads the web process
+reads the directory on demand. `PUT /document/batch_create` also queues edited text previews
+with more than 50 documents and a ZIP source. Edited paragraphs are cached for up to two hours.
+
+Queued requests return an empty document list once Celery accepts the job. Other imports keep
+returning the created documents. The worker commits up to 50 documents at a time and schedules
+embedding after each commit. On failure, earlier batches stay visible in the document list and
+the worker logs the committed count. Deploy both the web and task services together.
 
 Markdown smart splitting uses heading match positions to keep section boundaries and title
 hierarchies intact. A heading repeated in a table of contents, body text, or fenced code block

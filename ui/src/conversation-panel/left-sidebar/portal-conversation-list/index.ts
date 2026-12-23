@@ -1,6 +1,7 @@
 import { inject, ref } from 'vue'
 import type { Conversation } from '../../core/types'
-import type { ChatApplicationProfile, PortalApplicationConversations } from '@/api/types'
+import type PortalApi from '@/api/chat/portal'
+import type { PortalApplicationConversations } from '@/api/types'
 import type { InjectionKey, Ref } from 'vue'
 
 /** 门户侧栏中按智能体分组的历史对话。 */
@@ -17,7 +18,8 @@ export interface PortalApplicationGroup {
 // 由 Portal 入口注入本组件需要的接口与导航。
 export interface PortalConversationListDeps {
   pageApplicationConversations: (page: number, size: number) => Promise<{ records?: PortalApplicationConversations[] }>
-  pageApplications: (page: number, size: number, name: string) => Promise<{ records?: ChatApplicationProfile[] }>
+  getApplicationCategories: typeof PortalApi.getPortalApplicationCategories
+  pageApplications: typeof PortalApi.getPortalApplicationPage
   /** 分页获取某个智能体的历史会话，展开分组时刷新。 */
   pageGroupConversations: (applicationId: string, page: number, size: number) => Promise<{ records?: Conversation[] } | null | undefined>
   removeConversation: (applicationId: string, chatId: string) => Promise<unknown>
@@ -39,13 +41,13 @@ export interface PortalConversationListDeps {
   openApplicationSelector: () => void
 }
 
-// 门户可访问的智能体数量有限，一次加载全部
+// 门户智能体列表、选择抽屉、历史分组和清空对话共用的分页大小。
 const APPLICATION_PAGE_SIZE = 100
 // 总数不超过 20 条时展示全部会话，分组查询需覆盖完整展示范围。
 const GROUP_CONVERSATION_LIMIT = 20
 
 /**
- * 管理门户侧栏的智能体分组与全部智能体列表。当前智能体的会话由会话列表 Store 维护，
+ * 管理门户侧栏的历史对话分组。当前智能体的会话由会话列表 Store 维护，
  * 侧栏展示时以其为准，保证新建、重命名和删除即时生效；其他智能体使用分组接口返回的最近会话。
  */
 export function createPortalConversationListStore(deps: PortalConversationListDeps) {
@@ -152,24 +154,9 @@ export function createPortalConversationListStore(deps: PortalConversationListDe
     await loadApplicationGroups()
   }
 
-  // 按名称查询可访问的智能体，全部智能体页与选择智能体抽屉各自维护搜索条件与结果
-  const fetchApplications = (keyword: string) => pageApplications(1, APPLICATION_PAGE_SIZE, keyword.trim()).then((response) => response.records ?? [])
-
-  // 全部智能体页
-  const applications = ref<ChatApplicationProfile[]>([])
-  const applicationKeyword = ref('')
-  const isApplicationsLoading = ref(false)
-
-  const loadApplications = () => {
-    isApplicationsLoading.value = true
-    return fetchApplications(applicationKeyword.value)
-      .then((records) => {
-        applications.value = records
-      })
-      .finally(() => {
-        isApplicationsLoading.value = false
-      })
-  }
+  // 全部智能体页与选择抽屉共用分页查询，滚动组件根据响应中的 size 判断是否继续加载。
+  const fetchApplications = (currentPage: number, keyword: string, categoryId: string | null) =>
+    pageApplications(currentPage, APPLICATION_PAGE_SIZE, keyword, categoryId)
 
   // 新建对话：进入当前智能体的新建对话地址，会话 ID 同步随之新建；没有当前智能体时选择智能体
   const newConversation = () => {
@@ -185,10 +172,7 @@ export function createPortalConversationListStore(deps: PortalConversationListDe
     toggleGroup,
     deleteGroupConversation,
     clearConversations,
-    applications,
-    applicationKeyword,
-    isApplicationsLoading,
-    loadApplications,
+    getApplicationCategories: deps.getApplicationCategories,
     fetchApplications,
     currentApplicationId,
     isApplicationListActive: deps.isApplicationListActive,

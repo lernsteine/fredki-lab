@@ -303,6 +303,8 @@ Element Plus 的 `v-infinite-scroll`。组件通过 `v-model` 管理已经加载
 `row-click(row, column, event)` 由组件统一转发，保持 Element Plus 的参数。
 与 `MkEditName` 配合时，组件在按下阶段识别当前表格内正在编辑的名称输入框；
 点击空白使名称失焦保存的同一次点击不发出 `row-click`，下一次正常点击继续转发。
+表体内任一名称处于编辑态时，整表暂停行拖拽，输入框仍可选中文字。
+触发失焦的同一次按下不会启动拖拽；校验或保存失败时继续暂停，退出编辑后恢复。
 不阻止失焦、勾选和按钮交互，业务页面无需绑定 `pointerdown` 或维护编辑判断。
 
 `body-prepend` 在表头下、数据行前插入独立操作区，仅支持默认的 table-layout="fixed"。
@@ -538,7 +540,7 @@ Dialog、Drawer、Popover、嵌套区域等其他大、小表格均禁止开启�
 名称占位使用 `common.name.placeholder`，空名称提示在保存时读取 `common.name.requiredMessage`。
 保存期间输入框只读，失败保留草稿，接口错误由请求层提示，允许重新聚焦后修改、重试或取消。
 名称展示区域保留父级点击行为，编辑按钮和输入区域阻止点击冒泡。
-编辑期间根节点自动设置内部标记 `data-mk-edit-name-editing`，供 `MkTable` 识别编辑焦点；
+编辑期间根节点自动设置内部标记 `data-mk-edit-name-editing`，供 `MkTable` 识别编辑状态和焦点；
 退出编辑时移除，调用方无需传入标记或编辑状态。
 
 通过表格列的默认插槽使用，行 key 为资源 ID；该列不启用 `show-overflow-tooltip`，避免编辑时叠加提示。单元格可用宽度控制组件宽度，业务图标在编辑态隐藏。
@@ -1072,8 +1074,9 @@ Chat、Portal、Display 直接放置消息列表，以当前会话 ID 为 key；
 避免原生预览执行文件内脚本；pdf.js 在首次预览时按需加载，支持返回知识来源、全屏及按宽度重绘；
 预览区预留滚动条位置，重绘在后台完成后整体替换并保持滚动比例，不清空已显示页面。
 
-回答文件预览位于 `right-sidebar/file-preview/`，文件卡片按扩展名调用 `showFilePreview({ name, url })`，
-不支持的格式或无侧栏上下文时下载。支持 PDF、HTML、Markdown、文本、代码、CSV、XLSX、DOCX、PPTX；
+提问附件与回答文件的预览位于 `right-sidebar/file-preview/`，文件卡片统一通过 `content/items/file/open-file.ts` 的
+`useOpenChatFile()` 按扩展名调用 `showFilePreview({ name, url })`，不支持的格式或无侧栏上下文时下载；提问中的外部地址附件直接下载。
+支持 PDF、HTML、Markdown、文本、代码、CSV、XLSX、DOCX、PPTX；
 旧版 XLS、DOC、PPT 仅下载。新增格式同时登记 `index.ts` 扩展名与 `index.vue` 渲染组件。
 预览提供下载和全屏，加载使用当前视图的文件鉴权头，切换文件或卸载时取消旧请求。
 右侧栏 Store 为执行详情与知识来源提供 420px 宽度；文件预览默认取主区一半（420–960px），

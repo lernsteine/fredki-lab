@@ -11,7 +11,6 @@ from knowledge.models import (
     Document,
     DocumentResourceType,
     DocumentTag,
-    Embedding,
     File,
     FileSourceType,
     Knowledge,
@@ -23,10 +22,12 @@ from knowledge.models import (
     Problem,
     ProblemParagraphMapping,
 )
+from knowledge.services.document_cleanup import release_document_files
 from knowledge.services.incremental_sync import IncrementalDocumentSync, prepare_remote_paragraphs
 from knowledge.services.paragraph_assets import defer_visual_assets, sync_paragraph_assets
 from knowledge.services.paragraph_files import bind_paragraph_image_files
 from knowledge.services.workflow_sync_source import DOCUMENT_IDENTITY_FIELDS
+from knowledge.task.embedding import delete_embedding_by_document_list, delete_embedding_by_paragraph_ids
 from knowledge.models.knowledge_action import KnowledgeAction, State
 from ops import celery_app
 
@@ -65,30 +66,20 @@ def _delete_workflow_documents(document_ids) -> list[str]:
     document_ids = [str(document_id) for document_id in document_ids]
     if not document_ids:
         return []
-    existing_ids = [
-        str(document_id) for document_id in QuerySet(Document).filter(id__in=document_ids).values_list("id", flat=True)
-    ]
+    documents = QuerySet(Document).select_for_update().filter(id__in=document_ids).order_by("id")
+    by_knowledge = defaultdict(list)
+    existing_ids = []
+    for document_id, knowledge_id in documents.values_list("id", "knowledge_id"):
+        by_knowledge[knowledge_id].append(str(document_id))
+        existing_ids.append(str(document_id))
     if not existing_ids:
         return []
-    source_file_ids = [
-        source_file_id
-        for source_file_id in QuerySet(Document)
-        .filter(id__in=existing_ids)
-        .values_list("meta__source_file_id", flat=True)
-        if source_file_id
-    ]
-    shared_source_file_ids = list(
-        QuerySet(Document)
-        .exclude(id__in=existing_ids)
-        .filter(meta__source_file_id__in=source_file_ids)
-        .values_list("meta__source_file_id", flat=True)
-    )
-    QuerySet(File).filter(id__in=source_file_ids).exclude(id__in=shared_source_file_ids).delete()
-    QuerySet(File).filter(source_type=FileSourceType.DOCUMENT, source_id__in=existing_ids).delete()
     paragraph_ids = list(QuerySet(Paragraph).filter(document_id__in=existing_ids).values_list("id", flat=True))
     _delete_problems_and_mappings(paragraph_ids)
-    QuerySet(Embedding).filter(document_id__in=existing_ids).delete()
+    delete_embedding_by_document_list(existing_ids)
     QuerySet(Paragraph).filter(id__in=paragraph_ids).delete()
+    for knowledge_id, owned_ids in by_knowledge.items():
+        release_document_files(owned_ids, knowledge_id=knowledge_id)
     QuerySet(DocumentTag).filter(document_id__in=existing_ids).delete()
     QuerySet(Document).filter(id__in=existing_ids).delete()
     return existing_ids
@@ -263,7 +254,7 @@ def merge_workflow_incremental_snapshot(
                 assets = sync_paragraph_assets(changed_paragraphs, old_document.visual_strategy_hash)
                 defer_visual_assets(assets, new_document.doc_strategy)
                 if result.disabled_ids:
-                    QuerySet(Embedding).filter(paragraph_id__in=result.disabled_ids).delete()
+                    delete_embedding_by_paragraph_ids(result.disabled_ids)
 
                 old_document.name = new_document.name
                 old_document.meta = {**(old_document.meta or {}), **(new_document.meta or {})}
@@ -281,12 +272,6 @@ def merge_workflow_incremental_snapshot(
                 defer_visual_assets(legacy_assets, new_document.doc_strategy, schedule=True)
                 bind_paragraph_image_files(QuerySet(ParagraphAsset).filter(document_id=old_document.id))
 
-                # Preserve files transferred to the stable document. The temporary output document
-                # must not delete an input/source file now referenced by the stable document.
-                new_document.meta = {
-                    key: value for key, value in (new_document.meta or {}).items() if key != "source_file_id"
-                }
-                new_document.save(update_fields=["meta", "update_time"])
                 _delete_workflow_documents([str(new_document.id)])
                 if result.reembed_ids:
                     model_id = (

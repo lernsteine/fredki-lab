@@ -48,6 +48,7 @@ def get_category_associated_counts(category_ids=None, application_ids=None):
     return {
         str(row["portal_category_relations__category_id"]): row["count"]
         for row in queryset.values("portal_category_relations__category_id").annotate(count=Count("id"))
+        if row["portal_category_relations__category_id"] is not None
     }
 
 
@@ -291,11 +292,12 @@ class PortalCategoryApplicationQuerySerializer(serializers.Serializer):
         allow_null=True,
         label=_("Creator"),
     )
-    workspace_id = serializers.CharField(
+    workspace_ids = serializers.ListField(
+        child=serializers.CharField(allow_blank=True),
         required=False,
-        allow_blank=True,
+        allow_empty=True,
         allow_null=True,
-        label=_("Workspace ID"),
+        label=_("Workspace IDs"),
     )
 
     def page(self, current_page, page_size, is_linked=True, with_valid=True):
@@ -317,9 +319,11 @@ class PortalCategoryApplicationQuerySerializer(serializers.Serializer):
         create_user = self.validated_data.get("create_user")
         if create_user is not None:
             queryset = queryset.filter(user_id=create_user)
-        workspace_id = (self.validated_data.get("workspace_id") or "").strip()
-        if workspace_id:
-            queryset = queryset.filter(workspace_id=workspace_id)
+        workspace_ids = [
+            workspace_id for workspace_id in self.validated_data.get("workspace_ids") or [] if workspace_id
+        ]
+        if workspace_ids:
+            queryset = queryset.filter(workspace_id__in=workspace_ids)
 
         return page_portal_application_queryset(queryset, current_page, page_size)
 

@@ -32,12 +32,30 @@ export interface PortalCategoryOption {
   name: string
 }
 
+/** 门户对话中可用的智能体分类，“全部”的 ID 为 null。 */
+export interface PortalApplicationCategory {
+  id: string | null
+  name: string
+  total: number
+}
+
 /** 门户分类列表。 */
 export interface PortalCategory {
   id: string
   name: string
   sort_order: number
   associated_count: number
+  create_time: string
+}
+
+/** 门户分类关联智能体列表。 */
+export interface PortalCategoryApplication {
+  id: string
+  name: string
+  desc: string | null
+  workspace_id: string
+  workspace_name: string
+  nick_name: string
   create_time: string
 }
 

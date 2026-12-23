@@ -88,7 +88,7 @@ class PortalAPI(APIMixin):
         def get_response():
             return DefaultResultSerializer
 
-    class Category(APIMixin):
+    class ApplicationCategory(APIMixin):
         @staticmethod
         def get_response():
             return DefaultResultSerializer
@@ -134,6 +134,13 @@ class PortalAPI(APIMixin):
                     name="name",
                     description="应用名称搜索",
                     type=OpenApiTypes.STR,
+                    location="query",
+                    required=False,
+                ),
+                OpenApiParameter(
+                    name="category_id",
+                    description="门户分类ID",
+                    type=OpenApiTypes.UUID,
                     location="query",
                     required=False,
                 ),

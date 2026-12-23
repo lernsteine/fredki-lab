@@ -21,6 +21,15 @@ Axios 请求的通用错误提示使用响应的 `message`；响应为 HTML 时�
 `postTextToSpeech(applicationId, text)` 向 `/v3/application/<applicationId>/text_to_speech`
 提交 `{ text }` 并返回音频 Blob；失败抛出后端提示，由朗读流程处理。
 
+## 门户智能体
+
+`portal.ts` 的 `getPortalApplicationCategories()` 请求 `/v3/portal/application/category`，无需查询参数，
+返回当前用户可用的分类数组，每项包含 `id`、`name` 和 `total`。首项“全部”的 `id` 为 `null`，
+`total` 为可用智能体总数。其余分类按门户配置顺序排列，仅返回有可用智能体的分类及各自的数量。
+
+`getPortalApplicationPage(page, size, name?, categoryId?)` 请求 `/v3/portal/application/<page>/<size>`，
+支持同时按 `name` 和 `category_id` 筛选，选择“全部”时省略 `category_id`。分页响应的 `total` 为筛选结果总数。
+
 ## 文件上传
 
 `file.ts` 提供通用 `postUploadFile`，通过本应用的 `core/request.ts` 中 `postUpload` 支持

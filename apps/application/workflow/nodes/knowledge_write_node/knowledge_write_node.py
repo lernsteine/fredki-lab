@@ -33,7 +33,7 @@ from knowledge.models import (
     Tag,
 )
 from knowledge.serializers.common import ProblemParagraphManage, ProblemParagraphObject
-from knowledge.serializers.document import DocumentNameField, DocumentSerializers
+from knowledge.serializers.document import DocumentNameField, DocumentSerializers, build_document_meta
 from knowledge.serializers.document_strategy import DocumentStrategySerializer
 from knowledge.services.document_name import imported_document_name
 from knowledge.services.document_strategy import (
@@ -91,17 +91,6 @@ class KnowledgeWriteNodeParamSerializer(serializers.Serializer):
     document_list = serializers.ListField(
         required=True, child=serializers.CharField(required=True), allow_null=True, label=_("document list")
     )
-
-
-def convert_uuid_to_str(obj):
-    if isinstance(obj, dict):
-        return {k: convert_uuid_to_str(v) for k, v in obj.items()}
-    elif isinstance(obj, list):
-        return [convert_uuid_to_str(i) for i in obj]
-    elif isinstance(obj, uuid.UUID):
-        return str(obj)
-    else:
-        return obj
 
 
 def get_paragraph_problem_model(knowledge_id: str, document_id: str, instance: Dict):
@@ -164,10 +153,6 @@ def get_paragraph_model(document_model, paragraph_list: List):
 
 
 def get_document_paragraph_model(knowledge_id: str, instance: Dict):
-    source_meta = {"source_file_id": instance.get("source_file_id")} if instance.get("source_file_id") else {}
-    meta = {**instance.get("meta"), **source_meta} if instance.get("meta") is not None else source_meta
-    meta = {**convert_uuid_to_str(meta), "allow_download": True}
-
     strategy = normalize_document_strategy(instance.get("doc_strategy"))
     normalized_paragraphs = prepare_remote_paragraphs(
         [
@@ -186,7 +171,7 @@ def get_document_paragraph_model(knowledge_id: str, instance: Dict):
             "id": uuid.uuid7(),
             "name": instance.get("name"),
             "char_length": reduce(lambda x, y: x + y, [len(p.get("content")) for p in normalized_paragraphs], 0),
-            "meta": meta,
+            "meta": build_document_meta(instance),
             "type": instance.get("type") if instance.get("type") is not None else KnowledgeType.WORKFLOW,
             "resource_type": DocumentResourceType.DOCUMENT,
             "doc_strategy": strategy,
@@ -293,16 +278,10 @@ class KnowledgeWriteNode(INode):
         document_tags_map = {}
         knowledge_tag_dict = {}
 
-        validated_sources = set()
         for document in document_list:
             document["user_id"] = user_id
             document_paragraph_dict_model = get_document_paragraph_model(knowledge_id, document)
             document_instance = document_paragraph_dict_model.get("document")
-            linked_file_id = DocumentSerializers.Batch.link_file(
-                document.get("source_file_id"), document_instance.id, knowledge_id, user_id, validated_sources
-            )
-            if linked_file_id is not None:
-                document_instance.meta["source_file_id"] = str(linked_file_id)
             document_model_list.append(document_instance)
             # 收集标签
             single_document_tag_list = document.get("tags", [])
@@ -319,6 +298,7 @@ class KnowledgeWriteNode(INode):
                 paragraph_model_list.append(paragraph)
             for problem_paragraph_object in document_paragraph_dict_model.get("problem_paragraph_object_list"):
                 problem_paragraph_object_list.append(problem_paragraph_object)
+        DocumentSerializers.Batch.link_file(document_model_list, serializer.validated_data, knowledge_id, user_id)
         knowledge_tag_list = list(knowledge_tag_dict.values())
         # 保存所有文档中含有的标签到知识库
         if knowledge_tag_list:
